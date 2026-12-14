@@ -1,7 +1,7 @@
 name: GaussForHomalg
-version: "2026.07-01"
+version: "2026.12-01"
 license: "GPL-2.0-or-later"
-date: 2026-07-19
+date: 2026-12-14
 description: |
     Gauss functionality for the homalg project
 
@@ -32,11 +32,11 @@ packageinfo: https://homalg-project.github.io/homalg_project/GaussForHomalg/Pack
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.07-01/GaussForHomalg-2026.07-01.tar.gz
+      url: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.12-01/GaussForHomalg-2026.12-01.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.07-01/GaussForHomalg-2026.07-01.zip
+      url: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.12-01/GaussForHomalg-2026.12-01.zip
 
-pdf: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.07-01/GaussForHomalg-2026.07-01-manual.pdf
+pdf: https://github.com/homalg-project/homalg_project/releases/download/GaussForHomalg-2026.12-01/GaussForHomalg-2026.12-01-manual.pdf
 
 abstract: |
     The <span class="pkgname">GaussForHomalg</span> package provides Gauss functionality for <span class="pkgname">homalg</span> using the package <span class="pkgname">Gauss</span>
@@ -48,10 +48,10 @@ keywords: |
     GaussForHomalg, homalg, Gauss.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>Gör19</span>]   <b class='BibAuthor'>Görtzen, S.</b>,
+    [<span class='BibKey'>Gör14</span>]   <b class='BibAuthor'>Görtzen, S.</b>,
      <i class='BibTitle'>GaussForHomalg, Gauss functionality for the homalg project,
-             Version 2026.07-01</i>
-     (<span class='BibYear'>7-19</span>)<br />
+             Version 2026.12-01</i>
+     (<span class='BibYear'>2-14</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/GaussForHomalg">https://homalg-project.github.io/pkg/GaussForHomalg</a></span>.
     </p>
@@ -61,9 +61,9 @@ bibtex: |
     @misc{ GaussForHomalg,
       author =           {G{\"o}rtzen, S.},
       title =            {{GaussForHomalg},  {Gauss functionality for the homalg
-                          project}, {V}ersion 2026.07\texttt{\symbol{45}}01},
+                          project}, {V}ersion 2026.12\texttt{\symbol{45}}01},
       month =            {6\texttt{\symbol{45}}},
-      year =             {7\texttt{\symbol{45}}19},
+      year =             {2\texttt{\symbol{45}}14},
       note =             {GAP package},
       howpublished =     {\href
                           {https://homalg-project.github.io/pkg/GaussForHomalg}
@@ -71,6 +71,6 @@ bibtex: |
                           {}{}{}\texttt{pkg/}\discretionary
                           {}{}{}\texttt{GaussForHomalg}}},
       keywords =         {GaussForHomalg; homalg; Gauss},
-      printedkey =       {G{\"o}r19}
+      printedkey =       {G{\"o}r14}
     }
 
