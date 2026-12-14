@@ -6,10 +6,10 @@
                      [1X Extended Gauss functionality for [5XGAP[105X [101X
   
   
-                                   2026.07-01
+                                   2026.12-01
   
   
-                                  19 July 2026
+                                14 December 2026
   
   
                                  Simon Görtzen
