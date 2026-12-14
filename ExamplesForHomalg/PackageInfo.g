@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "ExamplesForHomalg",
 Subtitle := "Examples for the GAP Package homalg",
-Version := "2026.07-01",
-Date := "2026-07-19",
+Version := "2026.12-01",
+Date := "2026-12-14",
 License := "GPL-2.0-or-later",
 
 Persons := [
