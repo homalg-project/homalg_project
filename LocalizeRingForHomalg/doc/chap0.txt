@@ -6,10 +6,10 @@
                 [1X A Package for Localization of Polynomial Rings [101X
   
   
-                                   2026.05-01
+                                   2026.12-01
   
   
-                                  27 May 2026
+                                14 December 2026
   
   
                                 Mohamed Barakat

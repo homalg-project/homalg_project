@@ -5,7 +5,7 @@
   [1X1.1  [33X[0;0YWhat  is  the  Role  of the [5XLocalizeRingForHomalg[105X[101X[1X Package in the [5Xhomalg[105X[101X[1X[101X
   [1XProject?[133X[101X
   
-  [33X[0;0YThe  [5Xhomalg[105X  project  [tpa22]  aims  at  providing  a  general  and abstract
+  [33X[0;0YThe  [5Xhomalg[105X  project  [{hom}22]  aims  at  providing  a general and abstract
   framework  for  homological  computations. The package [5XLocalizeRingForHomalg[105X
   enables the [5Xhomalg[105X project to construct localizations from commutative rings
   in [5Xhomalg[105X at their maximal ideals.[133X
