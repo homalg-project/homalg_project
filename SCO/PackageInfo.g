@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "SCO",
 Subtitle := "SCO - Simplicial Cohomology of Orbifolds",
-Version := "2026.07-01",
-Date := "2026-07-19",
+Version := "2026.12-01",
+Date := "2026-12-16",
 License := "GPL-2.0-or-later",
 
 Persons := [
