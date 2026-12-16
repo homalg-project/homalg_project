@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "RingsForHomalg",
 Subtitle := "Dictionaries of external rings",
-Version := "2026.05-01",
-Date := "2026-05-27",
+Version := "2026.12-01",
+Date := "2026-12-16",
 License := "GPL-2.0-or-later",
 
 Persons := [
