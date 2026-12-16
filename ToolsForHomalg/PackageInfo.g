@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "ToolsForHomalg",
 Subtitle := "Special methods and knowledge propagation tools",
-Version := "2026.04-01",
-Date := "2026-04-10",
+Version := "2026.12-01",
+Date := "2026-12-16",
 License := "GPL-2.0-or-later",
 
 Persons := [
