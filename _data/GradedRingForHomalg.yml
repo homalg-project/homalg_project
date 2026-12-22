@@ -1,7 +1,7 @@
 name: GradedRingForHomalg
-version: "2026.12-01"
+version: "2026.12-02"
 license: "GPL-2.0-or-later"
-date: 2026-12-14
+date: 2026-12-22
 description: |
     Endow Commutative Rings with an Abelian Grading
 
@@ -58,11 +58,11 @@ packageinfo: https://homalg-project.github.io/homalg_project/GradedRingForHomalg
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-01/GradedRingForHomalg-2026.12-01.tar.gz
+      url: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-02/GradedRingForHomalg-2026.12-02.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-01/GradedRingForHomalg-2026.12-01.zip
+      url: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-02/GradedRingForHomalg-2026.12-02.zip
 
-pdf: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-01/GradedRingForHomalg-2026.12-01-manual.pdf
+pdf: https://github.com/homalg-project/homalg_project/releases/download/GradedRingForHomalg-2026.12-02/GradedRingForHomalg-2026.12-02-manual.pdf
 
 abstract: |
     This package is part of the homalg-project and manages graded rings.
@@ -74,10 +74,10 @@ keywords: |
     homological algebra, graded ring.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>BGKJLR14</span>]   <b class='BibAuthor'>Barakat, M., Gutsche, S., Kirschmer, M., Jambor, S., Lange-Hegermann, M. and Robertz, D.</b>,
+    [<span class='BibKey'>BGKJLR22</span>]   <b class='BibAuthor'>Barakat, M., Gutsche, S., Kirschmer, M., Jambor, S., Lange-Hegermann, M. and Robertz, D.</b>,
      <i class='BibTitle'>GradedRingForHomalg, Endow Commutative Rings with an Abelian Grading,
-             Version 2026.12-01</i>
-     (<span class='BibYear'>2-14</span>)<br />
+             Version 2026.12-02</i>
+     (<span class='BibYear'>2-22</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/GradedRingForHomalg">https://homalg-project.github.io/pkg/GradedRingForHomalg</a></span>.
     </p>
@@ -90,9 +90,9 @@ bibtex: |
                           and Robertz, D.},
       title =            {{GradedRingForHomalg},  {Endow  Commutative Rings with
                           an         Abelian         Grading},         {V}ersion
-                          2026.12\texttt{\symbol{45}}01},
+                          2026.12\texttt{\symbol{45}}02},
       month =            {6\texttt{\symbol{45}}},
-      year =             {2\texttt{\symbol{45}}14},
+      year =             {2\texttt{\symbol{45}}22},
       note =             {GAP package},
       howpublished =     {\href
                           {https://homalg-project.github.io/pkg/GradedRingForHomalg}
@@ -100,6 +100,6 @@ bibtex: |
                           {}{}{}\texttt{pkg/}\discretionary
                           {}{}{}\texttt{GradedRingForHomalg}}},
       keywords =         {homological algebra; graded ring},
-      printedkey =       {BGKJLR14}
+      printedkey =       {BGKJLR22}
     }
 
