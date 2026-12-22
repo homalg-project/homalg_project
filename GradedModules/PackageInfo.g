@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "GradedModules",
 Subtitle := "A homalg based package for the Abelian category of finitely presented graded modules over computable graded rings",
-Version := "2026.12-01",
-Date := "2026-12-14",
+Version := "2026.12-02",
+Date := "2026-12-22",
 License := "GPL-2.0-or-later",
 
 Persons := [
