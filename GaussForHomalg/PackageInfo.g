@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "GaussForHomalg",
 Subtitle := "Gauss functionality for the homalg project",
-Version := "2026.12-01",
-Date := "2026-12-14",
+Version := "2026.12-02",
+Date := "2026-12-22",
 License := "GPL-2.0-or-later",
 
 Persons := [
