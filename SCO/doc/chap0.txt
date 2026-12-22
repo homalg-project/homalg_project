@@ -6,10 +6,10 @@
                    [1X SCO - Simplicial Cohomology of Orbifolds [101X
   
   
-                                   2026.12-01
+                                   2026.12-02
   
   
-                                16 December 2026
+                                22 December 2026
   
   
                                  Simon Görtzen
