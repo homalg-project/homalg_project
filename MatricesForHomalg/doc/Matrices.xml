@@ -35,6 +35,7 @@
 <#Include Label="HomalgDiagonalMatrix">
 <#Include Label="\*:MatrixBaseChange">
 <#Include Label="CoercedMatrix">
+<#Include Label="ConstructingFilter">
 
 </Section>
 
