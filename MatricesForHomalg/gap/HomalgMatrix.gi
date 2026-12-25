@@ -64,6 +64,99 @@ InstallMethod( Length,
 
   NumberColumns );
 
+##  <#GAPDoc Label="ConstructingFilter">
+##  <ManSection>
+##    <Attr Arg="M" Name="ConstructingFilter" Label="for homalg matrices"/>
+##    <Returns>the filter <C>IsHomalgMatrix</C></Returns>
+##    <Description>
+##      The &GAP; operations <C>Matrix</C>, <C>ZeroMatrix</C>, and <C>IdentityMatrix</C> accept a
+##      &homalg; matrix <A>M</A> as last argument. They return a new mutable &homalg; matrix over the
+##      &homalg; ring of <A>M</A>.
+##      <Example><![CDATA[
+##  gap> zz := HomalgRingOfIntegers( );
+##  Z
+##  gap> M := HomalgMatrix( [ 1, 2, 3, 4 ], 2, 2, zz );
+##  <A 2 x 2 matrix over an internal ring>
+##  gap> N := Matrix( [ [ 5, 6, 7 ], [ 8, 9, 10 ] ], M );
+##  <A 2 x 3 mutable matrix over an internal ring>
+##  gap> Display( N );
+##  [ [   5,   6,   7 ],
+##    [   8,   9,  10 ] ]
+##  gap> ZeroMatrix( 2, 3, M );
+##  <An initial 2 x 3 matrix over an internal ring>
+##  gap> IdentityMatrix( 2, M );
+##  <An initial identity 2 x 2 matrix over an internal ring>
+##  ]]></Example>
+##    </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##
+##  one filter suffices for all rings, since the ring determines the type
+##  of its matrices
+InstallMethod( ConstructingFilter,
+        "for homalg matrices",
+        [ IsHomalgMatrix ],
+        
+  M -> IsHomalgMatrix );
+
+##
+InstallTagBasedMethod( NewMatrix,
+        IsHomalgMatrix,
+        
+  function( filter, R, nr_columns, list )
+    local nr_rows, matrix;
+    
+    if not IsHomalgRing( R ) then
+        Error( "the base domain must be a homalg ring\n" );
+    fi;
+    
+    if Length( list ) = 0 then
+        nr_rows := 0;
+    elif IsList( list[1] ) or IsVectorObj( list[1] ) then
+        nr_rows := Length( list );
+        if ForAny( list, row -> Length( row ) <> nr_columns ) then
+            Error( "the length of each row must be the number of columns\n" );
+        fi;
+        list := Concatenation( List( list, row -> List( [ 1 .. nr_columns ], j -> row[j] ) ) );
+    elif nr_columns = 0 or Length( list ) mod nr_columns <> 0 then
+        Error( "the length of the list must be a multiple of the number of columns\n" );
+    else
+        nr_rows := Length( list ) / nr_columns;
+    fi;
+    
+    if nr_rows = 0 or nr_columns = 0 then
+        return HomalgInitialMatrix( nr_rows, nr_columns, R );
+    fi;
+    
+    matrix := HomalgMatrix( list, nr_rows, nr_columns, R );
+    
+    ## the methods for matrix objects in the GAP library write into new matrices
+    SetIsMutableMatrix( matrix, true );
+    
+    return matrix;
+    
+end );
+
+##
+InstallTagBasedMethod( NewZeroMatrix,
+        IsHomalgMatrix,
+        
+  function( filter, R, nr_rows, nr_columns )
+    
+    return HomalgInitialMatrix( nr_rows, nr_columns, R );
+    
+end );
+
+##
+InstallTagBasedMethod( NewIdentityMatrix,
+        IsHomalgMatrix,
+        
+  function( filter, R, n )
+    
+    return HomalgInitialIdentityMatrix( n, R );
+    
+end );
+
 ####################################
 #
 # methods for operations:
@@ -1928,6 +2021,29 @@ InstallMethod( \^,
         return Iterated( ListWithIdenticalEntries( pow, A ), \* );
         
     fi;
+    
+end );
+
+##  the method in the GAP library may return a matrix with entries in a larger
+##  ring, e.g., with rational entries for a matrix over the integers
+InstallMethod( InverseMutable,
+        "for homalg matrices",
+        [ IsHomalgMatrix ],
+        
+  function( M )
+    local N;
+    
+    if NumberRows( M ) <> NumberColumns( M ) then
+        Error( "the matrix is not quadratic\n" );
+    fi;
+    
+    N := LeftInverse( M );
+    
+    if IsBool( N ) then
+        return fail;
+    fi;
+    
+    return Matrix( Unpack( N ), NumberColumns( N ), N );
     
 end );
 
