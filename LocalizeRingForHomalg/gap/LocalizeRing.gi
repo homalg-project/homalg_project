@@ -849,6 +849,10 @@ InstallMethod( CreateHomalgMatrixFromList,
         
   function( L, R )
     
+    if IsEmpty( L ) then
+        Error( "the given list of matrix entries is empty\n" );
+    fi;
+    
     if IsList( L[1] ) then
         return CreateHomalgMatrixFromList( L, Length( L ), Length( L[1] ), R );
     fi;
@@ -864,6 +868,10 @@ InstallMethod( CreateHomalgMatrixFromList,
         
   function( L, r, c, R )
     local cR, denom, denoms, factors, a, d, e;
+    
+    if IsEmpty( L ) then
+        Error( "the given list of matrix entries is empty\n" );
+    fi;
     
     if IsList( L[1] ) then
         L := Concatenation( L );

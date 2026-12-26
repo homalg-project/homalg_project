@@ -37,6 +37,12 @@ gap> entries( M );
 gap> AddToMatElm( M, 1, 2, b, R );
 gap> entries( M );
 [ [ "0", "7/15" ], [ "0", "0" ] ]
+gap> CreateHomalgMatrixFromList( [ ], R );
+Error, the given list of matrix entries is empty
+
+gap> CreateHomalgMatrixFromList( [ ], 0, 3, R );
+Error, the given list of matrix entries is empty
+
 
 # a polynomial ring localized at the origin
 gap> Q := HomalgFieldOfRationalsInSingular( ) * "x,y";;
