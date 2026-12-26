@@ -2130,7 +2130,12 @@ InstallMethod( PostMakeImmutable,
         
   function( A )
     
-    MakeImmutable( Eval( A )!.matrix );
+    A := Eval( A );
+    
+    ## GaussForHomalg stores sparse matrices without a hull
+    if IsInternalMatrixHull( A ) then
+        MakeImmutable( A!.matrix );
+    fi;
     
 end );
 
