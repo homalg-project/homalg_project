@@ -440,7 +440,7 @@ InstallMethod( SetMatElm,
     
     #add these matrices
     e := Eval( HomalgLocalMatrix( M2, m[2], R ) + N );
-    SetIsMutableMatrix( e[1], true );
+    Eval( e[1] ); SetIsMutableMatrix( e[1], true );
     M!.Eval := e;
     
   end
@@ -471,7 +471,7 @@ InstallMethod( AddToMatElm,
     
     #and add this matrix to M
     e := Eval( M + N );
-    SetIsMutableMatrix( e[1], true );
+    Eval( e[1] ); SetIsMutableMatrix( e[1], true );
     M!.Eval := e;
     
   end
@@ -843,6 +843,64 @@ InstallMethod( CreateHomalgMatrixFromString,
 end );
 
 ##
+InstallMethod( CreateHomalgMatrixFromList,
+        "constructor for homalg matrices over local rings",
+        [ IsList, IsHomalgLocalRingRep ],
+        
+  function( L, R )
+    
+    if IsList( L[1] ) then
+        return CreateHomalgMatrixFromList( L, Length( L ), Length( L[1] ), R );
+    fi;
+    
+    return CreateHomalgMatrixFromList( L, Length( L ), 1, R );
+    
+end );
+
+##
+InstallMethod( CreateHomalgMatrixFromList,
+        "constructor for homalg matrices over local rings",
+        [ IsList, IsInt, IsInt, IsHomalgLocalRingRep ],
+        
+  function( L, r, c, R )
+    local cR, denom, denoms, factors, a, d, e;
+    
+    if IsList( L[1] ) then
+        L := Concatenation( L );
+    fi;
+    
+    if not ForAny( L, IsHomalgLocalRingElementRep ) then
+        TryNextMethod( );
+    fi;
+    
+    cR := AssociatedComputationRing( R );
+    
+    L := List( L, a -> a / R );
+    
+    ## the computation ring does not contain the entries but only their
+    ## numerators and denominators, so expand to a common denominator
+    denom := One( cR );
+    denoms := [ ];
+    factors := [ ]; ## factors[i] = denom / denoms[i]
+    
+    for a in L do
+        d := Denominator( a );
+        if not d in denoms then
+            e := Cancel( denom, d );
+            denom := denom * e[2];
+            factors := List( factors, f -> f * e[2] );
+            Add( denoms, d );
+            Add( factors, e[1] );
+        fi;
+    od;
+    
+    L := List( L, a -> Numerator( a ) * factors[Position( denoms, Denominator( a ) )] );
+    
+    return HomalgLocalMatrix( HomalgMatrix( L, r, c, cR ), denom, R );
+    
+end );
+
+##
 InstallMethod( SetRingProperties,
         "for homalg local rings",
         [ IsHomalgRing and IsLocal ],
@@ -959,17 +1017,13 @@ InstallMethod( LocalizeAt,
     
     SetConstructorForHomalgMatrices( localR,
             function( arg )
-              local R, r, ar, M;
+              local R, ar, M;
               
               R := arg[Length( arg )];
               
-              #at least be able to construct 1x1-matrices from lists of ring elements for the fallback IsUnit
-              if IsList( arg[1] ) and Length( arg[1] ) = 1 and IsHomalgLocalRingElementRep( arg[1][1] ) then
-              
-                r := arg[1][1];
-              
-                return HomalgLocalMatrix( HomalgMatrix( [ Numerator( r ) ], 1, 1, AssociatedComputationRing( R ) ), Denominator( r ), R );
-              
+              if IsList( arg[1] ) and not IsString( arg[1] ) and
+                 ForAny( Flat( arg[1] ), IsHomalgLocalRingElementRep ) then
+                  return CallFuncList( CreateHomalgMatrixFromList, arg );
               fi;
               
               ar := List( arg,
@@ -1063,7 +1117,11 @@ InstallGlobalFunction( HomalgLocalRingElement,
         if IsHomalgRing( arg[2] ) then
             ring := arg[2];
             ar := [ numer, One( AssociatedComputationRing( ring ) ), ring ];
-            properties := KnownTruePropertiesOfObject( numer ); ## FIXME: a huge potential for problems
+            if IsHomalgRingElement( numer ) then
+                properties := KnownTruePropertiesOfObject( numer ); ## FIXME: a huge potential for problems
+            else
+                properties := [ ];
+            fi;
             Add( ar, List( properties, ValueGlobal ) );  ## at least an empty list is inserted; avoids infinite loops
             return CallFuncList( HomalgLocalRingElement, ar );
         fi;
