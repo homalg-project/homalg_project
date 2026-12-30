@@ -1,7 +1,7 @@
 name: LocalizeRingForHomalg
-version: "2026.12-02"
+version: "2026.12-03"
 license: "GPL-2.0-or-later"
-date: 2026-12-22
+date: 2026-12-30
 description: |
     A Package for Localization of Polynomial Rings
 
@@ -36,11 +36,11 @@ packageinfo: https://homalg-project.github.io/homalg_project/LocalizeRingForHoma
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-02/LocalizeRingForHomalg-2026.12-02.tar.gz
+      url: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-03/LocalizeRingForHomalg-2026.12-03.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-02/LocalizeRingForHomalg-2026.12-02.zip
+      url: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-03/LocalizeRingForHomalg-2026.12-03.zip
 
-pdf: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-02/LocalizeRingForHomalg-2026.12-02-manual.pdf
+pdf: https://github.com/homalg-project/homalg_project/releases/download/LocalizeRingForHomalg-2026.12-03/LocalizeRingForHomalg-2026.12-03-manual.pdf
 
 abstract: |
     This package is part of the homalg-project and allows localization of a (computable) commutative ring at a (finitely generated) maximal ideal.
@@ -52,10 +52,10 @@ keywords: |
     homological algebra, local ring, submodule membership problem, syzygies, Mora.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>BLW22</span>]   <b class='BibAuthor'>Barakat, M., Lange-Hegermann, M. and Wagh, V.</b>,
+    [<span class='BibKey'>BLW30</span>]   <b class='BibAuthor'>Barakat, M., Lange-Hegermann, M. and Wagh, V.</b>,
      <i class='BibTitle'>LocalizeRingForHomalg, A Package for Localization of Polynomial Rings,
-             Version 2026.12-02</i>
-     (<span class='BibYear'>2-22</span>)<br />
+             Version 2026.12-03</i>
+     (<span class='BibYear'>2-30</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/LocalizeRingForHomalg">https://homalg-project.github.io/pkg/LocalizeRingForHomalg</a></span>.
     </p>
@@ -67,9 +67,9 @@ bibtex: |
                           and Wagh, V.},
       title =            {{LocalizeRingForHomalg},  {A  Package for Localization
                           of         Polynomial         Rings},        {V}ersion
-                          2026.12\texttt{\symbol{45}}02},
+                          2026.12\texttt{\symbol{45}}03},
       month =            {6\texttt{\symbol{45}}},
-      year =             {2\texttt{\symbol{45}}22},
+      year =             {2\texttt{\symbol{45}}30},
       note =             {GAP package},
       howpublished =     {\href
                           {https://homalg-project.github.io/pkg/LocalizeRingForHomalg}
@@ -78,6 +78,6 @@ bibtex: |
                           {}{}{}\texttt{LocalizeRingForHomalg}}},
       keywords =         {homological  algebra; local ring; submodule membership
                           problem; syzygies; Mora},
-      printedkey =       {BLW22}
+      printedkey =       {BLW30}
     }
 
