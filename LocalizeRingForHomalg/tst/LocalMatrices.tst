@@ -40,9 +40,10 @@ gap> entries( M );
 gap> CreateHomalgMatrixFromList( [ ], R );
 Error, the given list of matrix entries is empty
 
-gap> CreateHomalgMatrixFromList( [ ], 0, 3, R );
-Error, the given list of matrix entries is empty
-
+gap> CreateHomalgMatrixFromList( [ ], 0, 3, R ) = HomalgZeroMatrix( 0, 3, R );
+true
+gap> CreateHomalgMatrixFromList( [ ], 2, 3, R ) = HomalgZeroMatrix( 2, 3, R );
+true
 
 # a polynomial ring localized at the origin
 gap> Q := HomalgFieldOfRationalsInSingular( ) * "x,y";;

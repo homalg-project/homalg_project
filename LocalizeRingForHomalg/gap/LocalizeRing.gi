@@ -870,7 +870,7 @@ InstallMethod( CreateHomalgMatrixFromList,
     local cR, denom, denoms, factors, a, d, e;
     
     if IsEmpty( L ) then
-        Error( "the given list of matrix entries is empty\n" );
+        return HomalgZeroMatrix( r, c, R );
     fi;
     
     if IsList( L[1] ) then
