@@ -283,7 +283,7 @@ InstallMethod( ConvertHomalgMatrixViaFile,
             pointer := Concatenation( "homalg_file_", String( HOMALG_IO.FileNameCounter ) );
             HOMALG_IO.FileNameCounter := HOMALG_IO.FileNameCounter + 1;
         else
-            Error( "HOMALG_IO.FileNameCounter is not bound, filename creation for internal object failed.\n" );
+            Error( "HOMALG_IO.FileNameCounter is not bound, filename creation for internal object failed." );
         fi;
         
         if not IsBound( HOMALG_IO.PID ) or not IsInt( HOMALG_IO.PID ) then
@@ -311,7 +311,7 @@ InstallMethod( ConvertHomalgMatrixViaFile,
                     Exec( Concatenation( "/bin/rm -f \"", file, "\"" ) );
                 od;
             else
-                Error( "expecting a list of strings indicating file names to be deleted\n" );
+                Error( "expecting a list of strings indicating file names to be deleted" );
             fi;
         else
             Exec( Concatenation( "/bin/rm -f \"", filename, "\"" ) );
@@ -331,7 +331,7 @@ InstallMethod( SaveHomalgMatrixToFile,
     local fs;
     
     if IsExistingFile( filename ) then
-        Error( "the file ", filename, " already exists, please delete it first and then type return; to continue\n" );
+        Error( "the file ", filename, " already exists, please delete it first and then type return; to continue" );
         return SaveHomalgMatrixToFile( filename, M );
     fi;
     
@@ -356,7 +356,7 @@ InstallMethod( SaveHomalgMatrixToFile,
     if mode = "ListList" then
         
         if FileString( filename, GetListListOfHomalgMatrixAsString( M ) ) = fail then
-            Error( "unable to write in the file ", filename, "\n" );
+            Error( "unable to write in the file ", filename );
         fi;
         
     fi;
@@ -384,7 +384,7 @@ InstallMethod( LoadHomalgMatrixFromFile,
         str := StringFile( filename );
         
         if str = fail then
-            Error( "unable to read lines from the file ", filename, "\n" );
+            Error( "unable to read lines from the file ", filename );
         fi;
         
         if IsBound( R!.NameOfPrimitiveElement ) and
@@ -393,7 +393,7 @@ InstallMethod( LoadHomalgMatrixFromFile,
             z := R!.NameOfPrimitiveElement;
             
             if IsBoundGlobal( z ) then
-                Error( z, " is globally bound\n" );
+                Error( z, " is globally bound" );
             fi;
             
             BindGlobal( z, Z( Characteristic( R ) ^ DegreeOverPrimeField( R ) ) );

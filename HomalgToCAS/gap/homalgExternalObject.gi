@@ -74,7 +74,7 @@ InstallMethod( homalgPointer,
         
   function( o )
     
-    Error( "expected an external object but received a string\n" );
+    Error( "expected an external object but received a string" );
     
 end );
 
@@ -85,7 +85,7 @@ InstallMethod( homalgPointer,
         
   function( o )
     
-    Error( "expected an external object\n" );
+    Error( "expected an external object" );
     
 end );
 
@@ -234,14 +234,14 @@ InstallGlobalFunction( homalgExternalObject,
         elif IsFilter( ar ) then
             Add( properties, ar );
         else
-            Error( "this argument (now assigned to ar) should be in { IsRecord, IsType, IsFilter }\n" );
+            Error( "this argument (now assigned to ar) should be in { IsRecord, IsType, IsFilter }" );
         fi;
     od;
     
     if IsBound( stream ) then
         obj := rec( pointer := arg[1], cas := arg[2], stream := stream );
     else
-        Error( "no stream specified\n" );
+        Error( "no stream specified" );
     fi;
     
     if not IsBound( type ) then

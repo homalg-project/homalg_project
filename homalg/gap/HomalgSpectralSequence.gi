@@ -496,7 +496,7 @@ InstallMethod( UnderlyingBicomplex,
         return E!.bicomplex;
     fi;
     
-    Error( "it seems that the spectral sequence does not stem from a bicomplex\n" );
+    Error( "it seems that the spectral sequence does not stem from a bicomplex" );
     
 end );
 

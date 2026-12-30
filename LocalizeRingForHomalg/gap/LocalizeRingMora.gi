@@ -89,7 +89,7 @@ InstallMethod( CreateHomalgTableForLocalizedRingsWithMora,
     local globalRP, RP;
     
     if LoadPackage( "RingsForHomalg" ) <> true then
-        Error( "the package RingsForHomalg failed to load\n" );
+        Error( "the package RingsForHomalg failed to load" );
     fi;
     
     if not ValueGlobal( "IsHomalgExternalRingInSingularRep" )( globalR ) then

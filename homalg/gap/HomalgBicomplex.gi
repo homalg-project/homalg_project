@@ -294,7 +294,7 @@ InstallMethod( CertainObject,
     local bidegree, C, obj_p;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     bidegree := B!.bidegree_getter( pq );
@@ -429,7 +429,7 @@ InstallMethod( CertainVerticalMorphism,
     local bidegree, C, obj_p, mor;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     bidegree := B!.bidegree_getter( pq );
@@ -465,7 +465,7 @@ InstallMethod( CertainVerticalMorphism,
     local bidegree, C, mor_p;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     bidegree := B!.bidegree_getter( pq );
@@ -491,7 +491,7 @@ InstallMethod( CertainHorizontalMorphism,
     local bidegree, C, mor_p;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     bidegree := B!.bidegree_getter( pq );
@@ -517,7 +517,7 @@ InstallMethod( CertainHorizontalMorphism,
     local bidegree, C, obj_p, mor;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     bidegree := B!.bidegree_getter( pq );
@@ -633,13 +633,13 @@ InstallMethod( MorphismOfTotalComplex,
             if diff = horizontal then
                 mor := CertainHorizontalMorphism( B, pq_source );
                 if mor = fail then
-                    Error( "expected a horizontal morphism at bidegree ", pq_source, " but received fail\n" );
+                    Error( "expected a horizontal morphism at bidegree ", pq_source, " but received fail" );
                 fi;
                 Add( augment, mor );
             elif diff = vertical then
                 mor := CertainVerticalMorphism( B, pq_source );
                 if mor = fail then
-                    Error( "expected a vertical morphism at bidegree ", pq_source, " but received fail\n" );
+                    Error( "expected a vertical morphism at bidegree ", pq_source, " but received fail" );
                 fi;
                 Add( augment, mor );
             else
@@ -780,13 +780,13 @@ InstallGlobalFunction( HomalgBicomplex,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     C := arg[1];
     
     if not IsHomalgComplex( C ) or not IsHomalgComplex( LowestDegreeObject( C ) ) then
-        Error( "the first argument is not a complex of complexes\n" );
+        Error( "the first argument is not a complex of complexes" );
     fi;
     
     if nargs > 1 and IsString( arg[nargs] ) and Length( arg[nargs] ) > 0 and LowercaseString( arg[nargs]{[1]} )= "t" then

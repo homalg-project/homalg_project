@@ -27,7 +27,7 @@ InstallMethod( DefectOfExactness,
     #    return CertainObject( C, i );
     
     if PositionSet( degrees, i ) = fail then
-        Error( "the second argument ", i, " is outside the degree range of the complex\n" );
+        Error( "the second argument ", i, " is outside the degree range of the complex" );
     elif i = degrees[1] then
         mor := CertainMorphism( C, i + 1 );
         def := Cokernel( mor );
@@ -59,7 +59,7 @@ InstallMethod( DefectOfExactness,
     #    return CertainObject( C, i );
     
     if PositionSet( degrees, i ) = fail then
-        Error( "the second argument ", i, " is outside the degree range of the complex\n" );
+        Error( "the second argument ", i, " is outside the degree range of the complex" );
     elif i = degrees[1] then
         mor := CertainMorphism( C, i );
         def := Kernel( mor );
@@ -84,7 +84,7 @@ InstallMethod( Homology,
   function( C, i )
     
     if IsCocomplexOfFinitelyPresentedObjectsRep( C ) then
-        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead\n" );
+        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( C, i );
@@ -99,7 +99,7 @@ InstallMethod( Cohomology,
   function( C, i )
     
     if IsComplexOfFinitelyPresentedObjectsRep( C ) then
-        Error( "this is a complex: use \033[1mHomology\033[0m instead\n" );
+        Error( "this is a complex: use \033[1mHomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( C, i );
@@ -366,7 +366,7 @@ InstallMethod( Homology, ### defines: Homology (HomologyModules)
   function( C )
     
     if IsCocomplexOfFinitelyPresentedObjectsRep( C ) then
-        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead\n" );
+        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( C );
@@ -381,7 +381,7 @@ InstallMethod( Cohomology, ### defines: Cohomology (CohomologyModules)
   function( C )
     
     if IsComplexOfFinitelyPresentedObjectsRep( C ) then
-        Error( "this is a complex: use \033[1mHomology\033[0m instead\n" );
+        Error( "this is a complex: use \033[1mHomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( C );
@@ -553,7 +553,7 @@ InstallMethod( Resolution, ### defines: Resolution (generalizes ResolveShortExac
         j := HighestDegree( d_psi );
         
         if j <> HighestDegree( d_phi ) then
-            Error( "the highest degrees of the two chain morphisms in the horse shoe do not coincide\n" );
+            Error( "the highest degrees of the two chain morphisms in the horse shoe do not coincide" );
         fi;
         
         psi := CertainMorphism( d_psi, j );
@@ -903,7 +903,7 @@ InstallMethod( ConnectingHomomorphism,
     l := Length( degrees );
     
     if l < 2 then
-        Error( "complex too small\n" );
+        Error( "complex too small" );
     fi;
     
     S := DefectOfExactness( LowestDegreeObject( E ) );
@@ -936,7 +936,7 @@ InstallMethod( ConnectingHomomorphism,
     l := Length( degrees );
     
     if l < 2 then
-        Error( "cocomplex too small\n" );
+        Error( "cocomplex too small" );
     fi;
     
     S := DefectOfExactness( HighestDegreeObject( E ) );
@@ -1116,7 +1116,7 @@ InstallMethod( Resolution, ### defines: Resolution
           HZB, Z, ZB, PZ, relZ, BFZ, BF, i, FZ;
     
     if not IsComplex( C ) then
-        Error( "the second argument is not a complex\n" );
+        Error( "the second argument is not a complex" );
     fi;
     
     # Do the HorseShoeResolution in that case
@@ -1356,7 +1356,7 @@ InstallMethod( Resolution, ### defines: Resolution
           i, BZH, Z, PZ, relZ, BZ, ZF, BFQ, BF;
     
     if not IsComplex( C ) then
-        Error( "the second argument is not a cocomplex\n" );
+        Error( "the second argument is not a cocomplex" );
     fi;
     
     # Do the HorseShoeResolution in that case

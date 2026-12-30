@@ -139,12 +139,12 @@ InstallMethod( DataOfCoordinateRingOfGraph,
     if HasIndeterminatesOfPolynomialRing( T ) then
         indetsT := IndeterminatesOfPolynomialRing( T );
         if not IsIdenticalObj( r, CoefficientsRing( T ) ) then
-            Error( "different coefficient rings are not supported yet\n" );
+            Error( "different coefficient rings are not supported yet" );
         fi;
     elif HasAmbientRing( T ) and HasIndeterminatesOfPolynomialRing( AmbientRing( T ) ) then
         indetsT := IndeterminatesOfPolynomialRing( AmbientRing( T ) );
         if not IsIdenticalObj( r, CoefficientsRing( AmbientRing( T ) ) ) then
-            Error( "different coefficient rings are not supported yet\n" );
+            Error( "different coefficient rings are not supported yet" );
         fi;
     fi;
     

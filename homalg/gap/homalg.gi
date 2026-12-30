@@ -48,7 +48,7 @@ InstallGlobalFunction( LogicalImplicationsForTwoHomalgObjects,
     len := Length( statement );
     
     if len < 5 then
-        Error( "the first argument must be a list of length at least 5\n" );
+        Error( "the first argument must be a list of length at least 5" );
     fi;
     
     prop_obj := statement[1];
@@ -303,7 +303,7 @@ InstallGlobalFunction( InstallLogicalImplicationsForHomalgObjects,
     nargs := Length( arg );
     
     if nargs < 2 then
-        Error( "too few arguments\n" );
+        Error( "too few arguments" );
     fi;
     
     properties := arg[1];

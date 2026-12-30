@@ -179,7 +179,7 @@ InstallMethod( NormalizeGradedMorphism,
     degN := Set( List( DegreesOfGenerators( N ), HomalgElementToInteger ) );
     
     if degM <> [ ] and degN <> [ ] and ( not Length( degM ) = 1 or not degM = degN ) then
-        Error( "expected source and target to be generated in the same degree\n" );
+        Error( "expected source and target to be generated in the same degree" );
     fi;
     
     K := CoefficientsRing( S );
@@ -415,14 +415,14 @@ InstallMethod( GradedMap,
         source2 := source[1];
         pos_s := source[2];
         if not IsBound( SetsOfRelations( source2 )!.( pos_s ) ) then
-          Error( "the source module does not possess a ", source[2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)\n" );
+          Error( "the source module does not possess a ", source[2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)" );
         fi;
         degrees_s := DegreesOfGenerators( source2 );
       elif Length( source ) = 2 and IsHomalgModule( source[1] ) and IsPosInt( source[2] ) then
         source2 := GradedModule( source[1], S );
         pos_s := source[2];
         if not IsBound( SetsOfRelations( source2 )!.( pos_s ) ) then
-          Error( "the source module does not possess a ", source[2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)\n" );
+          Error( "the source module does not possess a ", source[2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)" );
         fi;
       elif IsHomogeneousList( source ) and ( source = [] or IsInt( source[1] ) ) then
         degrees_s := source;
@@ -467,7 +467,7 @@ InstallMethod( GradedMap,
         target2 := target[1];
         pos_t := target[2];
         if not IsBound( SetsOfRelations( target2 )!.( pos_t ) ) then
-          Error( "the target module does not possess a ", target[2], ". set of relations (this positive number is given as the second entry of the list provided as the third argument)\n" );
+          Error( "the target module does not possess a ", target[2], ". set of relations (this positive number is given as the second entry of the list provided as the third argument)" );
         fi;
       elif IsHomogeneousList( target ) and ( target = [] or IsInt( target[1] ) ) then
         degrees_t := target;

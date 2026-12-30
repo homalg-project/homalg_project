@@ -104,7 +104,7 @@ InstallGlobalFunction( LaunchCAS,
     if IsString( HOMALG_IO_CAS ) then
         HOMALG_IO_CAS := ValueGlobal( HOMALG_IO_CAS );
     else
-        Error( "for security reasons LaunchCAS only accepts a string (as a first argument) which points to a HOMALG_IO_CAS record\n" );
+        Error( "for security reasons LaunchCAS only accepts a string (as a first argument) which points to a HOMALG_IO_CAS record" );
     fi;
     
     if IsBound( HOMALG_IO_CAS.LaunchCAS ) and IsFunction( HOMALG_IO_CAS.LaunchCAS ) then
@@ -112,13 +112,13 @@ InstallGlobalFunction( LaunchCAS,
         s := CallFuncList( HOMALG_IO_CAS.LaunchCAS, arg );
         
         if s = fail then
-            Error( "the alternative launcher returned fail\n" );
+            Error( "the alternative launcher returned fail" );
         fi;
         
     else
         
         if LoadPackage( "IO_ForHomalg" ) <> true then
-            Error( "the package IO_ForHomalg failed to load\n" );
+            Error( "the package IO_ForHomalg failed to load" );
         fi;
         
         s := CallFuncList( LaunchCAS_IO_ForHomalg, Concatenation( [ HOMALG_IO_CAS ], arg{[ 2 .. nargs ]} ) );
@@ -201,7 +201,7 @@ InstallGlobalFunction( InitializeMacros,
     local names, component, macros_names;
     
     if not IsRecord( macros ) then
-        Error( "the second argument must be a record\n" );
+        Error( "the second argument must be a record" );
     fi;
     
     names := SortedList( NamesOfComponents( macros ) );

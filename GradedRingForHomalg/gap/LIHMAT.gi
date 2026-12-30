@@ -148,7 +148,7 @@ InstallMethod( NonTrivialDegreePerRow,
     local S, degs, col_pos, f;
     
     if Length( col_degrees ) <> NumberColumns( C ) then
-        Error( "the number of entries in the list of column degrees does not match the number of columns of the matrix\n" );
+        Error( "the number of entries in the list of column degrees does not match the number of columns of the matrix" );
     fi;
     
     if IsOne( C ) then
@@ -205,7 +205,7 @@ InstallMethod( NonTrivialDegreePerColumn,
     local S, degs, row_pos, f;
     
     if Length( row_degrees ) <> NumberRows( C ) then
-        Error( "the number of entries in the list of row degrees does not match the number of rows of the matrix\n" );
+        Error( "the number of entries in the list of row degrees does not match the number of rows of the matrix" );
     fi;
     
     if IsOne( C ) then

@@ -707,7 +707,7 @@ InstallMethod( ElementarySymmetricPolynomial,
     l := Length( indets );
     
     if l = 0 then
-        Error( "the list of indeterminates (resp. ring elements) is empty\n" );
+        Error( "the list of indeterminates (resp. ring elements) is empty" );
     fi;
     
     zero := 0 * Sum( indets );
@@ -738,7 +738,7 @@ InstallGlobalFunction( ExpressSymmetricPolynomialInElementarySymmetricPolynomial
     
     if Length( indets ) <> Length( elmsym ) then
         Error( "the number of indeterminates and the number of placeholders",
-               "of elementary symmetric polynomials must coincide\n" );
+               "of elementary symmetric polynomials must coincide" );
     fi;
     
     symm := 0 * Sum( indets );
@@ -877,7 +877,7 @@ InstallMethod( \+,
     local P;
     
     if not IsIdenticalObj( GrothendieckGroup( P1 ), GrothendieckGroup( P2 ) ) then
-        Error( "the Grothendieck groups of the two elements are not identical\n" );
+        Error( "the Grothendieck groups of the two elements are not identical" );
     fi;
     
     P := UnderlyingModuleElement( P1 ) + UnderlyingModuleElement( P2 );
@@ -905,7 +905,7 @@ InstallMethod( \+,
     K_0 := GrothendieckGroup( P1 );
     
     if not IsIdenticalObj( K_0, GrothendieckGroup( P2 ) ) then
-        Error( "the Grothendieck groups of the two elements are not identical\n" );
+        Error( "the Grothendieck groups of the two elements are not identical" );
     fi;
     
     chi := AssociatedPolynomial( P1 ) + AssociatedPolynomial( P2 );
@@ -982,11 +982,11 @@ InstallMethod( \*,
     dim := AmbientDimension( poly1 );
     
     if dim <> AmbientDimension( poly2 ) then
-        Error( "polynomials are defined modulo different powers\n" );
+        Error( "polynomials are defined modulo different powers" );
     fi;
     
     if poly1!.indeterminate <> poly2!.indeterminate then
-        Error( "indeterminates of polynomials differ\n" );
+        Error( "indeterminates of polynomials differ" );
     fi;
     
     p1 := poly1!.polynomial;
@@ -1034,13 +1034,13 @@ InstallMethod( InverseOp,
     poly := poly!.polynomial;
     
     if IsZero( poly ) then
-        Error( "division by the zero polynomial\n" );
+        Error( "division by the zero polynomial" );
     fi;
     
     const := CoefficientsOfUnivariatePolynomial( poly )[1];
     
     if IsZero( const ) then
-        Error( "the polynomial is not invertible\n" );
+        Error( "the polynomial is not invertible" );
     fi;
     
     poly := poly / const;
@@ -1163,15 +1163,15 @@ InstallMethod( CreateElementOfGrothendieckGroupOfProjectiveSpace,
     K_0 := Range( UnderlyingMorphism( elm ) );
     
     if not IsHomalgLeftObjectOrMorphismOfLeftObjects( K_0 ) then
-        Error( "the Grothendieck group must be defined as a left module\n" );
+        Error( "the Grothendieck group must be defined as a left module" );
     elif not ( HasIsFree( K_0 ) and IsFree( K_0 ) ) then
-        Error( "the Grothendieck group is either not free or not known to be free\n" );
+        Error( "the Grothendieck group is either not free or not known to be free" );
     fi;
     
     rank := Rank( K_0 );
     
     if rank < 1 then
-        Error( "the rank of the Grothendieck group must be greater than 0\n" );
+        Error( "the rank of the Grothendieck group must be greater than 0" );
     fi;
     
     P := rec( );
@@ -1196,7 +1196,7 @@ InstallMethod( CreateElementOfGrothendieckGroupOfProjectiveSpace,
     local rank, l;
     
     if not IsHomalgLeftObjectOrMorphismOfLeftObjects( K_0 ) then
-        Error( "the Grothendieck group must be defined as a left module\n" );
+        Error( "the Grothendieck group must be defined as a left module" );
     fi;
     
     rank := Rank( K_0 );

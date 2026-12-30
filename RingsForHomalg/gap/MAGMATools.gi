@@ -425,7 +425,7 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                    local R, v, hilb;
                    
                    if Set( weights ) <> [ 1 ] then
-                       Error( "the homalgTable entry CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries for MAGMA does not yet support weights\n" );
+                       Error( "the homalgTable entry CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries for MAGMA does not yet support weights" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -445,7 +445,7 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                    R := HomalgRing( mat );
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only radical of one-column matrices is supported\n" );
+                       Error( "only radical of one-column matrices is supported" );
                    fi;
                    
                    mat := EntriesOfHomalgMatrix( mat );
@@ -550,9 +550,9 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                    if HasRelativeIndeterminatesOfPolynomialRing( R ) then
                        y := RelativeIndeterminatesOfPolynomialRing( R );
                        if y <> var then
-                           Error( "the list of given variables does not coincide with the list of relative indeterminates\n" );
+                           Error( "the list of given variables does not coincide with the list of relative indeterminates" );
                        elif Length( y ) > 1 then
-                           Error( "this table entry can only handle univariate polynomial rings over some base ring\n" );
+                           Error( "this table entry can only handle univariate polynomial rings over some base ring" );
                        fi;
                        y := y[1];
                        
@@ -589,7 +589,7 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                    if HasRelativeIndeterminatesOfPolynomialRing( R ) then
                        y := RelativeIndeterminatesOfPolynomialRing( R );
                        if Length( y ) > 1 then
-                           Error( "this table entry can only handle univariate polynomial rings over some base ring\n" );
+                           Error( "this table entry can only handle univariate polynomial rings over some base ring" );
                        fi;
                        y := y[1];
                        
@@ -609,9 +609,9 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                    if HasRelativeIndeterminatesOfPolynomialRing( R ) then
                        y := RelativeIndeterminatesOfPolynomialRing( R );
                        if y <> [ var ] then
-                           Error( "the list of given variables does not coincide with the list of relative indeterminates\n" );
+                           Error( "the list of given variables does not coincide with the list of relative indeterminates" );
                        elif Length( y ) > 1 then
-                           Error( "this table entry can only handle univariate polynomial rings over some base ring\n" );
+                           Error( "this table entry can only handle univariate polynomial rings over some base ring" );
                        fi;
                        y := y[1];
                    else
@@ -671,7 +671,7 @@ BindGlobal( "CommonHomalgTableForMAGMATools",
                  function( p, L )
                    
                    if Length( L ) > 2 then
-                       Error( "MAGMA only supports Evaluate( p, var1, val1, var2, val2, ...)\n" );
+                       Error( "MAGMA only supports Evaluate( p, var1, val1, var2, val2, ...)" );
                    fi;
                    
                    return homalgSendBlocking( [ "Evaluate(", p, L, ")" ], "break_lists", "Evaluate" );

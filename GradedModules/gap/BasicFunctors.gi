@@ -282,7 +282,7 @@ BindGlobal( "_Functor_GradedHom_OnGradedMaps",     ### defines: GradedHom (morph
         psi := GradedMap( Hom( UnderlyingModule( arg_before_pos[1] ), UnderlyingMorphismMutable( phi ) ), F_source, F_target );
         
     else
-        Error( "wrong input\n" );
+        Error( "wrong input" );
     fi;
     
     if HasIsMorphism( phi ) and IsMorphism( phi ) then
@@ -361,7 +361,7 @@ InstallMethod( LeftDualizingFunctor,
         if IsBound( S!.creation_number ) then
             S!.Functor_R_Hom := LeftDualizingFunctor( S, Concatenation( "Graded_R", String( S!.creation_number ), "_GradedHom" ) );
         else
-            Error( "the homalg ring doesn't have a creation number\n" );
+            Error( "the homalg ring doesn't have a creation number" );
         fi;
     fi;
     
@@ -391,7 +391,7 @@ InstallMethod( RightDualizingFunctor,
         if IsBound( S!.creation_number ) then
             S!.Functor_Hom_R := RightDualizingFunctor( S, Concatenation( "Graded_GradedHom_R", String( S!.creation_number ) ) );
         else
-            Error( "the homalg ring doesn't have a creation number\n" );
+            Error( "the homalg ring doesn't have a creation number" );
         fi;
     fi;
     
@@ -427,7 +427,7 @@ BindGlobal( "_Functor_TensorProduct_OnGradedModules", ### defines: TensorProduct
     
     ## do not use CheckIfTheyLieInTheSameCategory here
     if not IsIdenticalObj( S, HomalgRing( N ) ) then
-        Error( "the rings of the source and target modules are not identical\n" );
+        Error( "the rings of the source and target modules are not identical" );
     fi;
     
     degM := DegreesOfGenerators( M );
@@ -476,7 +476,7 @@ BindGlobal( "_Functor_TensorProduct_OnGradedMaps", ### defines: TensorProduct (m
         psi := GradedMap( TensorProduct( UnderlyingModule( arg_before_pos[1] ), UnderlyingMorphismMutable( phi ) ), F_source, F_target );
         
     else
-        Error( "wrong input\n" );
+        Error( "wrong input" );
     fi;
     
     if HasIsMorphism( phi ) and IsMorphism( phi ) then

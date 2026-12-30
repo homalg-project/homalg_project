@@ -217,7 +217,7 @@ InstallValue( CommonHomalgTableForLocalizedRingsAtPrimeIdealsTools,
                    R := HomalgRing( p );
                    
                    if not Indeterminates( R ) = [ y ] then
-                       Error( "the ring is not a univariate polynomial ring over a base ring\n" );
+                       Error( "the ring is not a univariate polynomial ring over a base ring" );
                    fi;
                    
                    return CoefficientsOfUnivariatePolynomial( EvalRingElement( p ), EvalRingElement( y ) );

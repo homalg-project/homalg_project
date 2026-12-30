@@ -178,7 +178,7 @@ InstallMethod( CertainObject,
     local Epq;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     if not IsBound(Er!.(String( pq ))) then
@@ -274,7 +274,7 @@ InstallMethod( CertainMorphism,
     local Epq;
     
     if not ForAll( pq, IsInt ) or not Length( pq ) = 2 then
-        Error( "the second argument must be a list of two integers\n" );
+        Error( "the second argument must be a list of two integers" );
     fi;
     
     if not IsBound(Er!.(String( pq ))) then
@@ -324,7 +324,7 @@ InstallMethod( UnderlyingBicomplex,
         return Er!.bicomplex;
     fi;
     
-    Error( "it seems that the bigraded object does not stem from a bicomplex\n" );
+    Error( "it seems that the bigraded object does not stem from a bicomplex" );
     
 end );
 

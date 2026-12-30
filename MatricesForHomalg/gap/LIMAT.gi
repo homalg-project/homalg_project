@@ -1124,7 +1124,7 @@ InstallMethod( CertainRows,
   function( M, plist )
     
     if not IsSubset( [ 1 .. NumberRows( M ) ], plist ) then
-        Error( "the list of row positions ", plist, " must be in the range [ 1 .. ", NumberRows( M ), " ]\n" );
+        Error( "the list of row positions ", plist, " must be in the range [ 1 .. ", NumberRows( M ), " ]" );
     fi;
     
     if NumberRows( M ) = 0 or plist = [ 1 .. NumberRows( M ) ] then
@@ -1149,7 +1149,7 @@ InstallMethod( CertainColumns,
   function( M, plist )
     
     if not IsSubset( [ 1 .. NumberColumns( M ) ], plist ) then
-        Error( "the list of column positions ", plist, " must be in the range [ 1 .. ", NumberColumns( M ), " ]\n" );
+        Error( "the list of column positions ", plist, " must be in the range [ 1 .. ", NumberColumns( M ), " ]" );
     fi;
     
     if NumberColumns( M ) = 0 or plist = [ 1 .. NumberColumns( M ) ] then
@@ -1189,11 +1189,11 @@ InstallMethod( UnionOfRowsOp,
     fi;
     
     if not ForAll( L, x -> IsIdenticalObj( HomalgRing( x ), R ) ) then
-        Error( "the matrices are not defined over identically the same ring\n" );
+        Error( "the matrices are not defined over identically the same ring" );
     fi;
     
     if not ForAll( L, x -> NumberColumns( x ) = c ) then
-        Error( "the matrices are not stackable, since they do not all have the same number of columns\n" );
+        Error( "the matrices are not stackable, since they do not all have the same number of columns" );
     fi;
     
     filtered_L := Filtered( L, x -> not IsEmptyMatrix( x ) );
@@ -1243,11 +1243,11 @@ InstallMethod( UnionOfColumnsOp,
     fi;
     
     if not ForAll( L, x -> IsIdenticalObj( HomalgRing( x ), R ) ) then
-        Error( "the matrices are not defined over identically the same ring\n" );
+        Error( "the matrices are not defined over identically the same ring" );
     fi;
     
     if not ForAll( L, x -> NumberRows( x ) = r ) then
-        Error( "the matrices are not augmentable, since they do not all have the same number of rows\n" );
+        Error( "the matrices are not augmentable, since they do not all have the same number of rows" );
     fi;
     
     filtered_L := Filtered( L, x -> not IsEmptyMatrix( x ) );
@@ -1282,7 +1282,7 @@ InstallMethod( DiagMat,
   function( R, l )
     
     if not ForAll( l, IsHomalgMatrix ) then
-        Error( "at least one of the matrices in the list is not a homalg matrix\n" );
+        Error( "at least one of the matrices in the list is not a homalg matrix" );
     fi;
     
     if Length( l ) = 1 then
@@ -1290,7 +1290,7 @@ InstallMethod( DiagMat,
     fi;
     
     if not ForAll( l, a -> IsIdenticalObj( HomalgRing( a ), R ) ) then
-        Error( "the matrices are not defined over identically the same ring\n" );
+        Error( "the matrices are not defined over identically the same ring" );
     fi;
     
     TryNextMethod( );
@@ -1347,7 +1347,7 @@ InstallMethod( KroneckerMat,
   function( A, B )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     TryNextMethod( );
@@ -1434,7 +1434,7 @@ InstallMethod( DualKroneckerMat,
   function( A, B )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     TryNextMethod( );
@@ -1525,7 +1525,7 @@ InstallMethod( \*,
     R := HomalgRing( a );
     
     if R <> fail and not IsIdenticalObj( R, HomalgRing( A ) ) then
-        Error( "the ring element and the matrix are not defined over identically the same ring\n" );
+        Error( "the ring element and the matrix are not defined over identically the same ring" );
     fi;
     
     TryNextMethod( );
@@ -1586,7 +1586,7 @@ InstallMethod( \*,
     R := HomalgRing( a );
     
     if R <> fail and not IsIdenticalObj( R, HomalgRing( A ) ) then
-        Error( "the ring element and the matrix are not defined over identically the same ring\n" );
+        Error( "the ring element and the matrix are not defined over identically the same ring" );
     fi;
     
     TryNextMethod( );
@@ -1644,15 +1644,15 @@ InstallMethod( \+,
   function( A, B )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the two matrices are not summable, since the first one has ", NumberRows( A ), " row(s), while the second ", NumberRows( B ), "\n" );
+        Error( "the two matrices are not summable, since the first one has ", NumberRows( A ), " row(s), while the second ", NumberRows( B ) );
     fi;
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the two matrices are not summable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberColumns( B ), "\n" );
+        Error( "the two matrices are not summable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberColumns( B ) );
     fi;
     
     TryNextMethod( );
@@ -1714,15 +1714,15 @@ InstallMethod( \-,
   function( A, B )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the two matrices are not subtractable, since the first one has ", NumberRows( A ), " row(s), while the second ", NumberRows( B ), "\n" );
+        Error( "the two matrices are not subtractable, since the first one has ", NumberRows( A ), " row(s), while the second ", NumberRows( B ) );
     fi;
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the two matrices are not subtractable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberColumns( B ), "\n" );
+        Error( "the two matrices are not subtractable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberColumns( B ) );
     fi;
     
     TryNextMethod( );
@@ -1786,11 +1786,11 @@ InstallMethod( \*,
   function( A, B )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberColumns( A ) <> NumberRows( B ) then
-        Error( "the two matrices are not composable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberRows( B ), " row(s)\n" );
+        Error( "the two matrices are not composable, since the first one has ", NumberColumns( A ), " column(s), while the second ", NumberRows( B ), " row(s)" );
     fi;
     
     TryNextMethod( );
@@ -1909,7 +1909,7 @@ InstallMethod( RightDivide,
   function( B, A )
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the first and the second matrix must have the same number of columns\n" );
+        Error( "the first and the second matrix must have the same number of columns" );
     fi;
     
     TryNextMethod( );
@@ -1969,11 +1969,11 @@ InstallMethod( RightDivide,
   function( B, A, L )
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the first and the second matrix must have the same number of columns\n" );
+        Error( "the first and the second matrix must have the same number of columns" );
     fi;
     
     if NumberColumns( A ) <> NumberColumns( L ) then
-        Error( "the first and the third matrix must have the same number of columns\n" );
+        Error( "the first and the third matrix must have the same number of columns" );
     fi;
     
     TryNextMethod( );
@@ -2037,7 +2037,7 @@ InstallMethod( LeftDivide,
   function( A, B )
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the first and the second matrix must have the same number of rows\n" );
+        Error( "the first and the second matrix must have the same number of rows" );
     fi;
     
     TryNextMethod( );
@@ -2097,11 +2097,11 @@ InstallMethod( LeftDivide,
   function( A, B, L )
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the first and the second matrix must have the same number of rows\n" );
+        Error( "the first and the second matrix must have the same number of rows" );
     fi;
     
     if NumberRows( A ) <> NumberRows( L ) then
-        Error( "the first and the third matrix must have the same number of rows\n" );
+        Error( "the first and the third matrix must have the same number of rows" );
     fi;
     
     TryNextMethod( );
@@ -2819,11 +2819,11 @@ InstallMethod( DecideZeroRows,
   function( L, B )
     
     if not IsIdenticalObj( HomalgRing( L ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberColumns( L ) <> NumberColumns( B ) then
-        Error( "the number of columns of the two matrices must coincide\n" );
+        Error( "the number of columns of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );
@@ -2903,11 +2903,11 @@ InstallMethod( DecideZeroColumns,
   function( L, B )
     
     if not IsIdenticalObj( HomalgRing( L ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberRows( L ) <> NumberRows( B ) then
-        Error( "the number of rows of the two matrices must coincide\n" );
+        Error( "the number of rows of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );
@@ -2987,11 +2987,11 @@ InstallMethod( DecideZeroRowsEffectively,
   function( A, B, T )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the number of columns of the two matrices must coincide\n" );
+        Error( "the number of columns of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );
@@ -3131,11 +3131,11 @@ InstallMethod( DecideZeroColumnsEffectively,
   function( A, B, T )
     
     if not IsIdenticalObj( HomalgRing( A ), HomalgRing( B ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the number of rows of the two matrices must coincide\n" );
+        Error( "the number of rows of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );
@@ -3275,11 +3275,11 @@ InstallMethod( SyzygiesGeneratorsOfRows,
   function( M1, M2 )
     
     if not IsIdenticalObj( HomalgRing( M1 ), HomalgRing( M2 ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberColumns( M1 ) <> NumberColumns( M2 ) then
-        Error( "the number of columns of the two matrices must coincide\n" );
+        Error( "the number of columns of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );
@@ -3382,11 +3382,11 @@ InstallMethod( SyzygiesGeneratorsOfColumns,
   function( M1, M2 )
     
     if not IsIdenticalObj( HomalgRing( M1 ), HomalgRing( M2 ) ) then
-        Error( "the two matrices are not defined over identically the same ring\n" );
+        Error( "the two matrices are not defined over identically the same ring" );
     fi;
     
     if NumberRows( M1 ) <> NumberRows( M2 ) then
-        Error( "the number of rows of the two matrices must coincide\n" );
+        Error( "the number of rows of the two matrices must coincide" );
     fi;
     
     TryNextMethod( );

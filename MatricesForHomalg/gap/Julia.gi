@@ -81,7 +81,7 @@ InstallMethod( ExportIndeterminatesToJulia,
         x_name := String( x );
         if IsBoundGlobal( x_name ) then
             if not IsHomalgRingElement( ValueGlobal( x_name ) ) then
-                Error( "the name ", x_name, " is not bound to a homalg ring element\n" );
+                Error( "the name ", x_name, " is not bound to a homalg ring element" );
             elif IsReadOnlyGlobal( x_name ) then
                 MakeReadWriteGlobal( x_name );
             fi;
@@ -110,7 +110,7 @@ InstallMethod( ExportRationalParametersToJulia,
         RemoveCharacters( x_name, "()" );
         if IsBoundGlobal( x_name ) then
             if not IsHomalgRingElement( ValueGlobal( x_name ) ) then
-                Error( "the name ", x_name, " is not bound to a homalg ring element\n" );
+                Error( "the name ", x_name, " is not bound to a homalg ring element" );
             elif IsReadOnlyGlobal( x_name ) then
                 MakeReadWriteGlobal( x_name );
             fi;

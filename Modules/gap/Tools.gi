@@ -74,7 +74,7 @@ InstallMethod( EliminateOverBaseRing,
           MonomsL, monomsL, monomSL, posL, coeffs, coeffsL;
     
     if not NumberColumns( M ) = 1 then
-        Error( "the number of columns must be 1\n" );
+        Error( "the number of columns must be 1" );
     fi;
     
     R := HomalgRing( M );
@@ -92,7 +92,7 @@ InstallMethod( EliminateOverBaseRing,
     fi;
     
     if not IsSubset( indets, elim ) then
-        Error( "the second argument is not a subset of the list of indeterminates\n" );
+        Error( "the second argument is not a subset of the list of indeterminates" );
     fi;
     
     L := Difference( indets, elim );
@@ -215,7 +215,7 @@ InstallMethod( SimplifiedInequalities,
     ineqs := List( ineqs, DecideZero );
     
     if ForAny( ineqs, IsZero ) then
-        Error( "the input list of inequalities contains a zero element\n" );
+        Error( "the input list of inequalities contains a zero element" );
     fi;
     
     ineqs := Set( ineqs );
@@ -269,7 +269,7 @@ InstallMethod( DefiningIdeal,
     elif NumberRows( m ) = 1 then
         ideal := RightSubmodule;
     else
-        Error( "the matrix of relations m of the residue class ring R has a weird shape\n" );
+        Error( "the matrix of relations m of the residue class ring R has a weird shape" );
     fi;
     
     return ideal( m );

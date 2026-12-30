@@ -220,7 +220,7 @@ InstallOtherMethod( Unbind\[\],
         
   function( L, i )
     
-    Error( "this operation is not permitted for lazy arrays\n" );
+    Error( "this operation is not permitted for lazy arrays" );
     
 end );
 
@@ -262,7 +262,7 @@ InstallMethod( \{\},
         
   function( L, l )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 
@@ -272,7 +272,7 @@ InstallOtherMethod( \{\}\:\=,
         
   function( L, l, o )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 
@@ -308,7 +308,7 @@ InstallOtherMethod( Append,
         
   function( L, l )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 

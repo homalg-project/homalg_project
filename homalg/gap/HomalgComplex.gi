@@ -473,7 +473,7 @@ InstallMethod( Add,
     local degrees, l, psi;
     
     if HasIsATwoSequence( C ) and IsATwoSequence( C ) then
-        Error( "this complex is write-protected since IsATwoSequence = true\n" );
+        Error( "this complex is write-protected since IsATwoSequence = true" );
     fi;
     
     degrees := ObjectDegreesOfComplex( C );
@@ -486,11 +486,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if CertainObject( C, l ) <> Range( phi ) then
-                Error( "the unique object in the complex and the target of the new chain morphism are not equal\n" );
+                Error( "the unique object in the complex and the target of the new chain morphism are not equal" );
             fi;
         else
             if not IsIdenticalObj( CertainObject( C, l ), Range( phi ) ) then
-                Error( "the unique object in the complex and the target of the new morphism are not identical\n" );
+                Error( "the unique object in the complex and the target of the new morphism are not identical" );
             fi;
         fi;
         
@@ -506,11 +506,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if Source( CertainMorphism( C, l ) ) <> Range( phi ) then
-                Error( "the source of the ", l, ". chain morphism in the complex (i.e. the highest one) and the target of the new one are not equal\n" );
+                Error( "the source of the ", l, ". chain morphism in the complex (i.e. the highest one) and the target of the new one are not equal" );
             fi;
         else
             if not IsIdenticalObj( Source( CertainMorphism( C, l ) ), Range( phi ) ) then
-                Error( "the source of the ", l, ". morphism in the complex (i.e. the highest one) and the target of the new one are not identical\n" );
+                Error( "the source of the ", l, ". morphism in the complex (i.e. the highest one) and the target of the new one are not identical" );
             fi;
         fi;
         
@@ -565,11 +565,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if CertainObject( C, l ) <> Source( phi ) then
-                Error( "the unique object in the complex and the source of the new chain morphism are not equal\n" );
+                Error( "the unique object in the complex and the source of the new chain morphism are not equal" );
             fi;
         else
             if not IsIdenticalObj( CertainObject( C, l ), Source( phi ) ) then
-                Error( "the unique object in the complex and the source of the new morphism are not identical\n" );
+                Error( "the unique object in the complex and the source of the new morphism are not identical" );
             fi;
         fi;
         
@@ -579,11 +579,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if Range( CertainMorphism( C, l + 1 ) ) <> Source( phi ) then
-                Error( "the target of the ", l + 1, ". chain morphism in the complex (i.e. the highest one) and the source of the new one are not equal\n" );
+                Error( "the target of the ", l + 1, ". chain morphism in the complex (i.e. the highest one) and the source of the new one are not equal" );
             fi;
         else
             if not IsIdenticalObj( Range( CertainMorphism( C, l + 1 ) ), Source( phi ) ) then
-                Error( "the target of the ", l + 1, ". morphism in the complex (i.e. the highest one) and the source of the new one are not identical\n" );
+                Error( "the target of the ", l + 1, ". morphism in the complex (i.e. the highest one) and the source of the new one are not identical" );
             fi;
         fi;
         
@@ -638,11 +638,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if CertainObject( C, degrees[1] ) <> Source( phi ) then
-                Error( "the unique object in the cocomplex and the source of the new chain morphism are not equal\n" );
+                Error( "the unique object in the cocomplex and the source of the new chain morphism are not equal" );
             fi;
         else
             if not IsIdenticalObj( CertainObject( C, degrees[1] ), Source( phi ) ) then
-                Error( "the unique object in the cocomplex and the source of the new morphism are not identical\n" );
+                Error( "the unique object in the cocomplex and the source of the new morphism are not identical" );
             fi;
         fi;
         
@@ -656,11 +656,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if Range( CertainMorphism( C, l ) ) <>  Source( phi ) then
-                Error( "the target of the ", l, ". chain morphism in the cocomplex (i.e. the highest one) and the source of the new one are not equal\n" );
+                Error( "the target of the ", l, ". chain morphism in the cocomplex (i.e. the highest one) and the source of the new one are not equal" );
             fi;
         else
             if not IsIdenticalObj( Range( CertainMorphism( C, l ) ), Source( phi ) ) then
-                Error( "the target of the ", l, ". morphism in the cocomplex (i.e. the highest one) and the source of the new one are not identical\n" );
+                Error( "the target of the ", l, ". morphism in the cocomplex (i.e. the highest one) and the source of the new one are not identical" );
             fi;
         fi;
         
@@ -715,11 +715,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if CertainObject( C, l ) <> Range( phi ) then
-                Error( "the unique object in the cocomplex and the range of the new chain morphism are not equal\n" );
+                Error( "the unique object in the cocomplex and the range of the new chain morphism are not equal" );
             fi;
         else
             if not IsIdenticalObj( CertainObject( C, l ), Range( phi ) ) then
-                Error( "the unique object in the cocomplex and the range of the new morphism are not identical\n" );
+                Error( "the unique object in the cocomplex and the range of the new morphism are not identical" );
             fi;
         fi;
         
@@ -733,11 +733,11 @@ InstallMethod( Add,
         
         if IsHomalgChainMorphism( phi ) then
             if Source( CertainMorphism( C, l ) ) <>  Range( phi ) then
-                Error( "the source of the ", l, ". chain morphism in the cocomplex (i.e. the lowest one) and the target of the new one are not equal\n" );
+                Error( "the source of the ", l, ". chain morphism in the cocomplex (i.e. the lowest one) and the target of the new one are not equal" );
             fi;
         else
             if not IsIdenticalObj( Source( CertainMorphism( C, l ) ), Range( phi ) ) then
-                Error( "the source of the ", l, ". morphism in the cocomplex (i.e. the lowest one) and the target of the new one are not identical\n" );
+                Error( "the source of the ", l, ". morphism in the cocomplex (i.e. the lowest one) and the target of the new one are not identical" );
             fi;
         fi;
         
@@ -973,7 +973,7 @@ InstallMethod( \+,
     elif IsCocomplexOfFinitelyPresentedObjectsRep( C1 ) and IsCocomplexOfFinitelyPresentedObjectsRep( C2 ) then
         cpx := false;
     else
-        Error( "first and second argument must either be both complexes or both cocomplexes\n" );
+        Error( "first and second argument must either be both complexes or both cocomplexes" );
     fi;
     
     d1 := LowestDegree( C1 );
@@ -1511,7 +1511,7 @@ InstallMethod( SetCurrentResolution,
     
     if not ( HasCokernelEpi( d1 ) and
              IsIdenticalObj( Range( CokernelEpi( d1 ) ), M ) ) then
-        Error( "the object is not (known to be) the cokernel of the first morphism of the complex\n" );
+        Error( "the object is not (known to be) the cokernel of the first morphism of the complex" );
     fi;
     
     pos := PositionOfTheDefaultPresentation( M );
@@ -1595,7 +1595,7 @@ InstallGlobalFunction( HomalgComplex,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     C := rec( );
@@ -1637,7 +1637,7 @@ InstallGlobalFunction( HomalgComplex,
             C.degrees := [ degrees[1], degrees[1] + 1 ];
         fi;
     else
-        Error( "the first argument must be either a homalg object or a homalg morphism\n" );
+        Error( "the first argument must be either a homalg object or a homalg morphism" );
     fi;
     
     left := IsHomalgLeftObjectOrMorphismOfLeftObjects( obj_or_mor );

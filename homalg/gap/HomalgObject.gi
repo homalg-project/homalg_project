@@ -184,7 +184,7 @@ InstallMethod( HomalgCategory,
         return M!.category;
     fi;
     
-    Error( "the component category is not bound\n" );
+    Error( "the component category is not bound" );
     
 end );
 
@@ -224,7 +224,7 @@ InstallMethod( MorphismConstructor,
         return cat!.MorphismConstructor;
     fi;
     
-    Error( "the component MorphismConstructor is not bound\n" );
+    Error( "the component MorphismConstructor is not bound" );
     
 end );
 
@@ -241,7 +241,7 @@ InstallMethod( MorphismConstructor,
         return MorphismConstructor( N );
     fi;
     
-    Error( "neither of the two arguments is a homalg object or a homalg morphism\n" );
+    Error( "neither of the two arguments is a homalg object or a homalg morphism" );
     
 end );
 

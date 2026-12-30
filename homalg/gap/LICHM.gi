@@ -107,7 +107,7 @@ InstallMethod( IsMorphism,
         if Length( ObjectDegreesOfComplex( S ) ) = 1 then
             return true;
         else
-            Error( "not implemented for chain morphisms containing as single morphism\n" );
+            Error( "not implemented for chain morphisms containing as single morphism" );
         fi;
     elif IsChainMorphismOfFinitelyPresentedObjectsRep( cm ) and IsHomalgLeftObjectOrMorphismOfLeftObjects( cm ) then
         return ForAll( degrees, i -> CertainMorphism( cm, i + 1 ) * CertainMorphism( T, i + 1 + degree ) = CertainMorphism( S, i + 1 ) * CertainMorphism( cm, i ) );

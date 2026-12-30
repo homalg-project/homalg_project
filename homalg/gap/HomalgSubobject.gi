@@ -164,7 +164,7 @@ InstallMethod( \=,
     local equal;
     
     if not IsIdenticalObj( StructureObject( J ), R ) then
-        Error( "the structure object of the subobject and the given structure object are not identical\n" );
+        Error( "the structure object of the subobject and the given structure object are not identical" );
     fi;
     
     equal := IsSubset( J, FullSubobject( SuperObject( J ) ) );

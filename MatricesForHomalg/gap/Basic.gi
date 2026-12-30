@@ -89,7 +89,7 @@ InstallMethod( DecideZero,
     elif NumberRows( rel ) = 1 then
         red := DecideZeroColumns( r, rel );
     else
-        Error( "either the number of columns or the number of rows of the matrix of relations must be 1\n" );
+        Error( "either the number of columns or the number of rows of the matrix of relations must be 1" );
     fi;
     
     return red[ 1, 1 ];
@@ -126,7 +126,7 @@ InstallMethod( DecideZero,
         return DecideZeroColumns( M, rel );
     fi;
     
-    Error( "either the number of columns or the number of rows of the matrix of relations must be 1\n" );
+    Error( "either the number of columns or the number of rows of the matrix of relations must be 1" );
     
 end );
 
@@ -147,7 +147,7 @@ InstallMethod( DecideZero,
                    elif IsRingElement( r ) then
                        return r;
                    else
-                       Error( r, " is neither a string nor a ring element\n" );
+                       Error( r, " is neither a string nor a ring element" );
                    fi;
                  end );
     
@@ -979,7 +979,7 @@ InstallGlobalFunction( BestBasis, ### defines: BestBasis
     local M, R, RP, nargs, m, n, B, U, V;
     
     if not IsHomalgMatrix( arg[1] ) then
-        Error( "expecting a homalg matrix as a first argument, but received ", arg[1], "\n" );
+        Error( "expecting a homalg matrix as a first argument, but received ", arg[1] );
     fi;
     
     M := arg[1];
@@ -1036,7 +1036,7 @@ InstallGlobalFunction( SimplerEquivalentMatrix, ### defines: SimplerEquivalentMa
           M_orig, modified, eliminate_units, unit_free, a;
     
     if not IsHomalgMatrix( arg[1] ) then
-        Error( "expecting a homalg matrix as a first argument, but received ", arg[1], "\n" );
+        Error( "expecting a homalg matrix as a first argument, but received ", arg[1] );
     fi;
     
     M := arg[1];
@@ -1118,7 +1118,7 @@ InstallGlobalFunction( SimplerEquivalentMatrix, ### defines: SimplerEquivalentMa
         nar_U := 2;
         nar_V := 3;
     else
-        Error( "Wrong input!\n" );
+        Error( "Wrong input!" );
     fi;
     
     m := NumberRows( M );
@@ -1244,7 +1244,7 @@ InstallGlobalFunction( SimplerEquivalentMatrix, ### defines: SimplerEquivalentMa
         modified := false;
         
         if IsIdenticalObj( MM, M ) then
-            Error( "unable to get a real copy of the matrix\n" );
+            Error( "unable to get a real copy of the matrix" );
         fi;
         
         ## CAUTION: since MM is mutable the code below

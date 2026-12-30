@@ -2697,7 +2697,7 @@ InstallMethod( AddRationalParameters,
     r := CoefficientsRing( R );
     
     if not IsFieldForHomalg( r ) then
-        Error( "the coefficients ring is not a field\n" );
+        Error( "the coefficients ring is not a field" );
     fi;
     
     ## TODO: take care of the rest
@@ -2913,7 +2913,7 @@ InstallMethod( LoadHomalgMatrixFromFile,
     #read the file with GAP and parse it for better Singular reading:
     str := StringFile( filepath );
     if str = fail then
-        Error( "unable to read lines from the file ", filepath, "\n" );
+        Error( "unable to read lines from the file ", filepath );
     fi;
     
     str := Filtered( str, c -> not c in " []" );
@@ -2936,7 +2936,7 @@ InstallMethod( LoadHomalgMatrixFromFile,
     fname := Filename( HOMALG_IO.DirectoryForTemporaryFiles, Concatenation( filename, "-singular" ) );
     
     if FileString( fname, str ) = fail then
-        Error( "unable to write in the file ", fname, "\n" );
+        Error( "unable to write in the file ", fname );
     fi;
     
     M := HomalgVoidMatrix( R );

@@ -632,7 +632,7 @@ InstallMethod( Intersect2,
     M := SuperObject( J );
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     int := Intersect2( UnderlyingModule( K ), UnderlyingModule( J ) );

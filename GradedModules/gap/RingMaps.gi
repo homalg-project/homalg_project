@@ -82,9 +82,9 @@ InstallMethod( SegreMap,
     weights := WeightsOfIndeterminates( R );
     
     if weights = [ ] then
-        Error( "empty list of weights\n" );
+        Error( "empty list of weights" );
     elif not ForAll( weights, IsHomalgModuleElement ) then
-        Error( "not all weights are multi-weights\n" );
+        Error( "not all weights are multi-weights" );
     fi;
     
     weights := List( weights, w -> EntriesOfHomalgMatrix( MatrixOfMap( UnderlyingMorphismMutable( w ) ) ) );
@@ -129,7 +129,7 @@ InstallMethod( PlueckerMap,
     local var, R, mat, choose, S, pluecker;
     
     if l > n then
-        Error( "the first argument must be less or equal to the second one\n" );
+        Error( "the first argument must be less or equal to the second one" );
     fi;
     
     var := List( [ 0 .. n ], i -> List( [ 1 .. l ], j -> Concatenation( "x", String( j ), "_", String( i ) ) ) );

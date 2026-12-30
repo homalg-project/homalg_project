@@ -329,7 +329,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -344,7 +344,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -359,7 +359,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -374,7 +374,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -557,7 +557,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    
                    if ZeroColumns( mat ) <> [ ] then
                        if not ( IsZero( mat ) and NumberRows( mat ) = 1 and NumberColumns( mat ) = 1 ) then
-                           Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly\n" );
+                           Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly" );
                        fi;
                        ## the only case of a free direct summand we are allowed to send to Singular (<= 3-1-3)
                        return Int( homalgSendBlocking( [ "dim(std(", mat, "))" ], "need_output", "AffineDimension" ) );
@@ -573,7 +573,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    
                    if ZeroColumns( mat ) <> [ ] then
                        if not ( IsZero( mat ) and NumberRows( mat ) = 1 and NumberColumns( mat ) = 1 ) then
-                           Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly\n" );
+                           Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly" );
                        fi;
                        ## the only case of a free direct summand we allowed to send to Singular (<= 3-1-3)
                        hilb := homalgSendBlocking( [ "string(hilb(std(", mat, "),1))" ], "need_output", "HilbertPoincareSeries" );
@@ -626,7 +626,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    if ZeroColumns( mat ) <> [ ] and
                       ## the only case of a free direct summand we allowed to send to Singular (<= 3-1-3)
                       not ( IsZero( mat ) and NumberRows( mat ) = 1 and NumberColumns( mat ) = 1 ) then
-                       Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly\n" );
+                       Error( "Singular (<= 3-1-3) does not handle nontrivial free direct summands correctly" );
                    fi;
                    
                    hilb := homalgSendBlocking( [ "CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries(", mat, ", intvec(", weights,"), intvec(", degrees, "))" ], "need_output", "HilbertPoincareSeries" );
@@ -645,7 +645,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                  function( mat )
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only maximal dimensional radical subobjects of one-column matrices is supported\n" );
+                       Error( "only maximal dimensional radical subobjects of one-column matrices is supported" );
                    fi;
                    
                    return homalgSendBlocking( [ "matrix(equiRadical(", mat, "))" ], [ "matrix" ], "MaxDimensionalRadicalSubobject" );
@@ -656,7 +656,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                  function( mat )
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only radical of one-column matrices is supported\n" );
+                       Error( "only radical of one-column matrices is supported" );
                    fi;
                    
                    return homalgSendBlocking( [ "RadicalSubobject(", mat, ")" ], [ "matrix" ], "RadicalSubobject" );
@@ -667,7 +667,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                  function( mat )
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only radical of one-column matrices is supported\n" );
+                       Error( "only radical of one-column matrices is supported" );
                    fi;
                    
                    return homalgSendBlocking( [ "RadicalSubobject_Z(", mat, ")" ], [ "matrix" ], "RadicalSubobject" );
@@ -679,7 +679,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    local R, v, c;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -711,7 +711,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    local R, v, c;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -742,7 +742,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                  function( mat )
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only maximal dimensional subobjects of one-column matrices is supported\n" );
+                       Error( "only maximal dimensional subobjects of one-column matrices is supported" );
                    fi;
                    
                    return homalgSendBlocking( [ "matrix(equidimMax(", mat, "))" ], [ "matrix" ], "MaxDimensionalSubobject" );
@@ -754,7 +754,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    local R, v, c;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -786,7 +786,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    local R, v, c;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -820,7 +820,7 @@ BindGlobal( "CommonHomalgTableForSingularTools",
                    local R, v, c;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );

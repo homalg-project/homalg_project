@@ -230,7 +230,7 @@ BindGlobal( "_Functor_DefectOfExactness_OnObjects", ### defines: DefectOfExactne
         if not AreComposableMorphisms( pre, post ) then
             Error( "the two morphisms are not composable, ",
                    "since the target of the left one and ",
-                   "the source of right one are not \033[01midentical\033[0m\n" );
+                   "the source of right one are not \033[01midentical\033[0m" );
         fi;
     elif IsHomalgRightObjectOrMorphismOfRightObjects( phi ) and IsHomalgRightObjectOrMorphismOfRightObjects( psi ) then
         pre := psi;
@@ -238,10 +238,10 @@ BindGlobal( "_Functor_DefectOfExactness_OnObjects", ### defines: DefectOfExactne
         if not AreComposableMorphisms( post, pre ) then
             Error( "the two morphisms are not composable, ",
                    "since the source of the left one and ",
-                   "the target of the right one are not \033[01midentical\033[0m\n" );
+                   "the target of the right one are not \033[01midentical\033[0m" );
         fi;
     else
-        Error( "the two morphisms must either be both left or both right morphisms\n" );
+        Error( "the two morphisms must either be both left or both right morphisms" );
     fi;
     
     return KernelSubobject( post ) / ImageSubobject( pre );

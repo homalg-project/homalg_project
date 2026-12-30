@@ -465,7 +465,7 @@ BindGlobal( "CommonHomalgTableForMacaulay2Tools",
                    local R, hilb, n, coeffs, positions, ldeg, hdeg;
                    
                    if Set( weights ) <> [ 1 ] then
-                       Error( "the homalgTable entry CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries for Macaulay2 does not yet support weights\n" );
+                       Error( "the homalgTable entry CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries for Macaulay2 does not yet support weights" );
                    fi;
                    
                    mat := Involution( mat );

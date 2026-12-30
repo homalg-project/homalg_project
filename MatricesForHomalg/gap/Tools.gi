@@ -144,7 +144,7 @@ InstallMethod( AdditiveInverseMutable,
     R := HomalgRing( r );
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     RP := homalgTable( R );
@@ -172,7 +172,7 @@ InstallMethod( \/,
     R := HomalgRing( a );
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     RP := homalgTable( R );
@@ -277,7 +277,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called InitialMatrix in the ",
-               "homalgTable to evaluate a non-internal initial matrix\n" );
+               "homalgTable to evaluate a non-internal initial matrix" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -342,7 +342,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called InitialIdentityMatrix in the ",
-               "homalgTable to evaluate a non-internal initial identity matrix\n" );
+               "homalgTable to evaluate a non-internal initial identity matrix" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -432,7 +432,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called Involution ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -488,7 +488,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called TransposedMatrix ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -585,7 +585,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called CertainRows ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -650,7 +650,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called CertainColumns ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -766,7 +766,7 @@ InstallMethod( Eval,
     if not IsBound(RP!.UnionOfRowsPair) and not IsHomalgInternalMatrixRep( C ) then
         Error( "could neither find a procedure called UnionOfRows ",
                "nor a procedure called UnionOfRowsPair ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     combine := function( A, B )
@@ -935,7 +935,7 @@ InstallMethod( Eval,
     if not IsBound(RP!.UnionOfColumnsPair) and not IsHomalgInternalMatrixRep( C ) then
         Error( "could neither find a procedure called UnionOfColumns ",
                "nor a procedure called UnionOfColumnsPair ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     combine := function( A, B )
@@ -1144,7 +1144,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called KroneckerMat ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1287,7 +1287,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called MulMat ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1318,7 +1318,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called MulMatRight ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1383,7 +1383,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called AddMat ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1448,7 +1448,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called SubMat ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1513,7 +1513,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called Compose ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1580,7 +1580,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called IdentityMatrix ",
-               "homalgTable to evaluate a non-internal identity matrix\n" );
+               "homalgTable to evaluate a non-internal identity matrix" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1657,7 +1657,7 @@ InstallMethod( Eval,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called ZeroMatrix ",
-               "homalgTable to evaluate a non-internal zero matrix\n" );
+               "homalgTable to evaluate a non-internal zero matrix" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1716,7 +1716,7 @@ InstallMethod( NumberRows,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called NumberRows ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1756,7 +1756,7 @@ InstallMethod( NumberColumns,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called NumberColumns ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -1791,7 +1791,7 @@ InstallMethod( DeterminantMat,
     RP := homalgTable( R );
     
     if NumberRows( C ) <> NumberColumns( C ) then
-        Error( "the matrix is not a square matrix\n" );
+        Error( "the matrix is not a square matrix" );
     fi;
     
     if IsEmptyMatrix( C ) then
@@ -1806,7 +1806,7 @@ InstallMethod( DeterminantMat,
     
     if not IsHomalgInternalMatrixRep( C ) then
         Error( "could not find a procedure called Determinant ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     #=====# can only work for homalg internal matrices #=====#
@@ -3096,7 +3096,7 @@ InstallMethod( ConvertRowToTransposedMatrix,
     local R, RP, ext_obj, l, j;
     
     if NumberRows( M ) <> 1 then
-        Error( "expecting a single row matrix as a first argument\n" );
+        Error( "expecting a single row matrix as a first argument" );
     fi;
     
     if r = 1 then
@@ -3139,7 +3139,7 @@ InstallMethod( ConvertColumnToTransposedMatrix,
     local R, RP, ext_obj;
     
     if NumberColumns( M ) <> 1 then
-        Error( "expecting a single column matrix as a first argument\n" );
+        Error( "expecting a single column matrix as a first argument" );
     fi;
     
     if c = 1 then
@@ -3302,7 +3302,7 @@ InstallMethod( MaxDimensionalRadicalSubobjectOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called MaxDimensionalRadicalSubobject ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3348,7 +3348,7 @@ InstallMethod( RadicalSubobjectOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called RadicalSubobject ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3388,7 +3388,7 @@ InstallMethod( RadicalDecompositionOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called RadicalDecomposition ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3428,7 +3428,7 @@ InstallMethod( EquiDimensionalDecompositionOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called EquiDimensionalDecomposition ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3471,7 +3471,7 @@ InstallMethod( MaxDimensionalSubobjectOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called MaxDimensionalSubobject ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3511,7 +3511,7 @@ InstallMethod( PrimaryDecompositionOp,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called PrimaryDecomposition ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3562,7 +3562,7 @@ InstallMethod( Eliminate,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called Eliminate ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3617,7 +3617,7 @@ InstallMethod( Eliminate,
     elif not indets = [ ] then
         R := HomalgRing( indets[1] );
     else
-        Error( "cannot extract ring out of two empty input lists\n" );
+        Error( "cannot extract ring out of two empty input lists" );
     fi;
     
     return Eliminate( rel, indets, R );
@@ -3675,7 +3675,7 @@ InstallMethod( Coefficients,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called Coefficients ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3777,7 +3777,7 @@ InstallMethod( Coefficients,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called Coefficients ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -3878,7 +3878,7 @@ InstallMethod( Eval,
     fi;
 
     Error( "could not find a procedure called CoefficientsWithGivenMonomials ",
-            "in the homalgTable of the ring\n" );
+            "in the homalgTable of the ring" );
     
 end );
 ##  ]]></Listing>
@@ -4104,7 +4104,7 @@ InstallMethod( Pullback,
         fi;
         
         if not IsIdenticalObj( S, R ) then
-            Error( "the source ring of the ring map phi and the ring R of the matrix are not identical\n" );
+            Error( "the source ring of the ring map phi and the ring R of the matrix are not identical" );
         fi;
         
         if not IsBound( phi!.RingMapFromAmbientRing ) then
@@ -4155,7 +4155,7 @@ InstallMethod( Pullback,
     
     if not IsHomalgInternalRingRep( T ) then
         Error( "could not find a procedure called Pullback ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -4194,11 +4194,11 @@ InstallMethod( \+,
     R := HomalgRing( r1 );
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     if not IsIdenticalObj( R, HomalgRing( r2 ) ) then
-        return Error( "the two elements are not in the same ring\n" );
+        return Error( "the two elements are not in the same ring" );
     fi;
     
     RP := homalgTable( R );
@@ -4224,11 +4224,11 @@ InstallMethod( \*,
     R := HomalgRing( r1 );
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     if not IsIdenticalObj( R, HomalgRing( r2 ) ) then
-        return Error( "the two elements are not in the same ring\n" );
+        return Error( "the two elements are not in the same ring" );
     fi;
     
     RP := homalgTable( R );
@@ -4336,7 +4336,7 @@ InstallMethod( MatrixOfSymbols,
     
     if not IsBound(RP!.MatrixOfSymbols) then
         Error( "could not find a procedure called MatrixOfSymbols ",
-               "in the homalgTable of the ring\n" );
+               "in the homalgTable of the ring" );
     fi;
     
     symb := RP!.MatrixOfSymbols( mat );
@@ -4637,7 +4637,7 @@ InstallMethod( Value,
     lo := Length( O );
     
     if not ( lv > 0 and lo = lv ) then
-        Error( "Second and third parameters should be nonempty lists of same size\n" );
+        Error( "Second and third parameters should be nonempty lists of same size" );
     fi;
     
     R := HomalgRing( p );
@@ -4650,21 +4650,21 @@ InstallMethod( Value,
     end );
     
     if not ( ForAll( [ 1 .. lv ], i -> IsIdenticalObj( R, HomalgRing( V[ i ] ) ) ) and ForAll( [ 1 .. lo ], i -> IsIdenticalObj( R, HomalgRing( O[ i ] ) ) ) ) then
-        Error( "All the elements of the list should be in same ring\n" );
+        Error( "All the elements of the list should be in same ring" );
     fi;
     
     if not ForAll( V, i -> i in Indeterminates( R ) ) then
-        Error( "entries in the second parameter should be ring variables\n" );
+        Error( "entries in the second parameter should be ring variables" );
     fi;
     
     if not ForAll( O, i -> IsHomalgRingElement( i ) ) then
-        Error( "entries in the third parameter should be ring elements\n" );
+        Error( "entries in the third parameter should be ring elements" );
     fi;
     
     RP := homalgTable( R );
     
     if not IsBound(RP!.Evaluate) then
-        Error( "table entry Evaluate not found\n" );
+        Error( "table entry Evaluate not found" );
     fi;
     
     L := [ ];
@@ -4762,7 +4762,7 @@ InstallMethod( Numerator,
     RP := homalgTable( R );
     
     if not IsBound( RP!.NumeratorAndDenominatorOfPolynomial ) then
-        Error( "table entry for NumeratorAndDenominatorOfPolynomial not found\n" );
+        Error( "table entry for NumeratorAndDenominatorOfPolynomial not found" );
     fi;
     
     l := RP!.NumeratorAndDenominatorOfPolynomial( p );
@@ -4846,7 +4846,7 @@ InstallMethod( MonomialMatrixWeighted,
     RP := homalgTable( R );
     
     if not Length( weights ) = Length( Indeterminates( R ) ) then
-        Error( "there must be as many weights as indeterminates\n" );
+        Error( "there must be as many weights as indeterminates" );
     fi;
     
     set_weights := Set( weights );
@@ -4888,7 +4888,7 @@ InstallMethod( MonomialMatrixWeighted,
     fi;
     
     if not IsHomalgInternalRingRep( R ) then
-        Error( "could not find a procedure called MonomialMatrix in the homalgTable of the external ring\n" );
+        Error( "could not find a procedure called MonomialMatrix in the homalgTable of the external ring" );
     fi;
     
     TryNextMethod( );
@@ -4904,7 +4904,7 @@ InstallMethod( MonomialMatrixWeighted,
     local l, mon, w;
     
     if not Length( weights ) = Length( Indeterminates( R ) ) then
-        Error( "there must be as many weights as indeterminates\n" );
+        Error( "there must be as many weights as indeterminates" );
     fi;
     
     l := Length( d );
@@ -4926,13 +4926,13 @@ InstallMethod( ListOfDegreesOfMultiGradedRing,
     local indets, n, B, j, w, wlist, i, k;
     
     if l < 1 then
-        Error( "the first argument must be a positiv integer\n" );
+        Error( "the first argument must be a positiv integer" );
     fi;
     
     indets := Indeterminates( R );
     
     if not Length( weights ) = Length( indets ) then
-        Error( "there must be as many weights as indeterminates\n" );
+        Error( "there must be as many weights as indeterminates" );
     fi;
     
     if IsList( weights[1] ) and Length( weights[1] ) = l then
@@ -4949,7 +4949,7 @@ InstallMethod( ListOfDegreesOfMultiGradedRing,
     n := Length( weights );
     
     if not HasBaseRing( R ) then
-        Error( "no 1. base ring found\n" );
+        Error( "no 1. base ring found" );
     fi;
     
     B := BaseRing( R );
@@ -4965,7 +4965,7 @@ InstallMethod( ListOfDegreesOfMultiGradedRing,
     for i in [ 2 .. l - 1 ] do
         
         if not HasBaseRing( B ) then
-            Error( "no ", i, ". base ring found\n" );
+            Error( "no ", i, ". base ring found" );
         fi;
         
         B := BaseRing( B );
@@ -5262,7 +5262,7 @@ InstallMethod( GetMonic,
         indets := IndeterminatesOfPolynomialRing( R );
         B := CoefficientsRing( R );
     else
-        Error( "the ring is not a polynomial ring\n" );
+        Error( "the ring is not a polynomial ring" );
     fi;
 
     l := [ 1 .. Length( indets ) ];
@@ -5306,7 +5306,7 @@ InstallMethod( GetMonic,
     elif HasIndeterminatesOfPolynomialRing( R ) then
         indets := IndeterminatesOfPolynomialRing( R );
     else
-        Error( "the ring is not a polynomial ring\n" );
+        Error( "the ring is not a polynomial ring" );
     fi;
 
     for i in Reversed( [ 1 .. Length( indets ) ] ) do
@@ -5340,7 +5340,7 @@ InstallMethod( GetMonicUptoUnit,
         indets := IndeterminatesOfPolynomialRing( R );
         B := CoefficientsRing( R );
     else
-        Error( "the ring is not a polynomial ring\n" );
+        Error( "the ring is not a polynomial ring" );
     fi;
 
     l := [ 1 .. Length( indets ) ];
@@ -5384,7 +5384,7 @@ InstallMethod( GetMonicUptoUnit,
     elif HasIndeterminatesOfPolynomialRing( R ) then
         indets := IndeterminatesOfPolynomialRing( R );
     else
-        Error( "the ring is not a polynomial ring\n" );
+        Error( "the ring is not a polynomial ring" );
     fi;
 
     for i in Reversed( [ 1 .. Length( indets ) ] ) do
@@ -5412,7 +5412,7 @@ InstallMethod( Diff,
     R := HomalgRing( D );
     
     if not IsIdenticalObj( R, HomalgRing( N ) ) then
-        Error( "the two matrices must be defined over identically the same ring\n" );
+        Error( "the two matrices must be defined over identically the same ring" );
     fi;
     
     RP := homalgTable( R );
@@ -5427,7 +5427,7 @@ InstallMethod( Diff,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called Diff ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -5476,9 +5476,9 @@ InstallMethod( TangentSpaceByEquationsAtPoint,
     local R, var, n, k, Tx, map, i, xi, Ri, m;
     
     if not NumberColumns( M ) = 1 then
-        Error( "the number of columns of the first argument M is not 1\n" );
+        Error( "the number of columns of the first argument M is not 1" );
     elif not NumberColumns( M ) = 1 then
-        Error( "the number of columns of the second argument x is not 1\n" );
+        Error( "the number of columns of the second argument x is not 1" );
     fi;
     
     R := HomalgRing( M );
@@ -5488,7 +5488,7 @@ InstallMethod( TangentSpaceByEquationsAtPoint,
     n := Length( var );
     
     if not n = NumberRows( x ) then
-        Error( "the number of rows of the second argument x is not the number of indeterminates ", n, "\n" );
+        Error( "the number of rows of the second argument x is not the number of indeterminates ", n );
     fi;
     
     k := CoefficientsRing( R );
@@ -5645,7 +5645,7 @@ InstallMethod( Inequalities,
     RP := homalgTable( R );
     
     if not IsBound(RP!.Inequalities) then
-        Error( "could not find a procedure called Inequalities in the homalgTable\n" );
+        Error( "could not find a procedure called Inequalities in the homalgTable" );
     fi;
     
     J := RP!.Inequalities( R );
@@ -5774,7 +5774,7 @@ InstallMethod( MaximalDegreePartOfColumnMatrix,
     local R;
     
     if not NumberColumns( M ) = 1 then
-        Error( "the number of columns is not 1\n" );
+        Error( "the number of columns is not 1" );
     fi;
     
     if IsZero( M ) then
@@ -5808,12 +5808,12 @@ InstallMethod( LeadingModule,
         lead := RP!.LeadingModule( mat );
     elif IsBound(RP!.LeadingIdeal) then
         if not NumberColumns( mat ) = 1 then
-            Error( "the matrix of generators of the ideal should be a one column matrix\n" );
+            Error( "the matrix of generators of the ideal should be a one column matrix" );
         fi;
         lead := RP!.LeadingIdeal( mat );
     else
         Error( "could not find a procedure called LeadingModule (or LeadingIdeal) ",
-               "in the homalgTable of the ring\n" );
+               "in the homalgTable of the ring" );
     fi;
     
     return HomalgMatrix( lead, NumberRows( mat ), NumberColumns( mat ), R );
@@ -5913,13 +5913,13 @@ InstallMethod( CoefficientsOfUnreducedNumeratorOfHilbertPoincareSeries,
     fi;
     
     if NumberColumns( M ) <> Length( degrees ) then
-        Error( "the number of columns must coincide with the number of degrees\n" );
+        Error( "the number of columns must coincide with the number of degrees" );
     fi;
     
     R := HomalgRing( M );
     
     if Length( Indeterminates( R ) ) <> Length( weights ) then
-        Error( "the number of indeterminates must coincide with the number of weights\n" );
+        Error( "the number of indeterminates must coincide with the number of weights" );
     fi;
     
     ## take care of n x 0 matrices
@@ -6019,7 +6019,7 @@ InstallMethod( CoefficientsOfUnreducedNumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6083,7 +6083,7 @@ InstallMethod( CoefficientsOfUnreducedNumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfUnreducedNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6111,7 +6111,7 @@ InstallMethod( CoefficientsOfNumeratorOfHilbertPoincareSeries,
     lowest_coeff := denom[ldeg + 1];
     
     if not lowest_coeff in [ 1, -1 ] then
-        Error( "expected the lowest coefficient of the denominator of the Hilbert-Poincare series to be 1 or -1 but received ", lowest_coeff, "\n" );
+        Error( "expected the lowest coefficient of the denominator of the Hilbert-Poincare series to be 1 or -1 but received ", lowest_coeff );
     fi;
     
     s := IndeterminateOfUnivariateRationalFunction( series );
@@ -6174,13 +6174,13 @@ InstallMethod( CoefficientsOfNumeratorOfHilbertPoincareSeries,
     fi;
     
     if NumberColumns( M ) <> Length( degrees ) then
-        Error( "the number of columns must coincide with the number of degrees\n" );
+        Error( "the number of columns must coincide with the number of degrees" );
     fi;
     
     R := HomalgRing( M );
     
     if Length( Indeterminates( R ) ) <> Length( weights ) then
-        Error( "the number of indeterminates must coincide with the number of weights\n" );
+        Error( "the number of indeterminates must coincide with the number of weights" );
     fi;
     
     ## take care of n x 0 matrices
@@ -6280,7 +6280,7 @@ InstallMethod( CoefficientsOfNumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
 end );
@@ -6328,7 +6328,7 @@ InstallMethod( UnreducedNumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6375,7 +6375,7 @@ InstallMethod( UnreducedNumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfUnreducedNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6442,7 +6442,7 @@ InstallMethod( NumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6496,7 +6496,7 @@ InstallMethod( NumeratorOfHilbertPoincareSeries,
         lowest_coeff := lowest_coeff( DenominatorOfRationalFunction( hilb ) );
         
         if not lowest_coeff in [ 1, -1 ] then
-            Error( "expected the lowest coefficient of the denominator of the Hilbert-Poincare series to be 1 or -1 but received ", lowest_coeff, "\n" );
+            Error( "expected the lowest coefficient of the denominator of the Hilbert-Poincare series to be 1 or -1 but received ", lowest_coeff );
         fi;
         
         return NumeratorOfRationalFunction( hilb ) / lowest_coeff;
@@ -6505,7 +6505,7 @@ InstallMethod( NumeratorOfHilbertPoincareSeries,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -6896,7 +6896,7 @@ InstallMethod( HilbertPolynomial,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfHilbertPolynomial ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7069,7 +7069,7 @@ InstallMethod( AffineDimension,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called AffineDimension ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7099,7 +7099,7 @@ InstallMethod( AffineDegree,
                 char := List( char, a -> EvalString( String( a ) ) );
                 char := Gcd( char );
                 if not IsPrime( char ) then
-                    Error( "AffineDegree over a mixed characteristic, here ", char, ", is not supported yet\n" );
+                    Error( "AffineDegree over a mixed characteristic, here ", char, ", is not supported yet" );
                 fi;
                 k := HomalgRingOfIntegersInUnderlyingCAS( char, k );
                 R := k * List( Indeterminates( R ), String );
@@ -7132,7 +7132,7 @@ InstallMethod( AffineDegree,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7167,7 +7167,7 @@ InstallMethod( AffineDegree,
                 char := List( char, a -> EvalString( String( a ) ) );
                 char := Gcd( char );
                 if not IsPrime( char ) then
-                    Error( "AffineDegree over a mixed characteristic, here ", char, ", is not supported yet\n" );
+                    Error( "AffineDegree over a mixed characteristic, here ", char, ", is not supported yet" );
                 fi;
                 k := HomalgRingOfIntegersInUnderlyingCAS( char, k );
                 R := k * List( Indeterminates( R ), String );
@@ -7198,7 +7198,7 @@ InstallMethod( AffineDegree,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7244,7 +7244,7 @@ InstallMethod( ProjectiveDegree,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7285,7 +7285,7 @@ InstallMethod( ProjectiveDegree,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfNumeratorOfHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7342,7 +7342,7 @@ InstallMethod( ConstantTermOfHilbertPolynomial,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called CoefficientsOfUnreducedNumeratorOfWeightedHilbertPoincareSeries ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7390,7 +7390,7 @@ InstallMethod( ConstantTermOfHilbertPolynomial,
     
     if not IsHomalgInternalRingRep( R ) then
         Error( "could not find a procedure called ConstantTermOfHilbertPolynomial ",
-               "in the homalgTable of the non-internal ring\n" );
+               "in the homalgTable of the non-internal ring" );
     fi;
     
     TryNextMethod( );
@@ -7518,7 +7518,7 @@ InstallMethod( HilbertFunction,
             return 0;
         elif t <= indeg then
             if not IsInt( t ) then
-                Error( "only able to evaluate integers in the interval [ ldeg, indeg ], but received ", t, "\n" );
+                Error( "only able to evaluate integers in the interval [ ldeg, indeg ], but received ", t );
             fi;
             return data[t - ldeg + 1];
         fi;
@@ -7538,7 +7538,7 @@ InstallMethod( IndexOfRegularity,
     local range;
     
     if IsZero( HP ) then
-        Error( "GAP does not support -infinity yet\n" );
+        Error( "GAP does not support -infinity yet" );
     fi;
     
     range := DataOfHilbertFunction( HP )[1][2];
@@ -7589,7 +7589,7 @@ InstallMethod( IntersectWithSubalgebra,
     
     if not IsSubset( indets, var ) then
         Error( "expecting the second argument ", var,
-               " to be a subset of the set of indeterminates ", indets, "\n" );
+               " to be a subset of the set of indeterminates ", indets );
     fi;
     
     J := Eliminate( I, Difference( indets, var ) );
@@ -7642,7 +7642,7 @@ InstallMethod( MaximalIndependentSet,
         fi;
     od;
     
-    Error( "oh, no maximal independent set found, this is a bug!\n" );
+    Error( "oh, no maximal independent set found, this is a bug!" );
     
 end );
 
@@ -7705,7 +7705,7 @@ InstallMethod( AMaximalIdealContaining,
     I := BasisOfRowModule( I );
     
     if IsZero( DecideZeroRows( one, I ) ) then
-        Error( "expected a matrix not reducing one to zero\n" );
+        Error( "expected a matrix not reducing one to zero" );
     fi;
     
     indets := Indeterminates( R );
@@ -7825,7 +7825,7 @@ InstallMethod( AMaximalIdealContaining,
     I := BasisOfRowModule( I );
     
     if IsZero( DecideZeroRows( one, I ) ) then
-        Error( "expected a matrix not reducing one to zero\n" );
+        Error( "expected a matrix not reducing one to zero" );
     fi;
     
     if IsZero( I ) then
@@ -7885,7 +7885,7 @@ InstallMethod( AMaximalIdealContaining,
     I := BasisOfRowModule( I );
     
     if not IsZero( I ) then
-        Error( "expected a matrix not reducing one to zero\n" );
+        Error( "expected a matrix not reducing one to zero" );
     fi;
     
     return I;
@@ -7911,7 +7911,7 @@ InstallMethod( AMaximalIdealContaining,
     I := BasisOfRowModule( I );
     
     if IsZero( DecideZeroRows( one, I ) ) then
-        Error( "expected a matrix not reducing one to zero\n" );
+        Error( "expected a matrix not reducing one to zero" );
     fi;
     
     if IsZero( I ) then
@@ -7920,7 +7920,7 @@ InstallMethod( AMaximalIdealContaining,
     
     if not NumberRows( I ) = 1  then
         Error( "Hermite normal form failed to produce the cyclic generator ",
-               "of the principal ideal\n" );
+               "of the principal ideal" );
     fi;
     
     I := I[ 1, 1 ];
@@ -7992,9 +7992,9 @@ InstallOtherMethod( Saturate,
     local mat_old;
     
     if not NumberColumns( mat ) = NumberColumns( r ) then
-        Error( "the matrices mat and r must have the same number of columns\n" );
+        Error( "the matrices mat and r must have the same number of columns" );
     elif not NumberRows( r ) = NumberColumns( r ) then
-        Error( "the matrix r is not a square matrix\n" );
+        Error( "the matrix r is not a square matrix" );
     fi;
     
     repeat

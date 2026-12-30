@@ -1285,7 +1285,7 @@ InstallGlobalFunction( HilbertPoincareSeries_ViaBettiTableOfMinimalFreeResolutio
     if Length( arg ) > 0 then
         M := arg[1];
     else
-        Error( "empty arguments\n" );
+        Error( "empty arguments" );
     fi;
     
     if Length( arg ) > 1 and IsRingElement( arg[2] ) then
@@ -1424,7 +1424,7 @@ InstallMethod( SymmetricAlgebra,
     
     if not n = Length( gvar ) then
         Error( "the length of the list of variables is ",
-               "not equal to the number of columns of the matrix\n" );
+               "not equal to the number of columns of the matrix" );
     fi;
     
     R := HomalgRing( M );
@@ -1461,7 +1461,7 @@ InstallMethod( ExteriorAlgebra,
     
     if not n = Length( gvar ) then
         Error( "the length of the list of variables is ",
-               "not equal to the number of columns of the matrix\n" );
+               "not equal to the number of columns of the matrix" );
     fi;
     
     R := HomalgRing( M );

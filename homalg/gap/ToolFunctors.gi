@@ -26,7 +26,7 @@ BindGlobal( "_Functor_AsATwoSequence_OnObjects", ### defines: AsATwoSequence
         if not AreComposableMorphisms( pre, post ) then
             Error( "the two morphisms are not composable, ",
                    "since the target of the left one and ",
-                   "the source of right one are not \033[01midentical\033[0m\n" );
+                   "the source of right one are not \033[01midentical\033[0m" );
         fi;
     elif IsHomalgRightObjectOrMorphismOfRightObjects( phi ) and IsHomalgRightObjectOrMorphismOfRightObjects( psi ) then
         pre := psi;
@@ -34,10 +34,10 @@ BindGlobal( "_Functor_AsATwoSequence_OnObjects", ### defines: AsATwoSequence
         if not AreComposableMorphisms( post, pre ) then
             Error( "the two morphisms are not composable, ",
                    "since the source of the left one and ",
-                   "the target of the right one are not \033[01midentical\033[0m\n" );
+                   "the target of the right one are not \033[01midentical\033[0m" );
         fi;
     else
-        Error( "the two morphisms must either be both left or both right morphisms\n" );
+        Error( "the two morphisms must either be both left or both right morphisms" );
     fi;
     
     C := HomalgComplex( post, 0 );
@@ -372,13 +372,13 @@ InstallMethod( \/,
     local psi;
     
     if not IsIdenticalObj( Range( gamma ), Range( beta ) ) then
-        Error( "the target objects of the two morphisms are not identical\n" );
+        Error( "the target objects of the two morphisms are not identical" );
     fi;
     
     psi := PostDivide( gamma, beta );
     
     if IsBool( psi ) then
-        Error( "PostDivide failed. The image of the first argument is not contained in the image of the second argument!\n" );
+        Error( "PostDivide failed. The image of the first argument is not contained in the image of the second argument!" );
     fi;
     
     return psi;
@@ -412,9 +412,9 @@ BindGlobal( "_Functor_PreDivide_OnMorphisms", ### defines: PreDivide
     local gen_iso, eta0;
     
     if not IsIdenticalObj( Source( epsilon ), Source( eta ) ) then
-        Error( "the source objects of the two morphisms are not identical\n" );
+        Error( "the source objects of the two morphisms are not identical" );
     elif not ( HasIsEpimorphism( epsilon ) and IsEpimorphism( epsilon ) ) then
-        Error( "the first morphism is either not an epimorphism or not yet known to be one\n" );
+        Error( "the first morphism is either not an epimorphism or not yet known to be one" );
     fi;
     
     Assert( 4, IsZero( PreCompose( KernelEmb( epsilon ), eta ) ) );

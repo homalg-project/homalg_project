@@ -538,7 +538,7 @@ InstallValue( CommonHomalgTableForSingularToolsMoraPreRing,
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -553,7 +553,7 @@ InstallValue( CommonHomalgTableForSingularToolsMoraPreRing,
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -595,7 +595,7 @@ InstallValue( HomalgTableForLocalizedRingsForSingularTools,
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                       
@@ -610,7 +610,7 @@ InstallValue( HomalgTableForLocalizedRingsForSingularTools,
                    if pos_list = [ ] then
                        list := [ 0 ];
                    else
-                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list, "\n" );
+                       Error( "a non-empty second argument is not supported in Singular yet: ", pos_list );
                        list := pos_list;
                    fi;
                    
@@ -656,7 +656,7 @@ InstallMethod( _LocalizePolynomialRingAtZeroWithMora,
     local var, properties, ext_obj, S, RP;
     
     if LoadPackage( "RingsForHomalg" ) <> true then
-        Error( "the package RingsForHomalg failed to load\n" );
+        Error( "the package RingsForHomalg failed to load" );
     fi;
     
     if not ValueGlobal( "IsHomalgExternalRingInSingularRep" )( globalR ) then

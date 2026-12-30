@@ -153,11 +153,11 @@ InstallMethod( BettiTable,
     
     if cocomplex then
         if not IsHomalgGradedModule( HighestDegreeObject( C ) ) then
-            Error( "the highest module was not created as a graded module\n" );
+            Error( "the highest module was not created as a graded module" );
         fi;
     else
         if not IsHomalgGradedModule( LowestDegreeObject( C ) ) then
-            Error( "the lowest module was not created as a graded module\n" );
+            Error( "the lowest module was not created as a graded module" );
         fi;
     fi;
     

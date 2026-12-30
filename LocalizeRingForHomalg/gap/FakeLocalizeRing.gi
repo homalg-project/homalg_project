@@ -498,7 +498,7 @@ InstallMethod( Cancel,
     if R = fail then
         TryNextMethod( );
     elif not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     za := IsZero( a );
@@ -672,7 +672,7 @@ InstallMethod( SaveHomalgMatrixToFile,
     local ComputationRing, MatStr;
     
     if LoadPackage( "HomalgToCAS" ) <> true then
-       Error( "the package HomalgToCAS failed to load\n" );
+       Error( "the package HomalgToCAS failed to load" );
     fi;
     
     MatStr := Concatenation( filename, "_matrix" );
@@ -777,7 +777,7 @@ InstallMethod( LocalizeBaseRingAtPrime,
     indets := Indeterminates( globalR );
     
     if not IsSubset( indets, X ) then
-        Error( "the second argument should be a subset of the list of indeterminates of the ring\n" );
+        Error( "the second argument should be a subset of the list of indeterminates of the ring" );
     fi;
     
     Y := Filtered( indets, a -> not a in X );
@@ -802,7 +802,7 @@ InstallMethod( LocalizeBaseRingAtPrime,
     RP := CreateHomalgTableForLocalizedRingsAtPrimeIdeals( fracR );
     
     if not LoadPackage( "RingsForHomalg" ) = true then
-        Error( "the package RingsForHomalg failed to load\n" );
+        Error( "the package RingsForHomalg failed to load" );
     fi;
     
     if ValueGlobal( "IsHomalgExternalRingInSingularRep" )( globalR ) then
@@ -946,7 +946,7 @@ InstallGlobalFunction( ElementOfHomalgFakeLocalRing,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     elm := arg[1];
@@ -966,7 +966,7 @@ InstallGlobalFunction( ElementOfHomalgFakeLocalRing,
         elif IsList( ar ) and ForAll( ar, IsFilter ) then
             Append( properties, ar );
         else
-            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter ), IsString }\n" );
+            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter ), IsString }" );
         fi;
     od;
     
@@ -1088,7 +1088,7 @@ InstallMethod( \/,
     fi;
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     RP := homalgTable( R );
@@ -1119,7 +1119,7 @@ InstallMethod( \/,
     R := HomalgRing( u );
     
     if not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     RP := homalgTable( R );

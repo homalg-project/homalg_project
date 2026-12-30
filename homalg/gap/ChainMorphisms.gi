@@ -33,7 +33,7 @@ InstallMethod( DefectOfExactness,
     target_degrees := ObjectDegreesOfComplex( T );
     
     if PositionSet( degrees, i ) = fail then
-        Error( "the second argument ", i, " is outside the degree range of the chain morphism\n" );
+        Error( "the second argument ", i, " is outside the degree range of the chain morphism" );
     elif HasIsGradedObject( S ) and IsGradedObject( S ) and
       HasIsGradedObject( T ) and IsGradedObject( T ) then
         return CertainMorphism( cm, i );
@@ -48,7 +48,7 @@ InstallMethod( DefectOfExactness,
         sq := CertainMorphismAsLambekPairOfSquares( cm, i );
         def := DefectOfExactness( sq );
     else
-        Error( "the ", i, ". morphism of the chain morphism is neither at one of the ends nor in the middle of both source and target complexes\n" );
+        Error( "the ", i, ". morphism of the chain morphism is neither at one of the ends nor in the middle of both source and target complexes" );
     fi;
     
     return def; ## the output is handled by the methods installed by InstallSpecialFunctorOnMorphisms
@@ -76,7 +76,7 @@ InstallMethod( DefectOfExactness,
     target_degrees := ObjectDegreesOfComplex( T );
     
     if PositionSet( degrees, i ) = fail then
-        Error( "the second argument ", i, " is outside the degree range of the chain morphism\n" );
+        Error( "the second argument ", i, " is outside the degree range of the chain morphism" );
     elif HasIsGradedObject( S ) and IsGradedObject( S ) and
       HasIsGradedObject( T ) and IsGradedObject( T ) then
         return CertainMorphism( cm, i );
@@ -91,7 +91,7 @@ InstallMethod( DefectOfExactness,
         sq := CertainMorphismAsLambekPairOfSquares( cm, i );
         def := DefectOfExactness( sq );
     else
-        Error( "the ", i, ". morphism of the chain morphism is neither at one of the ends nor in the middle of both source and target complexes\n" );
+        Error( "the ", i, ". morphism of the chain morphism is neither at one of the ends nor in the middle of both source and target complexes" );
     fi;
     
     return def; ## the output is handled by the methods installed by InstallSpecialFunctorOnMorphisms
@@ -106,7 +106,7 @@ InstallMethod( Homology,
   function( cm, i )
     
     if IsCochainMorphismOfFinitelyPresentedObjectsRep( cm ) then
-        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead\n" );
+        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( cm, i );
@@ -121,7 +121,7 @@ InstallMethod( Cohomology,
   function( cm, i )
     
     if IsChainMorphismOfFinitelyPresentedObjectsRep( cm ) then
-        Error( "this is a complex: use \033[1mHomology\033[0m instead\n" );
+        Error( "this is a complex: use \033[1mHomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( cm, i );
@@ -186,7 +186,7 @@ InstallMethod( Homology,
   function( cm )
     
     if IsCochainMorphismOfFinitelyPresentedObjectsRep( cm ) then
-        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead\n" );
+        Error( "this is a cocomplex: use \033[1mCohomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( cm );
@@ -201,7 +201,7 @@ InstallMethod( Cohomology,
   function( cm )
     
     if IsChainMorphismOfFinitelyPresentedObjectsRep( cm ) then
-        Error( "this is a complex: use \033[1mHomology\033[0m instead\n" );
+        Error( "this is a complex: use \033[1mHomology\033[0m instead" );
     fi;
     
     return DefectOfExactness( cm );

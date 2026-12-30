@@ -96,7 +96,7 @@ InstallMethod( IdealContainedInKernelViaEliminateOverBaseRing,
     elim := Difference( indetsT, imgs );
     
     if not Length( elim ) = lT - lS then
-        Error( imgs, " is not a sublist of ", indetsT, "\n" );
+        Error( imgs, " is not a sublist of ", indetsT );
     fi;
     
     mat := EliminateOverBaseRing( mat, elim );

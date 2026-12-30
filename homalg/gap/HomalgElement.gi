@@ -88,7 +88,7 @@ InstallMethod( ApplyMorphismToElement,
     
     if not IsIdenticalObj( Source( m ), SuperObject( n ) ) then
         
-        Error( "cannot apply morphism to element, element is not contained in source of morphism\n" );
+        Error( "cannot apply morphism to element, element is not contained in source of morphism" );
         
     fi;
     
@@ -288,7 +288,7 @@ InstallMethod( \in,
     
     if not IsIdenticalObj( Range( phi ), Range( psi ) ) then
         Error( "the super object of the subobject and the range ",
-               "of the morphism underlying the element do not coincide\n" );
+               "of the morphism underlying the element do not coincide" );
     fi;
     
     return IsZero( PreCompose( phi, CokernelEpi( psi ) ) );

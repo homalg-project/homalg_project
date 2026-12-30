@@ -42,11 +42,11 @@ InstallMethod( RightDivide,
   function( B, A, L )
     
     if NumberColumns( A ) <> NumberColumns( B ) then
-        Error( "the first and the second matrix must have the same number of columns\n" );
+        Error( "the first and the second matrix must have the same number of columns" );
     fi;
     
     if NumberColumns( A ) <> NrGenerators( L ) then
-        Error( "the number of columns of the first matrix and the number of generators of the last argment do not coincide\n" );
+        Error( "the number of columns of the first matrix and the number of generators of the last argment do not coincide" );
     fi;
     
     TryNextMethod( );
@@ -91,11 +91,11 @@ InstallMethod( LeftDivide,
   function( A, B, L )
     
     if NumberRows( A ) <> NumberRows( B ) then
-        Error( "the first and the second matrix must have the same number of rows\n" );
+        Error( "the first and the second matrix must have the same number of rows" );
     fi;
     
     if NumberRows( A ) <> NrGenerators( L ) then
-        Error( "the number of rows of the first matrix and the number of generators of the last argment do not coincide\n" );
+        Error( "the number of rows of the first matrix and the number of generators of the last argment do not coincide" );
     fi;
     
     TryNextMethod( );

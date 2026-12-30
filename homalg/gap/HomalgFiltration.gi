@@ -245,7 +245,7 @@ InstallMethod( \*,
     local img_filt, degrees, p;
     
     if not IsEpimorphism( epi ) then
-        Error( "the second argument must be an epimorphism\n" );
+        Error( "the second argument must be an epimorphism" );
     fi;
     
     degrees := DegreesOfFiltration( filt );
@@ -285,7 +285,7 @@ InstallGlobalFunction( HomalgFiltration,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty arguments\n" );
+        Error( "empty arguments" );
     fi;
     
     if arg[nargs] = "ascending" then
@@ -293,13 +293,13 @@ InstallGlobalFunction( HomalgFiltration,
     elif arg[nargs] = "descending" then
         ascending := false;
     else
-        Error( "the last argument must be either \"ascending\" or \"descending\"\n" );
+        Error( "the last argument must be either \"ascending\" or \"descending\"" );
     fi;
     
     pre_filtration := arg[1];
     
     if IsRecord( pre_filtration ) and not IsBound( pre_filtration!.degrees ) and IsList( pre_filtration!.degrees ) and not IsEmpty( pre_filtration!.degrees ) then
-        Error( "the first argument must be a record containing, as a component, a non-empty list of degrees\n" );
+        Error( "the first argument must be a record containing, as a component, a non-empty list of degrees" );
     fi;
     
     if IsBound( pre_filtration.telescope ) and pre_filtration.telescope = true then
@@ -311,7 +311,7 @@ InstallGlobalFunction( HomalgFiltration,
     degrees := pre_filtration!.degrees;
     
     if degrees = [ ] then
-        Error( "empty range\n" );
+        Error( "empty range" );
     fi;
     
     ConvertToRangeRep( degrees );
@@ -330,7 +330,7 @@ InstallGlobalFunction( HomalgFiltration,
     i := String( degrees[1] );
     
     if not IsBound( pre_filtration!.(String( i )) ) then
-        Error( "cannot find a morphism at degree ", i, "\n" );
+        Error( "cannot find a morphism at degree ", i );
     fi;
     
     gen_emb := pre_filtration!.(String( i ));
@@ -430,7 +430,7 @@ InstallGlobalFunction( HomalgFiltrationFromTelescope,
     if IsBound( telescope.degrees ) then
         degrees := telescope.degrees;
     else
-        Error( "the telescope does not contain a component called degrees\n" );
+        Error( "the telescope does not contain a component called degrees" );
     fi;
     
     l := Length( degrees );
@@ -473,7 +473,7 @@ InstallGlobalFunction( HomalgFiltrationFromTower,
     if IsBound( tower.degrees ) then
         degrees := tower.degrees;
     else
-        Error( "the tower does not contain a component called degrees\n" );
+        Error( "the tower does not contain a component called degrees" );
     fi;
     
     l := Length( degrees );

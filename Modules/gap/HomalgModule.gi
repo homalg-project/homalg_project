@@ -948,11 +948,11 @@ InstallMethod( TransitionMatrix,
     
     if not IsBound( sets_of_generators!.( pres_a ) ) then
         
-        Error( "the module given as the first argument has no ", pres_a, ". set of generators\n" );
+        Error( "the module given as the first argument has no ", pres_a, ". set of generators" );
         
     elif not IsBound( sets_of_generators!.( pres_b ) ) then
         
-        Error( "the module given as the first argument has no ", pres_b, ". set of generators\n" );
+        Error( "the module given as the first argument has no ", pres_b, ". set of generators" );
         
     elif pres_a = pres_b then
         
@@ -1060,7 +1060,7 @@ InstallMethod( AddANewPresentation,
     
     if not ( IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) and IsHomalgGeneratorsOfLeftModule( gen ) )
        and not ( IsHomalgRightObjectOrMorphismOfRightObjects( M ) and IsHomalgGeneratorsOfRightModule( gen ) ) then
-        Error( "the module and the new set of generators must either be both left or both right\n" );
+        Error( "the module and the new set of generators must either be both left or both right" );
     fi;
     
     rels := SetsOfRelations( M );
@@ -1142,7 +1142,7 @@ InstallMethod( AddANewPresentation,
     
     if not ( IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) and IsHomalgRelationsOfLeftModule( rel ) )
        and not ( IsHomalgRightObjectOrMorphismOfRightObjects( M ) and IsHomalgRelationsOfRightModule( rel ) ) then
-        Error( "the module and the new set of relations must either be both left or both right\n" );
+        Error( "the module and the new set of relations must either be both left or both right" );
     fi;
     
     rels := SetsOfRelations( M );
@@ -1251,7 +1251,7 @@ InstallMethod( AddANewPresentation,
     
     if not ( IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) and IsHomalgRelationsOfLeftModule( rel ) )
        and not ( IsHomalgRightObjectOrMorphismOfRightObjects( M ) and IsHomalgRelationsOfRightModule( rel ) ) then
-        Error( "the module and the new set of relations must either be both left or both right\n" );
+        Error( "the module and the new set of relations must either be both left or both right" );
     fi;
     
     rels := SetsOfRelations( M );
@@ -1995,7 +1995,7 @@ InstallMethod( Presentation,
     local R, is_zero_module, gens, rels, M;
     
     if NrGenerators( gen ) <> NrGenerators( rel ) then
-        Error( "the first argument is a set of ", NrGenerators( gen ), " generator(s) while the second argument is a set of relations for ", NrGenerators( rel ), " generators\n" );
+        Error( "the first argument is a set of ", NrGenerators( gen ), " generator(s) while the second argument is a set of relations for ", NrGenerators( rel ), " generators" );
     fi;
     
     R := HomalgRing( rel );
@@ -2096,7 +2096,7 @@ InstallMethod( Presentation,
     local R, is_zero_module, gens, rels, M;
     
     if NrGenerators( gen ) <> NrGenerators( rel ) then
-        Error( "the first argument is a set of ", NrGenerators( gen ), " generator(s) while the second argument is a set of relations for ", NrGenerators( rel ), " generators\n" );
+        Error( "the first argument is a set of ", NrGenerators( gen ), " generator(s) while the second argument is a set of relations for ", NrGenerators( rel ), " generators" );
     fi;
     
     R := HomalgRing( rel );
@@ -2524,7 +2524,7 @@ InstallMethod( \*,
         return HomalgFreeLeftModule( rank, R );
     fi;
     
-    Error( "virtual modules are not supported (yet)\n" );
+    Error( "virtual modules are not supported (yet)" );
     
 end );
 
@@ -2543,7 +2543,7 @@ InstallMethod( \*,
         return HomalgFreeRightModule( rank, R );
     fi;
     
-    Error( "virtual modules are not supported (yet)\n" );
+    Error( "virtual modules are not supported (yet)" );
     
 end );
 

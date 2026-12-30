@@ -906,7 +906,7 @@ InstallMethod( PolynomialRing,
             if IsPrime( c ) then
                 homalgSendBlocking( [ "`Involutive/InvolutiveOptions`(\"char\",", c, ")" ], "need_command", R, "initialize" );
             else
-                Error( "the coefficient ring Z/", c, "Z (", c, " non-prime) is not directly supported by Involutive yet\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring over the integers\nfor help type: ?homalg: constructor for residue class rings\n" );
+                Error( "the coefficient ring Z/", c, "Z (", c, " non-prime) is not directly supported by Involutive yet\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring over the integers\nfor help type: ?homalg: constructor for residue class rings" );
             fi;
         elif HasIsIntegersForHomalg( r ) and IsIntegersForHomalg( r ) then
             homalgSendBlocking( [ "`Involutive/InvolutiveOptions`(\"rational\",false)" ], "need_command", R, "initialize" );
@@ -971,7 +971,7 @@ InstallMethod( RingOfDerivations,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         der := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     nr_der := Length( der );
@@ -981,7 +981,7 @@ InstallMethod( RingOfDerivations,
     fi;
     
     if Intersection2( der , var ) <> [ ] then
-        Error( "the following indeterminates are already elements of the base ring: ", Intersection2( der , var ), "\n" );
+        Error( "the following indeterminates are already elements of the base ring: ", Intersection2( der , var ) );
     fi;
     
     properties := [ ];
@@ -1006,7 +1006,7 @@ InstallMethod( RingOfDerivations,
         if IsPrime( c ) then
             homalgSendBlocking( [ "`JanetOre/JanetOreOptions`(\"char\",", c, ")" ], "need_command", R, "initialize" );
         else
-            Error( "the coefficient ring Z/", c, "Z (", c, " non-prime) is not directly supported by JanetOre yet\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring over the integers\nfor help type: ?homalg: constructor for residue class rings\n" );
+            Error( "the coefficient ring Z/", c, "Z (", c, " non-prime) is not directly supported by JanetOre yet\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring over the integers\nfor help type: ?homalg: constructor for residue class rings" );
         fi;
     elif HasIsIntegersForHomalg( r ) and IsIntegersForHomalg( r ) then
         homalgSendBlocking( [ "`JanetOre/JanetOreOptions`(\"rational\",false)" ], "need_command", R, "initialize" );
@@ -1121,13 +1121,13 @@ InstallMethod( RationalShiftAlgebra,
     
     if IsIdenticalObj( switch, true ) then
         
-        Error( "not supported in Maple\n" );
+        Error( "not supported in Maple" );
         
     else
         
         if HasIsIntegersForHomalg( r ) and IsIntegersForHomalg( r ) then
             
-            Error( "not supported in Maple\n" );
+            Error( "not supported in Maple" );
             
         else
             
@@ -1138,7 +1138,7 @@ InstallMethod( RationalShiftAlgebra,
             elif Set( steps ) = [ -1 ] then
                 ext_obj := List( ext_obj, a -> Concatenation( "`dual_shift`=[", JoinStringsWithSeparator( a ), "], " ) );
             else
-                Error( "these steps = ", steps, " are not yet supported\n" );
+                Error( "these steps = ", steps, " are not yet supported" );
             fi;
             
             ext_obj := Concatenation( ext_obj );
@@ -1282,13 +1282,13 @@ InstallMethod( RationalPseudoDoubleShiftAlgebra,
     
     if IsIdenticalObj( switch, true ) then
         
-        Error( "not supported in Maple\n" );
+        Error( "not supported in Maple" );
         
     else
         
         if HasIsIntegersForHomalg( r ) and IsIntegersForHomalg( r ) then
             
-            Error( "not supported in Maple\n" );
+            Error( "not supported in Maple" );
             
         else
             
@@ -1297,7 +1297,7 @@ InstallMethod( RationalPseudoDoubleShiftAlgebra,
             elif Set( steps ) = [ -1 ] then
                 ext_obj := ListN( Ds, D_s, var, {a,b,c} -> [ b, a, c ] );
             else
-                Error( "these steps = ", steps, " are not yet supported\n" );
+                Error( "these steps = ", steps, " are not yet supported" );
             fi;
             
             ext_obj := List( ext_obj, a -> Concatenation( "`shift+dual_shift`=[", JoinStringsWithSeparator( a ), "], " ) );
@@ -1443,7 +1443,7 @@ InstallGlobalFunction( MapleHomalgOptions,
     R := arg[nargs];
     
     if not IsHomalgExternalRingInMapleRep( R ) then
-        Error( "the last argument must be an external ring residing in Maple\n" );
+        Error( "the last argument must be an external ring residing in Maple" );
     fi;
     
     s := "";
@@ -1454,7 +1454,7 @@ InstallGlobalFunction( MapleHomalgOptions,
         elif IsList( ar ) and Length( ar ) = 2 and ForAll( ar, IsString ) then
             s := Concatenation( s, "\"", ar[1], "\"=", ar[2] , "," );
         else
-            Error( "wrong argument: ", ar, "\n" );
+            Error( "wrong argument: ", ar );
         fi;
     od;
     
@@ -1529,7 +1529,7 @@ InstallMethod( AddRationalParameters,
     r := CoefficientsRing( R );
     
     if not IsFieldForHomalg( r ) then
-        Error( "the coefficients ring is not a field\n" );
+        Error( "the coefficients ring is not a field" );
     fi;
     
     ## TODO: take care of the rest

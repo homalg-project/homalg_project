@@ -115,7 +115,7 @@ InstallValue( GradedRingTableForMapleHomalgTools,
                    local deg, var;
                    
                    if Set( weights ) <> [ 0, 1 ] then
-                       Error( "there is no direct way to compute the weighted degree in Maple\n" );
+                       Error( "there is no direct way to compute the weighted degree in Maple" );
                    fi;
                    
                    var := Indeterminates( R );
@@ -151,7 +151,7 @@ InstallValue( GradedRingTableForMapleHomalgTools,
                    local R, var, list_string, L;
                    
                    if Set( weights ) <> [ 0, 1 ] then
-                       Error( "there is no direct way to compute the weighted degree in Maple\n" );
+                       Error( "there is no direct way to compute the weighted degree in Maple" );
                    fi;
                    
                    R := HomalgRing( M );
@@ -187,7 +187,7 @@ InstallValue( GradedRingTableForMapleHomalgTools,
                    local R, var, L;
                    
                    if Set( weights ) <> [ 0, 1 ] then
-                       Error( "there is no direct way to compute the weighted degree in Maple\n" );
+                       Error( "there is no direct way to compute the weighted degree in Maple" );
                    fi;
                    
                    R := HomalgRing( M );
@@ -223,7 +223,7 @@ InstallValue( GradedRingTableForMapleHomalgTools,
                    local R, L, var;
                    
                    if Set( weights ) <> [ 0, 1 ] then
-                       Error( "there is no direct way to compute the weighted degree in Maple\n" );
+                       Error( "there is no direct way to compute the weighted degree in Maple" );
                    fi;
                    
                    R := HomalgRing( M );

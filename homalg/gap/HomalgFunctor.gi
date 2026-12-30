@@ -125,7 +125,7 @@ InstallMethod( NaturalGeneralizedEmbedding,
   function( FM )
     
     if not IsBound(FM!.NaturalGeneralizedEmbedding) then
-        Error( "the object does not have a component \"NaturalGeneralizedEmbedding\"; either the object is not the result of a functor or the functor is not properly implemented (cf. arXiv:math/0701146)\n" );
+        Error( "the object does not have a component \"NaturalGeneralizedEmbedding\"; either the object is not the result of a functor or the functor is not properly implemented (cf. arXiv:math/0701146)" );
     fi;
     
     return FM!.NaturalGeneralizedEmbedding;
@@ -140,7 +140,7 @@ InstallMethod( NameOfFunctor,
   function( Functor )
     
     if not IsBound( Functor!.name ) then
-        Error( "the provided functor is nameless\n" );
+        Error( "the provided functor is nameless" );
     fi;
     
     return Functor!.name;
@@ -156,7 +156,7 @@ InstallMethod( OperationOfFunctor,
     local functor_operation;
     
     if not IsBound( Functor!.operation ) then
-        Error( "unable to find the functor component \"operation\"\n" );
+        Error( "unable to find the functor component \"operation\"" );
     fi;
     
     functor_operation := ValueGlobal( Functor!.operation );
@@ -165,7 +165,7 @@ InstallMethod( OperationOfFunctor,
     ## although all methods will be installed using InstallOtherMethod!
     if not IsOperation( functor_operation ) and
        not IsFunction( functor_operation ) then
-        Error( "the functor ", NameOfFunctor( Functor ), " neither points to an operation nor to a function\n" );
+        Error( "the functor ", NameOfFunctor( Functor ), " neither points to an operation nor to a function" );
     fi;
     
     return functor_operation;
@@ -180,7 +180,7 @@ InstallMethod( CategoryOfFunctor,
   function( Functor )
     
     if not IsBound( Functor!.category ) then
-        Error( "unable to find the functor component \"category\"\n" );
+        Error( "unable to find the functor component \"category\"" );
     fi;
     
     return Functor!.category;
@@ -198,7 +198,7 @@ InstallMethod( DescriptionOfCategory,
     category := CategoryOfFunctor( Functor );
     
     if not IsBound( category!.description ) then
-        Error( "unable to find the category component \"description\"\n" );
+        Error( "unable to find the category component \"description\"" );
     fi;
     
     return category!.description;
@@ -216,7 +216,7 @@ InstallMethod( ShortDescriptionOfCategory,
     category := CategoryOfFunctor( Functor );
     
     if not IsBound( category!.short_description ) then
-        Error( "unable to find the category component \"short_description\"\n" );
+        Error( "unable to find the category component \"short_description\"" );
     fi;
     
     return category!.short_description;
@@ -261,7 +261,7 @@ InstallMethod( IsCovariantFunctor,
   function( Functor, pos )
     
     if pos < 1 then
-        Error( "the second argument must be a positive integer\n" );
+        Error( "the second argument must be a positive integer" );
     fi;
     
     if IsBound( Functor!.(pos) ) then
@@ -823,7 +823,7 @@ InstallMethod( FunctorMor,
     
     if not fixed_arguments_of_multi_functor = [ ] and
        not ( ForAll( fixed_arguments_of_multi_functor, a -> IsList( a ) and Length( a ) = 2 and IsPosInt( a[1] ) ) ) then
-        Error( "the last argument has a wrong syntax\n" );
+        Error( "the last argument has a wrong syntax" );
     fi;
     
     container := GetContainerForWeakPointersOfFunctorCachedValue(
@@ -858,11 +858,11 @@ InstallMethod( FunctorMor,
     arg_positions := List( fixed_arguments_of_multi_functor, a -> a[1] );
     
     if Length( arg_positions ) <> number_of_arguments - 1 then
-        Error( "the number of fixed arguments provided for the functor must be one less than the total number\n" );
+        Error( "the number of fixed arguments provided for the functor must be one less than the total number" );
     elif not IsDuplicateFree( arg_positions ) then
-        Error( "the provided list of positions is not duplicate free: ", arg_positions, "\n" );
+        Error( "the provided list of positions is not duplicate free: ", arg_positions );
     elif arg_positions <> [ ] and Maximum( arg_positions ) > number_of_arguments then
-        Error( "the list of positions must be a subset of [ 1 .. ", number_of_arguments, " ], but received: :",  arg_positions, "\n" );
+        Error( "the list of positions must be a subset of [ 1 .. ", number_of_arguments, " ], but received: :",  arg_positions );
     fi;
     
     S := Source( phi );
@@ -922,7 +922,7 @@ InstallMethod( FunctorMor,
         arg_source := Concatenation( arg_before_pos, [ T ], arg_behind_pos );
         arg_target := Concatenation( arg_before_pos, [ S ], arg_behind_pos );
     else
-        Error( "the functor ", functor_name, " must be either co- or contravriant in its argument number ", pos, "\n" );
+        Error( "the functor ", functor_name, " must be either co- or contravriant in its argument number ", pos );
     fi;
     
     functor_operation := OperationOfFunctor( Functor );
@@ -1265,7 +1265,7 @@ InstallMethod( InstallFunctorOnObjects,
                         if not Tester( natural_transformation )( o ) then
                             Error( "the functor operation ", functor_operation,
                                    " did not succeed to set the attribute ",
-                                   natural_transformation, "\n" );
+                                   natural_transformation );
                         fi;
                         
                         return natural_transformation( o );
@@ -1288,7 +1288,7 @@ InstallMethod( InstallFunctorOnObjects,
                         if not Tester( natural_transformation1 )( o ) then
                             Error( "the functor operation ", functor_operation,
                                    " did not succeed to set the attribute ",
-                                   natural_transformation1, "\n" );
+                                   natural_transformation1 );
                         fi;
                         
                         return natural_transformation1( o );
@@ -1311,7 +1311,7 @@ InstallMethod( InstallFunctorOnObjects,
                         if not Tester( natural_transformation2 )( o ) then
                             Error( "the functor operation ", functor_operation,
                                    " did not succeed to set the attribute ",
-                                   natural_transformation2, "\n" );
+                                   natural_transformation2 );
                         fi;
                         
                         return natural_transformation2( o );
@@ -1334,7 +1334,7 @@ InstallMethod( InstallFunctorOnObjects,
                         if not Tester( natural_transformation3 )( o ) then
                             Error( "the functor operation ", functor_operation,
                                    " did not succeed to set the attribute ",
-                                   natural_transformation3, "\n" );
+                                   natural_transformation3 );
                         fi;
                         
                         return natural_transformation3( o );
@@ -1357,7 +1357,7 @@ InstallMethod( InstallFunctorOnObjects,
                         if not Tester( natural_transformation4 )( o ) then
                             Error( "the functor operation ", functor_operation,
                                    " did not succeed to set the attribute ",
-                                   natural_transformation4, "\n" );
+                                   natural_transformation4 );
                         fi;
                         
                         return natural_transformation4( o );
@@ -1387,7 +1387,7 @@ InstallMethod( InstallFunctorOnObjects,
             
         else
             
-            Error( "wrong syntax: ", filter_obj, "\n" );
+            Error( "wrong syntax: ", filter_obj );
             
         fi;
         
@@ -1501,7 +1501,7 @@ InstallMethod( InstallFunctorOnObjects,
                         fi;
                     elif IsStructureObject( o1 ) and IsStructureObject( o2 ) then
                         if not IsIdenticalObj( o1, o2 ) then
-                            Error( "the two rings are not identical\n" );
+                            Error( "the two rings are not identical" );
                         fi;
                         
                         ## I personally prefer left objects:
@@ -1644,7 +1644,7 @@ InstallMethod( InstallFunctorOnObjects,
                         fi;
                     elif IsStructureObject( o1 ) and IsStructureObject( o2 ) then
                         if not IsIdenticalObj( o1, o2 ) then
-                            Error( "the two rings are not identical\n" );
+                            Error( "the two rings are not identical" );
                         fi;
                         
                         ## I personally prefer left objects:
@@ -1664,7 +1664,7 @@ InstallMethod( InstallFunctorOnObjects,
             
         else
             
-            Error( "wrong syntax: ", filter1_obj, filter2_obj, "\n" );
+            Error( "wrong syntax: ", filter1_obj, filter2_obj );
             
         fi;
         
@@ -1756,7 +1756,7 @@ InstallMethod( InstallFunctorOnObjects,
                         obj1 := o1;
                         
                         if not IsIdenticalObj( o2, o3 ) then
-                            Error( "the last two rings are not identical\n" );
+                            Error( "the last two rings are not identical" );
                         fi;
                         
                         if IsHomalgLeftObjectOrMorphismOfLeftObjects( o1 ) then
@@ -1769,9 +1769,9 @@ InstallMethod( InstallFunctorOnObjects,
                     ## FIXME: there are missing cases
                     elif ForAll( [ o1, o2, o3 ], IsStructureObject ) then
                         if not IsIdenticalObj( o1, o2 ) then
-                            Error( "the first two rings are not identical\n" );
+                            Error( "the first two rings are not identical" );
                         elif not IsIdenticalObj( o2, o3 ) then
-                            Error( "the last two rings are not identical\n" );
+                            Error( "the last two rings are not identical" );
                         fi;
                         
                         ## I personally prefer left objects:
@@ -1889,7 +1889,7 @@ InstallMethod( InstallFunctorOnObjects,
                         obj1 := o1;
                         
                         if not IsIdenticalObj( o2, o3 ) then
-                            Error( "the last two rings are not identical\n" );
+                            Error( "the last two rings are not identical" );
                         fi;
                         
                         if IsHomalgLeftObjectOrMorphismOfLeftObjects( o1 ) then
@@ -1902,9 +1902,9 @@ InstallMethod( InstallFunctorOnObjects,
                     ## FIXME: there are missing cases
                     elif ForAll( [ o1, o2, o3 ], IsStructureObject ) then
                         if not IsIdenticalObj( o1, o2 ) then
-                            Error( "the first two rings are not identical\n" );
+                            Error( "the first two rings are not identical" );
                         elif not IsIdenticalObj( o2, o3 ) then
-                            Error( "the last two rings are not identical\n" );
+                            Error( "the last two rings are not identical" );
                         fi;
                         
                         ## I personally prefer left objects:
@@ -1926,7 +1926,7 @@ InstallMethod( InstallFunctorOnObjects,
             
         else
             
-            Error( "wrong syntax: ", filter1_obj, filter2_obj, filter3_obj, "\n" );
+            Error( "wrong syntax: ", filter1_obj, filter2_obj, filter3_obj );
             
         fi;
         
@@ -2157,7 +2157,7 @@ InstallMethod( InstallFunctorOnMorphisms,
             
         else
             
-            Error( "wrong syntax: ", filter_mor, "\n" );
+            Error( "wrong syntax: ", filter_mor );
             
         fi;
         
@@ -2496,7 +2496,7 @@ InstallMethod( InstallFunctorOnMorphisms,
             
         else
             
-            Error( "wrong syntax: ", filter1_mor, filter2_mor, "\n" );
+            Error( "wrong syntax: ", filter1_mor, filter2_mor );
             
         fi;
         
@@ -2921,7 +2921,7 @@ InstallMethod( InstallFunctorOnMorphisms,
             
         else
             
-            Error( "wrong syntax: ", filter1_mor, filter2_mor, filter3_mor, "\n" );
+            Error( "wrong syntax: ", filter1_mor, filter2_mor, filter3_mor );
             
         fi;
         
@@ -3853,7 +3853,7 @@ InstallMethod( InstallFunctorOnComplexes,
             
         else
             
-            Error( "wrong syntax: ", filter_cpx, "\n" );
+            Error( "wrong syntax: ", filter_cpx );
             
         fi;
         
@@ -3909,7 +3909,7 @@ InstallMethod( InstallFunctorOnComplexes,
             
         else
             
-            Error( "wrong syntax: ", filter1_cpx, filter2_cpx, "\n" );
+            Error( "wrong syntax: ", filter1_cpx, filter2_cpx );
             
         fi;
         
@@ -4544,7 +4544,7 @@ InstallMethod( InstallFunctorOnChainMorphisms,
             
         else
             
-            Error( "wrong syntax: ", filter_chm, "\n" );
+            Error( "wrong syntax: ", filter_chm );
             
         fi;
         
@@ -4597,7 +4597,7 @@ InstallMethod( InstallFunctorOnChainMorphisms,
             
         else
             
-            Error( "wrong syntax: ", filter1_chm, filter2_chm, "\n" );
+            Error( "wrong syntax: ", filter1_chm, filter2_chm );
             
         fi;
         
@@ -6302,7 +6302,7 @@ InstallGlobalFunction( CallOperationFromCategory,
     M := First( args, IsStructureObjectOrObjectOrMorphism );
     
     if M = fail then
-        Error( "no argument points to a category\n" );
+        Error( "no argument points to a category" );
     fi;
     
     category := HomalgCategory( M );
@@ -6402,9 +6402,9 @@ InstallMethod( InsertObjectInMultiFunctor,
     m := MultiplicityOfFunctor( Functor );
     
     if p < 1 then
-        Error( "the second argument must be a positive integer\n" );
+        Error( "the second argument must be a positive integer" );
     elif p > m then
-        Error( "the second argument exceeded the multiplicity of the functor\n" );
+        Error( "the second argument exceeded the multiplicity of the functor" );
     fi;
     
     functor_name := NameOfFunctor( Functor );
@@ -6451,7 +6451,7 @@ InstallMethod( InsertObjectInMultiFunctor,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how
@@ -6531,11 +6531,11 @@ InstallMethod( ComposeFunctors,
           GF;
     
     if p < 1 then
-        Error( "the second argument must be a positive integer\n" );
+        Error( "the second argument must be a positive integer" );
     fi;
     
     if IsBound( Functor_post!.0 ) or IsBound(  Functor_pre!.0 ) then
-        Error( "ComposeFunctors does not support functors with a zero-th argument yet\n" );
+        Error( "ComposeFunctors does not support functors with a zero-th argument yet" );
     fi;
     
     m_post := MultiplicityOfFunctor( Functor_post );
@@ -6603,7 +6603,7 @@ InstallMethod( ComposeFunctors,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how
@@ -6729,7 +6729,7 @@ InstallMethod( RightSatelliteOfCofunctor,
           m, z, data, i, SF, fname;
     
     if IsCovariantFunctor( Functor, p ) <> false then
-        Error( "the functor does not seem to be contravariant in its ", p, ". argument\n" );
+        Error( "the functor does not seem to be contravariant in its ", p, ". argument" );
     fi;
     
     functor_name :=  NameOfFunctor( Functor );
@@ -6743,7 +6743,7 @@ InstallMethod( RightSatelliteOfCofunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". right satellite is not defined\n" );
+            Error( "the negative ", c, ". right satellite is not defined" );
         fi;
         
         mu := SyzygiesObjectEmb( c, arg[p + 1] );
@@ -6769,7 +6769,7 @@ InstallMethod( RightSatelliteOfCofunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". right satellite is not defined\n" );
+            Error( "the negative ", c, ". right satellite is not defined" );
         fi;
         
         if c - 1 > -1 then
@@ -6854,7 +6854,7 @@ InstallMethod( RightSatelliteOfCofunctor,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how
@@ -6967,7 +6967,7 @@ InstallMethod( LeftSatelliteOfFunctor,
           m, z, data, i, SF, fname;
     
     if IsCovariantFunctor( Functor, p ) <> true then
-        Error( "the functor does not seem to be covariant in its ", p, ". argument\n" );
+        Error( "the functor does not seem to be covariant in its ", p, ". argument" );
     fi;
     
     functor_name :=  NameOfFunctor( Functor );
@@ -6983,7 +6983,7 @@ InstallMethod( LeftSatelliteOfFunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". left satellite is not defined\n" );
+            Error( "the negative ", c, ". left satellite is not defined" );
         fi;
         
         mu := SyzygiesObjectEmb( c, arg[p + 1] );
@@ -7009,7 +7009,7 @@ InstallMethod( LeftSatelliteOfFunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". left satellite is not defined\n" );
+            Error( "the negative ", c, ". left satellite is not defined" );
         fi;
         
         if c - 1 > -1 then
@@ -7094,7 +7094,7 @@ InstallMethod( LeftSatelliteOfFunctor,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how
@@ -7207,7 +7207,7 @@ InstallMethod( RightDerivedCofunctor,
           m, z, data, i, RF, fname;
     
     if IsCovariantFunctor( Functor, p ) <> false then
-        Error( "the functor does not seem to be contravariant in its ", p, ". argument\n" );
+        Error( "the functor does not seem to be contravariant in its ", p, ". argument" );
     fi;
     
     functor_name :=  NameOfFunctor( Functor );
@@ -7221,7 +7221,7 @@ InstallMethod( RightDerivedCofunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". right derived cofunctor is not defined\n" );
+            Error( "the negative ", c, ". right derived cofunctor is not defined" );
         fi;
         
         dd := SubResolution( c, arg[p + 1] );
@@ -7245,7 +7245,7 @@ InstallMethod( RightDerivedCofunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". right derived cofunctor is not defined\n" );
+            Error( "the negative ", c, ". right derived cofunctor is not defined" );
         fi;
         
         d := Resolution( c, arg[p + 1] );
@@ -7320,7 +7320,7 @@ InstallMethod( RightDerivedCofunctor,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how
@@ -7435,7 +7435,7 @@ InstallMethod( LeftDerivedFunctor,
           m, z, data, i, LF, fname;
     
     if IsCovariantFunctor( Functor, p ) <> true then
-        Error( "the functor does not seem to be covariant in its ", p, ". argument\n" );
+        Error( "the functor does not seem to be covariant in its ", p, ". argument" );
     fi;
     
     functor_name :=  NameOfFunctor( Functor );
@@ -7449,7 +7449,7 @@ InstallMethod( LeftDerivedFunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". left derived functor is not defined\n" );
+            Error( "the negative ", c, ". left derived functor is not defined" );
         fi;
         
         dd := SubResolution( c, arg[p + 1] );
@@ -7473,7 +7473,7 @@ InstallMethod( LeftDerivedFunctor,
         c := arg[1];
         
         if c < 0 then
-            Error( "the negative ", c, ". left derived functor is not defined\n" );
+            Error( "the negative ", c, ". left derived functor is not defined" );
         fi;
         
         d := Resolution( c, arg[p + 1] );
@@ -7548,7 +7548,7 @@ InstallMethod( LeftDerivedFunctor,
     
     if IsBoundGlobal( operation ) then
         if not IsOperation( ValueGlobal( operation ) ) then
-            Error( operation, " is bound but is not an operation\n" );
+            Error( operation, " is bound but is not an operation" );
         fi;
     else
         ## it is only important to declare and almost regardless how

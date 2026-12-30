@@ -981,7 +981,7 @@ InstallGlobalFunction( GradedRingElement,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     el := arg[1];
@@ -1019,7 +1019,7 @@ InstallGlobalFunction( GradedRingElement,
         elif not IsBound( degree ) and ( IsHomalgElement( ar ) ) then
             degree := ar;
         else
-            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter )}\n" );
+            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter )}" );
         fi;
     od;
     

@@ -35,7 +35,7 @@ InstallMethod( \/,
     M := SuperObject( J );
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     mapK := MorphismHavingSubobjectAsItsImage( K );
@@ -215,7 +215,7 @@ InstallMethod( SyzygiesObjectEmb,
     local d;
     
     if q < 0 then
-        Error( "a negative integer does not make sense\n" );
+        Error( "a negative integer does not make sense" );
     elif q = 0 then
         ## this is not really an embedding, but spares us case distinctions at several places (e.g. Left/RightSatelliteOfFunctor)
         return TheMorphismToZero( M );
@@ -310,7 +310,7 @@ InstallMethod( SubResolution,
     local d, dq1, res;
     
     if q < 0 then
-        Error( "a negative integer does not make sense\n" );
+        Error( "a negative integer does not make sense" );
     elif q = 0 then
         dq1 := FirstMorphismOfResolution( M );
         res := AsATwoSequence( dq1, TheMorphismToZero( CoveringObject( M ) ) );
@@ -351,7 +351,7 @@ InstallMethod( SubResolution,
     local d, dq1, res;
     
     if q < 0 then
-        Error( "a negative integer does not make sense\n" );
+        Error( "a negative integer does not make sense" );
     elif q = 0 then
         dq1 := FirstMorphismOfResolution( M );
         res := AsATwoSequence( TheMorphismToZero( CoveringObject( M ) ), dq1 );
@@ -463,11 +463,11 @@ InstallMethod( ShortenResolution,
                 d_m_1 := CoproductMorphism( d_m_2, TheZeroMorphism( F_m, Range( d_m_2 ) ) );
                 if m = 3 then
                     if not HasCokernelEpi( d_m_2 ) then
-                        Error( "d_m_2 has no CokernelEpi set\n" );
+                        Error( "d_m_2 has no CokernelEpi set" );
                     fi;
                     epi := CokernelEpi( d_m_2 );
                     if HasCokernelEpi( d_m_1 ) and not CokernelEpi( d_m_1 ) = epi then
-                        Error( "d_m_1 already has CokernelEpi set\n" );
+                        Error( "d_m_1 already has CokernelEpi set" );
                     fi;
                     SetCokernelEpi( d_m_1, epi );
                 fi;
@@ -495,12 +495,12 @@ InstallMethod( ShortenResolution,
         if not IsIdenticalObj( d_m, CertainMorphism( d, 1 ) ) then
             
             if not IsIdenticalObj( d_m_1, CertainMorphism( d, 1 ) ) then
-                Error( "expected d_m_1 to be the first morphism of the given resolution\n" );
+                Error( "expected d_m_1 to be the first morphism of the given resolution" );
             elif HasCokernelEpi( d_m_1 ) then
                 ## d_m_1 is the first morphism of the given resolution
                 epi := PreCompose( EpiOnLeftFactor( Range( d_m ) ), CokernelEpi( d_m_1 ) );
                 if HasCokernelEpi( d_m ) and not CokernelEpi( d_m ) = epi then
-                    Error( "d_m already has CokernelEpi set\n" );
+                    Error( "d_m already has CokernelEpi set" );
                 fi;
                 SetCokernelEpi( d_m, epi );
             fi;
@@ -583,7 +583,7 @@ InstallMethod( AsEpimorphicImage,
     
     if not ( HasIsEpimorphism( phi ) and IsEpimorphism( phi ) ) and
        not IsZero( Cokernel( phi ) ) then ## I do not require phi to be a morphism, that's why I don't use IsEpimorphism
-        Error( "the first argument must be an epimorphism\n" );
+        Error( "the first argument must be an epimorphism" );
     fi;
     
     if HasIsIsomorphism( phi ) and IsIsomorphism( phi ) then
@@ -646,7 +646,7 @@ InstallMethod( Intersect2,
     M := SuperObject( J );
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     K := MorphismHavingSubobjectAsItsImage( K );
@@ -682,25 +682,25 @@ InstallMethod( IntersectWithMultiplicity,
     local s, left, intersection;
     
     if not ForAll( ideals, p -> IsStaticFinitelyPresentedSubobjectRep( p ) and HasConstructedAsAnIdeal( p ) and ConstructedAsAnIdeal( p ) ) then
-        Error( "the first argument is not a list of ideals\n" );
+        Error( "the first argument is not a list of ideals" );
     fi;
     
     ## the number of ideals
     s := Length( ideals );
     
     if s = 0 then
-        Error( "the list of ideals is empty\n" );
+        Error( "the list of ideals is empty" );
     fi;
     
     if s <> Length( mults ) then
-        Error( "the length of the list of ideals and the length of the list of their multiplicities must coincide\n" );
+        Error( "the length of the list of ideals and the length of the list of their multiplicities must coincide" );
     fi;
     
     ## decide if we are dealing with left or right ideals
     left := IsHomalgLeftObjectOrMorphismOfLeftObjects( ideals[1] );
     
     if not ForAll( ideals, a -> IsHomalgLeftObjectOrMorphismOfLeftObjects( a ) = left ) then
-        Error( "all ideals must be provided either by left or by right ideals\n" );
+        Error( "all ideals must be provided either by left or by right ideals" );
     fi;
     
     intersection := Iterated( List( [ 1 .. s ], i -> ideals[i]^mults[i] ), Intersect );
