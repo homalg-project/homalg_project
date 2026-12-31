@@ -2166,7 +2166,7 @@ InstallMethod( LeftInverse,
     
     if NumberRows( M ) < NumberColumns( M ) then
         Info( InfoLIMAT, 2, LIMAT.color, "\033[01mLIMAT\033[0m ", LIMAT.color, "LeftInverse( NumberRows < NumberColumns )", "\033[0m" );
-        return false;
+        return fail;
     fi;
     
     TryNextMethod( );
@@ -2220,9 +2220,9 @@ InstallMethod( LeftInverse,
         
         return HomalgZeroMatrix( 0, NumberRows( M ), HomalgRing( M ) );
         
-    else
-        Error( "a zero matrix with positive number of columns has no left inverse!\n" );
     fi;
+    
+    return fail;
     
 end );
 
@@ -2239,7 +2239,7 @@ InstallMethod( RightInverse,
     
     if NumberColumns( M ) < NumberRows( M ) then
         Info( InfoLIMAT, 2, LIMAT.color, "\033[01mLIMAT\033[0m ", LIMAT.color, "RightInverse( NumberColumns < NumberRows )", "\033[0m" );
-        return false;
+        return fail;
     fi;
     
     TryNextMethod( );
@@ -2293,9 +2293,9 @@ InstallMethod( RightInverse,
         
         return HomalgZeroMatrix( NumberColumns( M ), 0, HomalgRing( M ) );
         
-    else
-        Error( "a zero matrix with positive number of rows has no left inverse!\n" );
     fi;
+    
+    return fail;
     
 end );
 

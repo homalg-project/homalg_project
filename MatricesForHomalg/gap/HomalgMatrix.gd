@@ -694,10 +694,10 @@ DeclareAttribute( "AdjunctMatrix",
 ##  <#GAPDoc Label="LeftInverse">
 ##  <ManSection>
 ##    <Attr Arg="M" Name="LeftInverse"/>
-##    <Returns>a &homalg; matrix</Returns>
+##    <Returns>a &homalg; matrix or fail</Returns>
 ##    <Description>
 ##      A left inverse <M>C</M> of the matrix <A>M</A>. If no left inverse exists then
-##      <C>false</C> is returned. (&see; <Ref Oper="RightDivide" Label="for pairs of matrices"/>) <P/>
+##      <C>fail</C> is returned. (&see; <Ref Oper="RightDivide" Label="for pairs of matrices"/>) <P/>
 ##      (for the installed standard method see <Ref Meth="LeftInverse" Label="for matrices"/>)
 ##    </Description>
 ##  </ManSection>
@@ -709,10 +709,10 @@ DeclareAttribute( "LeftInverse",
 ##  <#GAPDoc Label="RightInverse">
 ##  <ManSection>
 ##    <Attr Arg="M" Name="RightInverse"/>
-##    <Returns>a &homalg; matrix</Returns>
+##    <Returns>a &homalg; matrix or fail</Returns>
 ##    <Description>
 ##      A right inverse <M>C</M> of the matrix <A>M</A>. If no right inverse exists then
-##      <C>false</C> is returned. (&see; <Ref Oper="LeftDivide" Label="for pairs of matrices"/>) <P/>
+##      <C>fail</C> is returned. (&see; <Ref Oper="LeftDivide" Label="for pairs of matrices"/>) <P/>
 ##      (for the installed standard method see <Ref Meth="RightInverse" Label="for matrices"/>)
 ##
 ##    </Description>
