@@ -65,7 +65,7 @@ Through out this manual the following terminology is used.  We say
 that a computer algebra system <Q>sufficiently supports</Q> a
 ring <M>R</M>, if it contains procedures to effectively solve
 one-sided inhomogeneous linear systems <M>XA=B</M> and <M>AX=B</M>
-with coefficients over <M>R</M> (&see; <Ref Label="Modules-limitation"
+with coefficients over <M>R</M> (&see; <Ref Subsect="Modules-limitation"
 Text="Principal limitation"/>).
 
 </Subsection>
@@ -232,7 +232,7 @@ Chapter <Ref Chap="install"/> describes the installation of this
 package, while Chapter <Ref Chap="QuickStart"/> provides a short quick
 guide to build your first own example, using the package
 &ExamplesForHomalg;. The remaining chapters are each devoted to one of
-the &homalg; objects (&see; <Ref Label="Modules-provides"/>) with its
+the &homalg; objects (&see; <Ref Subsect="Modules-provides"/>) with its
 constructors, properties, attributes, and operations.
 
 <!--

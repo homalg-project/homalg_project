@@ -136,7 +136,7 @@ authors and contributers of all packages in the project.
 
 Chapter <Ref Chap="install"/> describes the installation of this
 package. The remaining chapters are each devoted to one of the
-&homalg; objects (&see; <Ref Label="homalg-provides"/>) with its
+&homalg; objects (&see; <Ref Subsect="homalg-provides"/>) with its
 constructors, properties, attributes, and operations.
 
 <!--

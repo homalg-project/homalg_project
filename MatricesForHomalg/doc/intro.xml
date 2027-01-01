@@ -148,7 +148,7 @@ See also <Ref Sect="Why ZZ"/>.
 
 Chapter <Ref Chap="install"/> describes the installation of this
 package. The remaining chapters are each devoted to one of
-the &MatricesForHomalg; objects (&see; <Ref Label="MatricesForHomalg-provides"/>) with its
+the &MatricesForHomalg; objects (&see; <Ref Subsect="MatricesForHomalg-provides"/>) with its
 constructors, properties, attributes, and operations.
 
 <!--

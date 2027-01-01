@@ -29,7 +29,7 @@ for a wide class of commutative <E>and</E> noncommutative rings. Note
 that for noncommutative rings the above discussion has to be
 restricted to homological constructions leading to one-sided linear
 systems <M>XA=B</M> resp. <M>AX=B</M> (&see; <Ref
-Label="Modules-limitation" Text="Principal limitation"/>). <P/>
+Subsect="Modules-limitation" Text="Principal limitation"/>). <P/>
 
 <!--
 The two appendices <Ref Chap="Basic_Operations"/> and <Ref
