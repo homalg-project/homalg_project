@@ -11,7 +11,7 @@ SetPackageInfo( rec(
 
 PackageName := "GaussForHomalg",
 Subtitle := "Gauss functionality for the homalg project",
-Version := "2026.12-03",
+Version := "2027.01-01",
 Date := (function ( ) if IsBound( GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE ) then return GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE; else return Concatenation( ~.Version{[ 1 .. 4 ]}, "-", ~.Version{[ 6, 7 ]}, "-01" ); fi; end)( ),
 License := "GPL-2.0-or-later",
 
@@ -82,7 +82,7 @@ Dependencies := rec(
   NeededOtherPackages := [
                 [ "ToolsForHomalg", ">= 2026.04-01" ],
                 [ "Gauss", ">= 2021.04-01" ],
-                [ "MatricesForHomalg", ">= 2026.04-01" ],
+                [ "MatricesForHomalg", ">= 2026.12-03" ],
                 ],
   SuggestedOtherPackages := [ ],
   ExternalConditions := []
