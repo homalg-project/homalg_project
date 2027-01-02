@@ -2231,10 +2231,8 @@ DeclareFilter( "IsHomalgSemiringOfNaturalNumbers" );
 
 ##  <#GAPDoc Label="HomalgSemiringOfNaturalNumbers">
 ##  <ManSection>
-##    <Func Arg="" Name="HomalgSemiringOfNaturalNumbers" Label="constructor for the integers"/>
-##    <Returns>a &homalg; ring</Returns>
-##    <Func Arg="c" Name="HomalgSemiringOfNaturalNumbers" Label="constructor for the residue class rings of the integers"/>
-##    <Returns>a &homalg; ring</Returns>
+##    <Func Arg="" Name="HomalgSemiringOfNaturalNumbers"/>
+##    <Returns>a &homalg; semiring</Returns>
 ##    <Description>
 ##      Returns the semiring of natural numbers <M>&NN;</M> for &homalg;.
 ##    </Description>
@@ -2242,7 +2240,7 @@ DeclareFilter( "IsHomalgSemiringOfNaturalNumbers" );
 ##  <#/GAPDoc>
 ##
 InstallGlobalFunction( HomalgSemiringOfNaturalNumbers,
-  function( arg )
+  function( )
     local R;
     
     R := CreateHomalgRing( Integers );
@@ -2261,11 +2259,11 @@ end );
 ##  <ManSection>
 ##    <Func Arg="" Name="HomalgRingOfIntegers" Label="constructor for the integers"/>
 ##    <Returns>a &homalg; ring</Returns>
-##    <Func Arg="c" Name="HomalgRingOfIntegers" Label="constructor for the residue class rings of the integers"/>
+##    <Func Arg="c[, d]" Name="HomalgRingOfIntegers" Label="constructor for the residue class rings of the integers"/>
 ##    <Returns>a &homalg; ring</Returns>
 ##    <Description>
 ##      The no-argument form returns the ring of integers <M>&ZZ;</M> for &homalg;. <P/>
-##      The one-argument form accepts an integer <A>c</A> and returns
+##      The form with a single argument accepts an integer <A>c</A> and returns
 ##      the ring <M>&ZZ; / c </M> for &homalg;:
 ##      <List>
 ##        <Item><A>c</A><M> = 0</M> defaults to <M>&ZZ;</M></Item>
@@ -2273,6 +2271,8 @@ end );
 ##        <Item>otherwise, the residue class ring constructor <C>/</C>
 ##          (&see; <Ref Oper="\/" Label="constructor for residue class rings" Style="Number"/>) is invoked</Item>
 ##      </List>
+##      If a positive integer <A>d</A> is given and <A>c</A> is a prime, then the field with <M>c^d</M> elements is returned.
+##      For <M><A>d</A> > 1</M> this requires the package &GaussForHomalg;. <P/>
 ##      The operation <C>SetRingProperties</C> is automatically invoked to set the ring properties. <P/>
 ##      If for some reason you don't want to use the &GaussForHomalg; package (maybe because you didn't install it), then use<P/>
 ##      <C>HomalgRingOfIntegers</C>( ) <C>/</C> <A>c</A>; <P/>
@@ -2294,6 +2294,12 @@ InstallGlobalFunction( HomalgRingOfIntegers,
         SetSemiringElementFilter( R, IsInt );
     elif IsInt( arg[1] ) then
         c := arg[1];
+        
+        if Length( arg ) > 1 and IsInt( arg[2] ) and arg[2] > 1 and
+           not ( IsPrimeInt( c ) and IsPackageMarkedForLoading( "GaussForHomalg", ">= 2018.09.20" ) ) then
+            Error( "GF( c^d ) requires a prime c and the package GaussForHomalg" );
+        fi;
+        
         if Length( Collected( FactorsInt( c ) ) ) = 1 and IsPackageMarkedForLoading( "GaussForHomalg", ">= 2018.09.20") then
             R := HOMALG_RING_OF_INTEGERS_PRIME_POWER_HELPER( arg, c );
         else
