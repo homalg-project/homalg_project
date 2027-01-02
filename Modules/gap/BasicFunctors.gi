@@ -511,7 +511,7 @@ InstallMethod( NatTrIdToHomHom_R,
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) then
         epsilon := RightDivide( iota, bas );
     else
-        epsilon := LeftDivide( iota, bas );
+        epsilon := LeftDivide( bas, iota );
     fi;
     
     epsilon := HomalgMap( epsilon, M, HHM );
