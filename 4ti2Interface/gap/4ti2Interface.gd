@@ -135,8 +135,12 @@ DeclareGlobalFunction( "4ti2Interface_zsolve_equalities_and_inequalities_in_posi
 #! @Description
 #!  This calls the function graver with the equalities <A>eqs</A> = 0.
 #!  It outputs one list containing the
-#!  graver basis of the system.
-#!  the optional argument <A>signs</A> is used like in zsolve.
+#!  graver basis of the system. Of two vectors v and -v which both
+#!  belong to it, only one is listed.
+#!  The optional argument <A>signs</A> must be a list with one entry for each
+#!  variable: 1 if the variable must be >= 0, -1 if it must be &lt;= 0, and 2 if
+#!  both signs are allowed. Default is all 2. If all entries are 0, the output is
+#!  only a basis of the lattice of all integer solutions.
 #! @Arguments eqs[,signs]
 #! @Returns a matrix
 #! @Group graver

@@ -512,7 +512,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities_in_posi
     
     4ti2Interface_Write_Matrix_To_File( rel_list, Concatenation( filename, ".rel" ) );
     
-    sign_list := [ List( concat_list[ 1 ] , i -> 0 ) ];
+    sign_list := [ List( concat_list[ 1 ] , i -> 1 ) ];
     
     4ti2Interface_Write_Matrix_To_File( sign_list, Concatenation( filename, ".sign" ) );
     
@@ -727,7 +727,7 @@ InstallGlobalFunction( 4ti2Interface_graver_equalities,
         
     else
         
-        signs := [ ListWithIdenticalEntries( Length( eqs[ 1 ] ), 0 ) ];
+        signs := [ ListWithIdenticalEntries( Length( eqs[ 1 ] ), 2 ) ];
         
     fi;
     
@@ -786,6 +786,8 @@ InstallGlobalFunction( 4ti2Interface_graver_equalities_in_positive_orthant,
     filename := Filename( dir, "gap_4ti2_graver" );
     
     4ti2Interface_Write_Matrix_To_File( eqs, Concatenation( filename, ".mat" ) );
+    
+    4ti2Interface_Write_Matrix_To_File( [ List( eqs[ 1 ], i -> 1 ) ], Concatenation( filename, ".sign" ) );
 
     exec := 4ti2Interface_BINARIES.graver;
     
