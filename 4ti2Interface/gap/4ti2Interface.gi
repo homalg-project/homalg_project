@@ -154,10 +154,47 @@ InstallGlobalFunction( 4ti2Interface_Write_Matrix_To_File,
     
 end );
 
+## the directory shared by all 4ti2 runs, and the process that created it
+BindGlobal( "4ti2Interface_TEMPORARY_DIRECTORY",
+        rec(
+            dir := fail,
+            pid := fail,
+            ) );
+
+##
+InstallGlobalFunction( 4ti2Interface_Temporary_Filename,
+                       
+  function( name )
+    local temp, file;
+    
+    temp := 4ti2Interface_TEMPORARY_DIRECTORY;
+    
+    ## a forked process must not touch the files of its parent, and
+    ## the directory might be gone, e.g. after restoring a saved workspace
+    if temp.dir = fail or temp.pid <> IO_getpid( ) or not IsDirectoryPath( Filename( temp.dir, "" ) ) then
+        
+        temp.dir := DirectoryTemporary( );
+        
+        temp.pid := IO_getpid( );
+        
+    fi;
+    
+    ## 4ti2 reads optional input files like .sign and .cost if they exist,
+    ## so remove the files of the previous run
+    for file in Difference( DirectoryContents( temp.dir ), [ ".", ".." ] ) do
+        
+        RemoveFile( Filename( temp.dir, file ) );
+        
+    od;
+    
+    return Filename( temp.dir, name );
+    
+end );
+
 ##
 InstallGlobalFunction( 4ti2Interface_groebner,
   function( arg )
-    local matrix, dir, filename, exec, precision, filestream, err;
+    local matrix, filename, exec, precision, filestream, err;
     
     if Length( arg ) < 1 then
         
@@ -167,9 +204,7 @@ InstallGlobalFunction( 4ti2Interface_groebner,
     
     matrix := arg[ 1 ];
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_matrix" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_matrix" );
     
     if IsIdenticalObj( ValueOption( "transposed" ), true ) then
         ## 4ti2 works with right kernel.
@@ -248,7 +283,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_hilbert_inequalities,
                        
   function( matrix )
-    local dir, filename, rel_list, sign_list, exec, precision, filestream, err;
+    local filename, rel_list, sign_list, exec, precision, filestream, err;
     
     if matrix = [ ] then
         
@@ -256,9 +291,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_inequalities,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_ineqs" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_ineqs" );
     
     4ti2Interface_Write_Matrix_To_File( matrix, Concatenation( filename, ".mat" ) );
     
@@ -310,7 +343,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_hilbert_inequalities_in_positive_orthant,
                        
   function( matrix )
-    local dir, filename, rel_list, sign_list, exec, precision, filestream, err;
+    local filename, rel_list, sign_list, exec, precision, filestream, err;
     
     if matrix = [ ] then
         
@@ -318,9 +351,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_inequalities_in_positive_orthant,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_ineqs" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_ineqs" );
     
     4ti2Interface_Write_Matrix_To_File( matrix, Concatenation( filename, ".mat" ) );
     
@@ -368,7 +399,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_hilbert_equalities_in_positive_orthant,
                        
   function( matrix )
-    local dir, filename, rel_list, sign_list, exec, precision, filestream, err;
+    local filename, rel_list, sign_list, exec, precision, filestream, err;
     
     if matrix = [ ] then
         
@@ -376,9 +407,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_in_positive_orthant,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_ineqs" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_ineqs" );
     
     4ti2Interface_Write_Matrix_To_File( matrix, Concatenation( filename, ".mat" ) );
     
@@ -426,7 +455,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities,
                        
   function( eqs, ineqs )
-    local concat_list, dir, filename, rel_list, sign_list,
+    local concat_list, filename, rel_list, sign_list,
           exec, precision, filestream, err, return_matrix;
     
     if eqs = [ ] and ineqs = [ ] then
@@ -435,9 +464,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_ineqs" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_ineqs" );
     
     concat_list := Concatenation( eqs, ineqs );
     
@@ -491,7 +518,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities_in_positive_orthant,
                        
   function( eqs, ineqs )
-    local concat_list, dir, filename, rel_list, sign_list,
+    local concat_list, filename, rel_list, sign_list,
           exec, precision, filestream, err, return_matrix;
     
     if eqs = [ ] and ineqs = [ ] then
@@ -500,9 +527,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities_in_posi
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_temp_ineqs" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_temp_ineqs" );
     
     concat_list := Concatenation( eqs, ineqs );
     
@@ -557,7 +582,7 @@ InstallGlobalFunction( 4ti2Interface_zsolve_equalities_and_inequalities,
                        
   function( arg )
     local eqs, eqs_rhs, ineqs, ineqs_rhs, signs,
-          concat_list, dir, filename, rel_list, concat_rhs,
+          concat_list, filename, rel_list, concat_rhs,
           exec, precision, filestream, err, return_matrix;
     
     if Length( arg ) < 4 then
@@ -600,9 +625,7 @@ InstallGlobalFunction( 4ti2Interface_zsolve_equalities_and_inequalities,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_zsolve" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_zsolve" );
     
     concat_list := Concatenation( eqs, ineqs );
     
@@ -702,7 +725,7 @@ end );
 InstallGlobalFunction( 4ti2Interface_graver_equalities,
                        
   function( arg )
-    local eqs, signs, dir, filename,
+    local eqs, signs, filename,
           exec, precision, filestream, err, return_matrix;
     
     if Length( arg ) < 1 then
@@ -731,9 +754,7 @@ InstallGlobalFunction( 4ti2Interface_graver_equalities,
         
     fi;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_graver" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_graver" );
     
     4ti2Interface_Write_Matrix_To_File( eqs, Concatenation( filename, ".mat" ) );
     
@@ -779,11 +800,9 @@ end );
 InstallGlobalFunction( 4ti2Interface_graver_equalities_in_positive_orthant,
                        
   function( eqs )
-    local dir, filename, exec, precision, filestream, err, return_matrix;
+    local filename, exec, precision, filestream, err, return_matrix;
     
-    dir := DirectoryTemporary();
-    
-    filename := Filename( dir, "gap_4ti2_graver" );
+    filename := 4ti2Interface_Temporary_Filename( "gap_4ti2_graver" );
     
     4ti2Interface_Write_Matrix_To_File( eqs, Concatenation( filename, ".mat" ) );
 

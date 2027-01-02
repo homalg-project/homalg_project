@@ -148,6 +148,10 @@ DeclareGlobalFunction( "4ti2Interface_graver_equalities" );
 #! @Group graver
 DeclareGlobalFunction( "4ti2Interface_graver_equalities_in_positive_orthant" );
 
+# returns the common prefix of the names of the input and output files of a
+# 4ti2 run, and deletes the files of the previous run
+DeclareGlobalFunction( "4ti2Interface_Temporary_Filename" );
+
 #! @Chapter Tool functions
 
 #! @Section Read and write matrix
