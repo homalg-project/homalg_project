@@ -10,7 +10,7 @@
   [33X[0;0YThe  package  [5Xhomalg[105X is meant to be the first part of a continuously growing
   open  source  multi  volume  book about homological and homotopical algebra.
   [5Xhomalg[105X  is  an  attempt  to  translate  as  much  as possible of homological
-  algebra,  as  can  be  found  in books like [CE99], [ML63], [HS97], [Rot79],
+  algebra,  as  can be found in books like [CE99], [{Mac}63], [HS97], [Rot79],
   [Wei94],   and  [GM03],  into  a  language  that  a  computer  can  directly
   understand.  But  just  like  the  aforementioned books, [5Xhomalg[105X should, to a
   great  extent, be readable by a mathematician, even without deep programming

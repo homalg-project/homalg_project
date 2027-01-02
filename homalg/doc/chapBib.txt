@@ -7,7 +7,8 @@
   
   [[20XBR08[120X]  [16XBarakat,  M.  and  Robertz,  D.[116X,  [17Xmathtthomalg -- A meta-package for
   homological   algebra[117X,   [18XJ.   Algebra   Appl.[118X,   [19X7[119X,   3   (2008),  299--317,
-  ((\href{http://arxiv.org/abs/math.AC/0701146}{\texttt{arXiv:math.AC/0701146}})).
+  ((\href{http://arxiv.org/abs/math.AC/0701146}{\texttt{arXiv:math.AC/0701146}}))
+  (https://doi.org/10.1142/S0219498808002813).
   
   [[20XCE99[120X]   [16XCartan,  H.  and  Eilenberg,  S.[116X,  [17XHomological  algebra[117X,  Princeton
   University  Press, Princeton Landmarks in Mathematics, Princeton, NJ (1999),
@@ -22,7 +23,7 @@
   Springer-Verlag,  Second edition, Graduate Texts in Mathematics, [19X4[119X, New York
   (1997), xii+364 pages.
   
-  [[20XML63[120X]  [16XMac  Lane,  S.[116X,  [17XHomology[117X,  Academic Press Inc., Die Grundlehren der
+  [[20X{Mac}63[120X]  [16XMac  Lane, S.[116X, [17XHomology[117X, Academic Press Inc., Die Grundlehren der
   mathematischen  Wissenschaften,  Bd. 114, Publishers, New York (1963), x+422
   pages.
   

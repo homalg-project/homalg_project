@@ -1,7 +1,7 @@
 name: homalg
-version: "2025.12-01"
+version: "2027.01-01"
 license: "GPL-2.0-or-later"
-date: 2025-12-23
+date: 2027-01-02
 description: |
     A homological algebra meta-package for computable Abelian categories
 
@@ -23,9 +23,6 @@ needed-pkgs:
     - name: "ToolsForHomalg"
       version: ">=2012.10.27"
       url: "https://homalg-project.github.io/pkg/ToolsForHomalg"
-    - name: "GAPDoc"
-      version: ">= 1.0"
-      url: "https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc"
 
 www: https://homalg-project.github.io/pkg/homalg
 readme: README.md
@@ -33,11 +30,11 @@ packageinfo: https://homalg-project.github.io/homalg_project/homalg/PackageInfo.
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/homalg_project/releases/download/homalg-2025.12-01/homalg-2025.12-01.tar.gz
+      url: https://github.com/homalg-project/homalg_project/releases/download/homalg-2027.01-01/homalg-2027.01-01.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/homalg_project/releases/download/homalg-2025.12-01/homalg-2025.12-01.zip
+      url: https://github.com/homalg-project/homalg_project/releases/download/homalg-2027.01-01/homalg-2027.01-01.zip
 
-pdf: https://github.com/homalg-project/homalg_project/releases/download/homalg-2025.12-01/homalg-2025.12-01-manual.pdf
+pdf: https://github.com/homalg-project/homalg_project/releases/download/homalg-2027.01-01/homalg-2027.01-01-manual.pdf
 
 abstract: |
     A homological algebra meta-package for computable Abelian categories
@@ -49,10 +46,10 @@ keywords: |
     homological, filtration, bicomplex, spectral sequence, Grothendieck, functor.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>BGL23</span>]   <b class='BibAuthor'>Barakat, M., Gutsche, S. and Lange-Hegermann, M.</b>,
+    [<span class='BibKey'>BGL02</span>]   <b class='BibAuthor'>Barakat, M., Gutsche, S. and Lange-Hegermann, M.</b>,
      <i class='BibTitle'>homalg, A homological algebra meta-package for computable Abelian categories,
-             Version 2025.12-01</i>
-     (<span class='BibYear'>2-23</span>)<br />
+             Version 2027.01-01</i>
+     (<span class='BibYear'>1-02</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/homalg">https://homalg-project.github.io/pkg/homalg</a></span>.
     </p>
@@ -64,9 +61,9 @@ bibtex: |
                           Lange\texttt{\symbol{45}}Hegermann, M.},
       title =            {{homalg},         {A        homological        algebra
                           meta\texttt{\symbol{45}}package for computable Abelian
-                          categories}, {V}ersion 2025.12\texttt{\symbol{45}}01},
-      month =            {5\texttt{\symbol{45}}},
-      year =             {2\texttt{\symbol{45}}23},
+                          categories}, {V}ersion 2027.01\texttt{\symbol{45}}01},
+      month =            {7\texttt{\symbol{45}}},
+      year =             {1\texttt{\symbol{45}}02},
       note =             {GAP package},
       howpublished =     {\href    {https://homalg-project.github.io/pkg/homalg}
                           {\texttt{https://homalg\texttt{\symbol{45}}project.github.io/}\discretionary
@@ -74,6 +71,6 @@ bibtex: |
                           {}{}{}\texttt{homalg}}},
       keywords =         {homological; filtration; bicomplex; spectral sequence;
                           Grothendieck; functor},
-      printedkey =       {BGL23}
+      printedkey =       {BGL02}
     }
 
