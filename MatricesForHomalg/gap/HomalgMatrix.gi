@@ -3838,7 +3838,7 @@ InstallMethod( ViewString,
 end );
 
 ##
-InstallMethod( ViewString,
+InstallMethod( DescriptionOfHomalgMatrix,
         "for homalg matrices",
         [ IsHomalgMatrix ],
         
@@ -3965,7 +3965,7 @@ InstallMethod( ViewString,
 end );
 
 ##
-InstallMethod( ViewString,
+InstallMethod( DescriptionOfHomalgMatrix,
         "for homalg matrices",
         [ IsHomalgMatrix and IsPermutationMatrix ],
         
@@ -4011,7 +4011,7 @@ InstallMethod( ViewString,
 end );
 
 ##
-InstallMethod( ViewString,
+InstallMethod( DescriptionOfHomalgMatrix,
         "for homalg matrices",
         [ IsHomalgMatrix and IsOne ],
         
@@ -4057,7 +4057,7 @@ InstallMethod( ViewString,
 end );
 
 ##
-InstallMethod( ViewString,
+InstallMethod( DescriptionOfHomalgMatrix,
         "for homalg matrices",
         [ IsHomalgMatrix and IsZero ],
         
@@ -4103,11 +4103,20 @@ InstallMethod( ViewString,
 end );
 
 ##
+InstallMethod( ViewString,
+        "for homalg matrices",
+        [ IsHomalgMatrix ],
+        
+  DescriptionOfHomalgMatrix );
+
+## String must not delegate to ViewString, see "View and Print" in the GAP
+## reference manual; nor can ViewString delegate to String, as the description
+## changes with the knowledge about the matrix but String is an attribute
 InstallMethod( String,
         "for homalg matrices",
         [ IsHomalgMatrix ],
         
-  ViewString );
+  DescriptionOfHomalgMatrix );
 
 ##
 InstallMethod( LaTeXOutput,
