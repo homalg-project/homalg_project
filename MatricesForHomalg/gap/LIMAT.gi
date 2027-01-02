@@ -3026,6 +3026,11 @@ InstallMethod( DecideZeroRowsEffectively,
         
   function( A, B, T )
     
+    ## the attribute is also set if B has no left inverse
+    if LeftInverse( B ) = fail then
+        TryNextMethod( );
+    fi;
+    
     Info( InfoLIMAT, 2, LIMAT.color, "\033[01mLIMAT\033[0m ", LIMAT.color, "DecideZeroRowsEffectively( IsHomalgMatrix, HasLeftInverse, T )", "\033[0m" );
     
     ## 0 = A + T * B
@@ -3169,6 +3174,11 @@ InstallMethod( DecideZeroColumnsEffectively,
         [ IsHomalgMatrix, IsHomalgMatrix and HasRightInverse, IsVoidMatrix ],
         
   function( A, B, T )
+    
+    ## the attribute is also set if B has no right inverse
+    if RightInverse( B ) = fail then
+        TryNextMethod( );
+    fi;
     
     Info( InfoLIMAT, 2, LIMAT.color, "\033[01mLIMAT\033[0m ", LIMAT.color, "DecideZeroColumnsEffectively( IsHomalgMatrix, HasRightInverse, T )", "\033[0m" );
     
