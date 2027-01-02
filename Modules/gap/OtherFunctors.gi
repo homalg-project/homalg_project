@@ -97,7 +97,7 @@ InstallGlobalFunction( _Functor_DirectSum_OnMaps, ### defines: DirectSum (morphi
         hull_phi := DiagMat( [ idL, MatrixOfMap( phi ) ] );
         
     else
-        Error( "wrong input\n" );
+        Error( "wrong input" );
     fi;
     
     emb_source := NaturalGeneralizedEmbedding( F_source );

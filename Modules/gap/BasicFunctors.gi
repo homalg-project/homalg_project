@@ -403,7 +403,7 @@ BindGlobal( "_Functor_Hom_OnMaps", ### defines: Hom (morphism part)
         covariant := true;
         
     else
-        Error( "wrong input\n" );
+        Error( "wrong input" );
     fi;
     
     emb_source := NaturalGeneralizedEmbedding( F_source );
@@ -544,7 +544,7 @@ InstallMethod( LeftDualizingFunctor,
         if IsBound( R!.creation_number ) then
             R!.Functor_R_Hom := LeftDualizingFunctor( R, Concatenation( "R", String( R!.creation_number ), "_Hom" ) );
         else
-            Error( "the homalg ring doesn't have a creation number\n" );
+            Error( "the homalg ring doesn't have a creation number" );
         fi;
     fi;
     
@@ -574,7 +574,7 @@ InstallMethod( RightDualizingFunctor,
         if IsBound( R!.creation_number ) then
             R!.Functor_Hom_R := RightDualizingFunctor( R, Concatenation( "Hom_R", String( R!.creation_number ) ) );
         else
-            Error( "the homalg ring doesn't have a creation number\n" );
+            Error( "the homalg ring doesn't have a creation number" );
         fi;
     fi;
     
@@ -609,7 +609,7 @@ BindGlobal( "_Functor_TensorProduct_OnModules", ### defines: TensorProduct (obje
     
     ## do not use CheckIfTheyLieInTheSameCategory here
     if not IsIdenticalObj( R, HomalgRing( N ) ) then
-        Error( "the rings of the source and target modules are not identical\n" );
+        Error( "the rings of the source and target modules are not identical" );
     fi;
     
     if IsHomalgRightObjectOrMorphismOfRightObjects( M ) then
@@ -682,12 +682,12 @@ BindGlobal( "_Functor_TensorProduct_OnMaps", ### defines: TensorProduct (morphis
         N_or_mor := phi;
         
     else
-        Error( "wrong input\n" );
+        Error( "wrong input" );
     fi;
     
     ## do not use CheckIfTheyLieInTheSameCategory here
     if not IsIdenticalObj( R, HomalgRing( L ) ) then
-        Error( "the module and the morphism are not defined over identically the same ring\n" );
+        Error( "the module and the morphism are not defined over identically the same ring" );
     fi;
     
     ## decide whether the output module is left/right depending on the input

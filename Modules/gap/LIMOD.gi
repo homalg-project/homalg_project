@@ -1675,7 +1675,7 @@ InstallMethod( RankOfObject,
     dim := AffineDimension( M );
     
     if dim >  d then
-        Error( "the dimension of the module is greater than the Krull dimension of the ring\n" );
+        Error( "the dimension of the module is greater than the Krull dimension of the ring" );
     fi;
     
     if dim < d then
@@ -1945,7 +1945,7 @@ InstallMethod( IndexOfRegularity,
     local range;
     
     if IsZero( M ) then
-        Error( "GAP does not support -infinity yet\n" );
+        Error( "GAP does not support -infinity yet" );
     fi;
     
     range := DataOfHilbertFunction( M )[1][2];
@@ -2212,7 +2212,7 @@ InstallMethod( LargestMinimalNumberOfLocalGenerators,
     od;
     
     ## should never be reached
-    Error( "something went wrong\n" );
+    Error( "something went wrong" );
     
 end );
 
@@ -2228,7 +2228,7 @@ InstallMethod( SymmetricAlgebra,
     
     if not n = Length( gvar ) then
         Error( "the length of the list of variables is ",
-               "not equal to the number of columns of the matrix\n" );
+               "not equal to the number of columns of the matrix" );
     fi;
     
     Sym := HomalgRing( M ) * gvar;
@@ -2353,7 +2353,7 @@ InstallMethod( ExteriorAlgebra,
     
     if not n = Length( gvar ) then
         Error( "the length of the list of variables is ",
-               "not equal to the number of columns of the matrix\n" );
+               "not equal to the number of columns of the matrix" );
     fi;
     
     A := ExteriorRing( HomalgRing( M ) * List( gvar, v -> Concatenation( "XX", v ) ), gvar );

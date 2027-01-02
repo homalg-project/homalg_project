@@ -126,7 +126,7 @@ InstallMethod( RingMap,
     c := NumberColumns( images );
     
     if not ( c = 1 or NumberRows( images ) = 1 ) then
-        Error( "the matrix must either has one row or one column\n" );
+        Error( "the matrix must either has one row or one column" );
     fi;
     
     if c > 1 then
@@ -185,13 +185,13 @@ InstallMethod( RingMap,
     r := NumberRows( mat );
     
     if NumberColumns( mat ) <> r then
-        Error( "the matrix is not quadratic\n" );
+        Error( "the matrix is not quadratic" );
     fi;
     
     indets := Indeterminates( R );
     
     if Length( indets ) <> r then
-        Error( "the number of indeterminates does not match the number of rows of the matrix\n" );
+        Error( "the number of indeterminates does not match the number of rows of the matrix" );
     fi;
     
     indets := HomalgMatrix( indets, r, 1, R );

@@ -150,7 +150,7 @@ InstallGlobalFunction( homalgMode,
             mode := "";
         fi;
     else
-        Error( "the first argument must be a string\n" );
+        Error( "the first argument must be a string" );
     fi;
     
     if mode = "default" then

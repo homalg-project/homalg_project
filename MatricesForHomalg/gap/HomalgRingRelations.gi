@@ -683,7 +683,7 @@ InstallGlobalFunction( HomalgRingRelationsAsGeneratorsOfLeftIdeal,
     elif IsFunction( arg[1] ) then
         
         if not ( l > 1 and IsList( arg[2] ) ) then
-            Error( "if the first argument is a function then the second argument must be the list of arguments\n" );
+            Error( "if the first argument is a function then the second argument must be the list of arguments" );
         fi;
         
         ## Objectify:
@@ -720,7 +720,7 @@ InstallGlobalFunction( HomalgRingRelationsAsGeneratorsOfRightIdeal,
     elif IsFunction( arg[1] ) then
         
         if not ( l > 1 and IsList( arg[2] ) ) then
-            Error( "if the first argument is a function then the second argument must be the list of arguments\n" );
+            Error( "if the first argument is a function then the second argument must be the list of arguments" );
         fi;
         
         ## Objectify:

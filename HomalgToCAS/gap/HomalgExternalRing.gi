@@ -189,7 +189,7 @@ InstallMethod( homalgPointer,
         return e;
     fi;
     
-    Error( "the value of EvalRingElement of an external ring element must be either an external object, a string, or a function\n" );
+    Error( "the value of EvalRingElement of an external ring element must be either an external object, a string, or a function" );
     
 end );
 
@@ -377,7 +377,7 @@ InstallMethod( RingMap,
   function( images, S, T )
     
     if not IsIdenticalObj( S!.ring!.stream, T!.ring!.stream ) then
-        Error( "the source ring and the target ring must lie in the same instance of the CAS\n" );
+        Error( "the source ring and the target ring must lie in the same instance of the CAS" );
     fi;
     
     TryNextMethod( );
@@ -398,7 +398,7 @@ InstallGlobalFunction( CreateHomalgExternalRing,
     nargs := Length( arg );
     
     if nargs < 2 then
-        Error( "expecting a ring object or arguments to pass to homalgSendBlocking as the first argument and a ring type as the second argument\n" );
+        Error( "expecting a ring object or arguments to pass to homalgSendBlocking as the first argument and a ring type as the second argument" );
     fi;
     
     r := arg[1];
@@ -547,7 +547,7 @@ InstallGlobalFunction( HomalgExternalRingElement,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     if IsHomalgExternalRingElementRep( arg[1] ) then
@@ -587,7 +587,7 @@ InstallGlobalFunction( HomalgExternalRingElement,
         elif IsFilter( ar ) then
             Add( properties, ar );
         else
-            Error( "this argument (now assigned to ar) should be in { IsString, IsHomalgExternalRingRep, IsFilter }\n" );
+            Error( "this argument (now assigned to ar) should be in { IsString, IsHomalgExternalRingRep, IsFilter }" );
         fi;
     od;
     
@@ -675,7 +675,7 @@ InstallMethod( \/,
     fi;
     
     if not IsBound( k!.NameOfPrimitiveElement ) then
-        Error( "no NameOfPrimitiveElement bound\n" );
+        Error( "no NameOfPrimitiveElement bound" );
     fi;
     
     z := k!.NameOfPrimitiveElement;

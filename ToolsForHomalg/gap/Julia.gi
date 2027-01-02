@@ -28,7 +28,7 @@ InstallMethod( ConvertJuliaToGAP,
         L := JuliaToGAP( IsRat, jobj );
     else
         Error( "only the julia types { Array, String, Int, Rational } are currently supported but got ",
-               Julia.Base.typeof( jobj ), "\n" );
+               Julia.Base.typeof( jobj ) );
     fi;
     
     return L;

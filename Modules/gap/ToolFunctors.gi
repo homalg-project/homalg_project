@@ -192,7 +192,7 @@ BindGlobal( "_Functor_CoproductMorphism_OnMaps", ### defines: CoproductMorphism
     T := Range( phi );
     
     if not IsIdenticalObj( T, Range( psi ) ) then
-        Error( "the two morphisms must have identical target modules\n" );
+        Error( "the two morphisms must have identical target modules" );
     fi;
     
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( phi ) then
@@ -237,7 +237,7 @@ BindGlobal( "_Functor_ProductMorphism_OnMaps", ### defines: ProductMorphism
     S := Source( phi );
     
     if not IsIdenticalObj( S, Source( psi ) ) then
-        Error( "the two morphisms must have identical source modules\n" );
+        Error( "the two morphisms must have identical source modules" );
     fi;
     
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( phi ) then

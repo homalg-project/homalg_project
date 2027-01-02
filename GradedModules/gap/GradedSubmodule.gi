@@ -176,16 +176,16 @@ InstallMethod( Subobject,
     elif IsIdenticalObj( HomalgRing( gen ), HomalgRing( M ) ) then
       gen2 := UnderlyingMatrixOverNonGradedRing( gen );
     else
-      Error( "the matrix and the module are not defined over identically the same ring\n" );
+      Error( "the matrix and the module are not defined over identically the same ring" );
     fi;
     
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) then
         if NumberColumns( gen ) <> NrGenerators( M ) then
-            Error( "the first argument is matrix with ", NumberColumns( gen )," columns while the second argument is a module on ", NrGenerators( M ), " generators\n" );
+            Error( "the first argument is matrix with ", NumberColumns( gen )," columns while the second argument is a module on ", NrGenerators( M ), " generators" );
         fi;
     else
         if NumberRows( gen ) <> NrGenerators( M ) then
-            Error( "the first argument is matrix with ", NumberRows( gen )," rows while the second argument is a module on ", NrGenerators( M ), " generators\n" );
+            Error( "the first argument is matrix with ", NumberRows( gen )," rows while the second argument is a module on ", NrGenerators( M ), " generators" );
         fi;
     fi;
     
@@ -306,9 +306,9 @@ InstallMethod( GradedLeftSubmodule,
     local S;
     
     if gen = [ ] then
-        Error( "an empty list of ring elements\n" );
+        Error( "an empty list of ring elements" );
     elif not ForAll( gen, IsRingElement ) then
-        Error( "a list of ring elements is expected\n" );
+        Error( "a list of ring elements is expected" );
     fi;
     
     S := HomalgRing( gen[1] );
@@ -353,7 +353,7 @@ InstallMethod( GradedLeftSubmodule,
                    elif IsRingElement( r ) then
                        return r;
                    else
-                       Error( r, " is neither a string nor a ring element\n" );
+                       Error( r, " is neither a string nor a ring element" );
                    fi;
                  end );
     
@@ -411,9 +411,9 @@ InstallMethod( GradedRightSubmodule,
     local S;
     
     if gen = [ ] then
-        Error( "an empty list of ring elements\n" );
+        Error( "an empty list of ring elements" );
     elif not ForAll( gen, IsRingElement ) then
-        Error( "a list of ring elements is expected\n" );
+        Error( "a list of ring elements is expected" );
     fi;
     
     S := HomalgRing( gen[1] );
@@ -458,7 +458,7 @@ InstallMethod( GradedRightSubmodule,
                    elif IsRingElement( r ) then
                        return r;
                    else
-                       Error( r, " is neither a string nor a ring element\n" );
+                       Error( r, " is neither a string nor a ring element" );
                    fi;
                  end );
     
@@ -597,9 +597,9 @@ InstallOtherMethod( \*,
     super := SuperObject( I );
     
     if not IsIdenticalObj( super, SuperObject( J ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     elif not ( ConstructedAsAnIdeal( I ) and ConstructedAsAnIdeal( J ) ) then
-        Error( "can only multiply ideals in a common ring\n" );
+        Error( "can only multiply ideals in a common ring" );
     fi;
     
     sub := UnderlyingModule( I ) * UnderlyingModule( J );
@@ -618,7 +618,7 @@ InstallMethod( \/,
   function( S, J )
     
     if not IsIdenticalObj( HomalgRing( J ), S ) then
-        Error( "the given ring and the ring of the ideal are not identical\n" );
+        Error( "the given ring and the ring of the ideal are not identical" );
     fi;
     
     return ResidueClassRing( J );

@@ -159,7 +159,7 @@ InstallGlobalFunction( HomalgRingOfIntegersInSage,
     fi;
     
     if not ( IsZero( c ) or IsPrime( c ) ) then
-        Error( "the ring Z/", c, "Z (", c, " non-prime) is not yet supported for Sage!\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring (over the integers)\nfor help type: ?homalg: constructor for residue class rings\n" );
+        Error( "the ring Z/", c, "Z (", c, " non-prime) is not yet supported for Sage!\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring (over the integers)\nfor help type: ?homalg: constructor for residue class rings" );
     fi;
     
     R := Concatenation( [ R, IsPrincipalIdealRing ], arg );

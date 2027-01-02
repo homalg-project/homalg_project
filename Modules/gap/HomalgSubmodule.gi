@@ -262,9 +262,9 @@ InstallOtherMethod( \*,
     super := SuperObject( I );
     
     if not IsIdenticalObj( super, SuperObject( J ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     elif not ( ConstructedAsAnIdeal( I ) and ConstructedAsAnIdeal( J ) ) then
-        Error( "can only multiply ideals in a common ring\n" );
+        Error( "can only multiply ideals in a common ring" );
     fi;
     
     genI := MatrixOfSubobjectGenerators( I );
@@ -283,7 +283,7 @@ InstallOtherMethod( \^,
     
     if pow < 0 then
         
-        Error( "negative powers are not defined\n" );
+        Error( "negative powers are not defined" );
         
     elif pow = 0 then
         
@@ -316,7 +316,7 @@ InstallMethod( IsSubset,
     fi;
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     mapJ := MatrixOfSubobjectGenerators( J );
@@ -349,7 +349,7 @@ InstallMethod( \+,
     M := SuperObject( J );
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     mapK := MatrixOfSubobjectGenerators( K );
@@ -478,16 +478,16 @@ InstallMethod( Subobject,
     local gen_map;
     
     if not IsIdenticalObj( HomalgRing( gen ), HomalgRing( M ) ) then
-        Error( "the matrix and the module are not defined over identically the same ring\n" );
+        Error( "the matrix and the module are not defined over identically the same ring" );
     fi;
     
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) then
         if NumberColumns( gen ) <> NrGenerators( M ) then
-            Error( "the first argument is matrix with ", NumberColumns( gen )," columns while the second argument is a module on ", NrGenerators( M ), " generators\n" );
+            Error( "the first argument is matrix with ", NumberColumns( gen )," columns while the second argument is a module on ", NrGenerators( M ), " generators" );
         fi;
     else
         if NumberRows( gen ) <> NrGenerators( M ) then
-            Error( "the first argument is matrix with ", NumberRows( gen )," rows while the second argument is a module on ", NrGenerators( M ), " generators\n" );
+            Error( "the first argument is matrix with ", NumberRows( gen )," rows while the second argument is a module on ", NrGenerators( M ), " generators" );
         fi;
     fi;
     
@@ -516,7 +516,7 @@ InstallMethod( Subobject,
     local l, R, mat;
     
     if NrGenerators( M ) <> 1 then
-        Error( "the given module is either not cyclic or not presented on a cyclic generator\n" );
+        Error( "the given module is either not cyclic or not presented on a cyclic generator" );
     fi;
     
     l := Length( gens );
@@ -526,7 +526,7 @@ InstallMethod( Subobject,
     fi;
     
     if not ForAll( gens, IsRingElement ) then
-        Error( "all entries of the list must be ring elements\n" );
+        Error( "all entries of the list must be ring elements" );
     fi;
     
     R := HomalgRing( M );
@@ -548,7 +548,7 @@ InstallMethod( Subobject, ## in case the methods below do not apply
         
   function( rel, M )
     
-    Error( "the set of relations and the module should either be both left or both right\n" );
+    Error( "the set of relations and the module should either be both left or both right" );
     
 end );
 
@@ -632,9 +632,9 @@ InstallMethod( LeftSubmodule,
     local R;
     
     if gen = [ ] then
-        Error( "an empty list of ring elements\n" );
+        Error( "an empty list of ring elements" );
     elif not ForAll( gen, IsRingElement ) then
-        Error( "a list of ring elements is expected\n" );
+        Error( "a list of ring elements is expected" );
     fi;
     
     R := HomalgRing( gen[1] );
@@ -677,7 +677,7 @@ InstallMethod( LeftSubmodule,
                    elif IsRingElement( r ) then
                        return r;
                    else
-                       Error( r, " is neither a string nor a ring element\n" );
+                       Error( r, " is neither a string nor a ring element" );
                    fi;
                  end );
     
@@ -774,9 +774,9 @@ InstallMethod( RightSubmodule,
     local R;
     
     if gen = [ ] then
-        Error( "an empty list of ring elements\n" );
+        Error( "an empty list of ring elements" );
     elif not ForAll( gen, IsRingElement ) then
-        Error( "a list of ring elements is expected\n" );
+        Error( "a list of ring elements is expected" );
     fi;
     
     R := HomalgRing( gen[1] );
@@ -819,7 +819,7 @@ InstallMethod( RightSubmodule,
                    elif IsRingElement( r ) then
                        return r;
                    else
-                       Error( r, " is neither a string nor a ring element\n" );
+                       Error( r, " is neither a string nor a ring element" );
                    fi;
                  end );
     

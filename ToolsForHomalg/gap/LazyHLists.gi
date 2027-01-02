@@ -115,7 +115,7 @@ InstallOtherMethod( Unbind\[\],
         
   function( L, i )
     
-    Error( "this operation is not permitted for lazy lists\n" );
+    Error( "this operation is not permitted for lazy lists" );
     
 end );
 
@@ -191,7 +191,7 @@ InstallOtherMethod( \{\}\:\=,
         
   function( L, l, o )
 
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 
@@ -201,7 +201,7 @@ InstallOtherMethod( Add,
         
   function( L, o )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 
@@ -211,7 +211,7 @@ InstallOtherMethod( Append,
         
   function( L, l )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 
@@ -221,7 +221,7 @@ InstallOtherMethod( Append,
         
   function( L1, L2 )
     
-    Error( "not implemented yet\n" );
+    Error( "not implemented yet" );
     
 end );
 

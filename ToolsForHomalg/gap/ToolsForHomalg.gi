@@ -490,7 +490,7 @@ InstallGlobalFunction( InstallLogicalImplicationsForHomalgBasicObjects,
     nargs := Length( arg );
     
     if nargs < 2 then
-        Error( "too few arguments\n" );
+        Error( "too few arguments" );
     fi;
     
     properties := arg[1];
@@ -644,7 +644,7 @@ InstallGlobalFunction( MatchPropertiesAndAttributes,
     
     for a in Intersection2( attributesS, attributesT ) do
         if ValueGlobal( a )( S ) <> ValueGlobal( a )( T ) then
-            Error( "the attribute ", a, " has different values for source and target object\n" );
+            Error( "the attribute ", a, " has different values for source and target object" );
         fi;
     od;
     
@@ -1501,7 +1501,7 @@ InstallGlobalFunction( PrimePowerExponent,
     local a;
     
     if not IsPrime( p ) then
-        Error( "the second argument is not a prime\n" );
+        Error( "the second argument is not a prime" );
     fi;
     
     a := -1;
@@ -2480,13 +2480,13 @@ InstallGlobalFunction( "MakeShowable", function( mime_types, filter )
     
     if not IsList( mime_types ) then
         
-        Error( "the first argument must be a list\n" );
+        Error( "the first argument must be a list" );
         
     fi;
     
     if not IsFilter( filter ) then
         
-        Error( "the second argument must be a filter\n" );
+        Error( "the second argument must be a filter" );
         
     fi;
     

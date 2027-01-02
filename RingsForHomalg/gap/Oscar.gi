@@ -1141,7 +1141,7 @@ InstallGlobalFunction( HomalgRingOfCyclotomicIntegersInOscar,
         
     elif not IsInt( degree ) or not IsString( var ) then
         
-        Error( "input must be an integer > 1 and a string\n" );
+        Error( "input must be an integer > 1 and a string" );
         
     fi;
     
@@ -2371,7 +2371,7 @@ InstallMethod( AddRationalParameters,
     r := CoefficientsRing( R );
     
     if not IsFieldForHomalg( r ) then
-        Error( "the coefficients ring is not a field\n" );
+        Error( "the coefficients ring is not a field" );
     fi;
     
     ## TODO: take care of the rest

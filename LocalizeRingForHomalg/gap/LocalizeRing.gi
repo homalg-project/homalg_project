@@ -609,7 +609,7 @@ InstallMethod( Cancel,
     if R = fail then
         TryNextMethod( );
     elif not HasRingElementConstructor( R ) then
-        Error( "no ring element constructor found in the ring\n" );
+        Error( "no ring element constructor found in the ring" );
     fi;
     
     za := IsZero( a );
@@ -783,7 +783,7 @@ InstallMethod( SaveHomalgMatrixToFile,
   local ComputationRing, NumerString, DenomString;
     
     if LoadPackage( "HomalgToCAS" ) <> true then
-       Error( "the package HomalgToCAS failed to load\n" );
+       Error( "the package HomalgToCAS failed to load" );
     fi;
     
     NumerString := Concatenation( filename, "_numerator" );
@@ -850,7 +850,7 @@ InstallMethod( CreateHomalgMatrixFromList,
   function( L, R )
     
     if IsEmpty( L ) then
-        Error( "the given list of matrix entries is empty\n" );
+        Error( "the given list of matrix entries is empty" );
     fi;
     
     if IsList( L[1] ) then
@@ -1009,7 +1009,7 @@ InstallMethod( LocalizeAt,
     RP := CreateHomalgTableForLocalizedRings( globalR );
     
     if LoadPackage( "RingsForHomalg" ) <> true then
-        Error( "the package RingsForHomalg failed to load\n" );
+        Error( "the package RingsForHomalg failed to load" );
     fi;
     
     if ValueGlobal( "IsHomalgExternalRingInSingularRep" )( globalR ) then
@@ -1109,7 +1109,7 @@ InstallGlobalFunction( HomalgLocalRingElement,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     numer := arg[1];
@@ -1146,7 +1146,7 @@ InstallGlobalFunction( HomalgLocalRingElement,
         elif not IsBound( denom ) and ( IsRingElement( ar ) or IsString( ar ) ) then
             denom := ar;
         else
-            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter ), IsRingElement, IsString }\n" );
+            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsList( IsFilter ), IsRingElement, IsString }" );
         fi;
     od;
     

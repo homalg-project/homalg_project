@@ -185,7 +185,7 @@ InstallMethod( AddToMorphismAid,
     fi;
     
     if not IsIdenticalObj( Range( phi ), Range( morphism_aid_map ) ) then
-        Error( "the targets of the two morphisms must coincide\n" );
+        Error( "the targets of the two morphisms must coincide" );
     fi;
     
     ## we don't need the source of the new morphism aid map
@@ -214,7 +214,7 @@ InstallMethod( GeneralizedMorphism,
     fi;
     
     if not IsList( morphism_aid_map ) and not IsIdenticalObj( Range( phi ), Range( morphism_aid_map ) ) then
-        Error( "the targets of the two morphisms must coincide or the target of the morphism must be source of its aid\n" );
+        Error( "the targets of the two morphisms must coincide or the target of the morphism must be source of its aid" );
     fi;
     
     if IsList( morphism_aid_map ) then

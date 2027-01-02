@@ -628,7 +628,7 @@ InstallMethod( GradedModule,
     
     if not ( Length( degrees ) = NrGenerators( module ) ) then
         Error( "The number of degrees ", Length( degrees ),
-               " has to equal the number of Generators ", NrGenerators( module ), "\n" );
+               " has to equal the number of Generators ", NrGenerators( module ) );
     fi;
     
     if IsBound( module!.distinguished ) and module!.distinguished and HasIsZero( module ) and IsZero( module ) then
@@ -775,7 +775,7 @@ InstallMethod( LeftPresentationWithDegrees,
     local M;
     
     if Length( degrees ) <> NumberColumns( mat ) then
-        Error( "the number of degrees must coincide with the number of columns\n" );
+        Error( "the number of degrees must coincide with the number of columns" );
     fi;
     
     if IsHomalgMatrixOverGradedRingRep( mat ) then
@@ -902,7 +902,7 @@ InstallMethod( RightPresentationWithDegrees,
     local M;
     
     if Length( degrees ) <> NumberRows( mat ) then
-        Error( "the number of degrees must coincide with the number of rows\n" );
+        Error( "the number of degrees must coincide with the number of rows" );
     fi;
     
     if IsHomalgMatrixOverGradedRingRep( mat ) then
@@ -1260,7 +1260,7 @@ InstallMethod( \*,
         return FreeLeftModuleWithDegrees( rank, S );
     fi;
     
-    Error( "virtual modules are not supported (yet)\n" );
+    Error( "virtual modules are not supported (yet)" );
     
 end );
 
@@ -1279,7 +1279,7 @@ InstallMethod( \*,
         return FreeRightModuleWithDegrees( rank, S );
     fi;
     
-    Error( "virtual modules are not supported (yet)\n" );
+    Error( "virtual modules are not supported (yet)" );
     
 end );
 
@@ -1414,7 +1414,7 @@ InstallMethod( \^,
     
     if Length( twist ) <> NrGenerators( G ) then
         
-        Error( "something went terribly wrong\n" );
+        Error( "something went terribly wrong" );
         
     fi;
     
@@ -1581,7 +1581,7 @@ InstallMethod( Pullback,
     weights := Set( List( ImagesOfRingMap( phi ), Degree ) );
     
     if Length( weights ) <> 1 then
-        Error( "different weights are not supported yet\n" );
+        Error( "different weights are not supported yet" );
     fi;
     
     weights := HomalgElementToInteger( weights[1] );

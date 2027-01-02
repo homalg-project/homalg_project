@@ -1061,7 +1061,7 @@ InstallGlobalFunction( _HomalgRelationsForLeftModule,
     elif IsFunction( arg[1] ) then
         
         if not ( l > 1 and IsList( arg[2] ) ) then
-            Error( "if the first argument is a function then the second argument must be the list of arguments\n" );
+            Error( "if the first argument is a function then the second argument must be the list of arguments" );
         fi;
         
         if IsHomalgModule( arg[l] ) then
@@ -1137,7 +1137,7 @@ InstallGlobalFunction( _HomalgRelationsForRightModule,
     elif IsFunction( arg[1] ) then
         
         if not ( l > 1 and IsList( arg[2] ) ) then
-            Error( "if the first argument is a function then the second argument must be the list of arguments\n" );
+            Error( "if the first argument is a function then the second argument must be the list of arguments" );
         fi;
         
         if IsHomalgModule( arg[l] ) then

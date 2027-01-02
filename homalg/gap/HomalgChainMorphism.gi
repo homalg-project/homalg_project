@@ -411,15 +411,15 @@ InstallMethod( Add,
     local d, degrees, l;
     
     if HasIsChainMorphismForPullback( cm ) and IsChainMorphismForPullback( cm ) then
-        Error( "this chain morphism is write-protected since IsChainMorphismForPullback = true\n" );
+        Error( "this chain morphism is write-protected since IsChainMorphismForPullback = true" );
     elif HasIsChainMorphismForPushout( cm ) and IsChainMorphismForPushout( cm ) then
-        Error( "this chain morphism is write-protected since IsChainMorphismForPushout = true\n" );
+        Error( "this chain morphism is write-protected since IsChainMorphismForPushout = true" );
     elif HasIsKernelSquare( cm ) and IsKernelSquare( cm ) then
-        Error( "this chain morphism is write-protected since IsKernelSquare = true\n" );
+        Error( "this chain morphism is write-protected since IsKernelSquare = true" );
     elif HasIsImageSquare( cm ) and IsImageSquare( cm ) then
-        Error( "this chain morphism is write-protected since IsImageSquare = true\n" );
+        Error( "this chain morphism is write-protected since IsImageSquare = true" );
     elif HasIsLambekPairOfSquares( cm ) and IsLambekPairOfSquares( cm ) then
-        Error( "this chain morphism is write-protected since IsLambekPairOfSquares = true\n" );
+        Error( "this chain morphism is write-protected since IsLambekPairOfSquares = true" );
     fi;
     
     d := DegreeOfMorphism( cm );
@@ -431,20 +431,20 @@ InstallMethod( Add,
     l := degrees[l] + 1;
     
     if not l in ObjectDegreesOfComplex( cm ) then
-        Error( "there is no object in the source complex with index ", l, "\n" );
+        Error( "there is no object in the source complex with index ", l );
     fi;
     
     if IsHomalgStaticObject( Source( phi ) ) then
         if not IsIdenticalObj( CertainObject( Source( cm ), l ), Source( phi ) ) then
-            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not identical\n" );
+            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not identical" );
         elif not IsIdenticalObj( CertainObject( Range( cm ), l + d ), Range( phi ) ) then
-            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not identical\n" );
+            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not identical" );
         fi;
     else
         if CertainObject( Source( cm ), l ) <> Source( phi ) then
-            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not equal\n" );
+            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not equal" );
         elif CertainObject( Range( cm ), l + d ) <> Range( phi ) then
-            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not equal\n" );
+            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not equal" );
         fi;
     fi;
     
@@ -469,15 +469,15 @@ InstallMethod( Add,
     local d, degrees, l;
     
     if HasIsChainMorphismForPullback( cm ) and IsChainMorphismForPullback( cm ) then
-        Error( "this chain morphism is write-protected since IsChainMorphismForPullback = true\n" );
+        Error( "this chain morphism is write-protected since IsChainMorphismForPullback = true" );
     elif HasIsChainMorphismForPushout( cm ) and IsChainMorphismForPushout( cm ) then
-        Error( "this chain morphism is write-protected since IsChainMorphismForPushout = true\n" );
+        Error( "this chain morphism is write-protected since IsChainMorphismForPushout = true" );
     elif HasIsKernelSquare( cm ) and IsKernelSquare( cm ) then
-        Error( "this chain morphism is write-protected since IsKernelSquare = true\n" );
+        Error( "this chain morphism is write-protected since IsKernelSquare = true" );
     elif HasIsImageSquare( cm ) and IsImageSquare( cm ) then
-        Error( "this chain morphism is write-protected since IsImageSquare = true\n" );
+        Error( "this chain morphism is write-protected since IsImageSquare = true" );
     elif HasIsLambekPairOfSquares( cm ) and IsLambekPairOfSquares( cm ) then
-        Error( "this chain morphism is write-protected since IsLambekPairOfSquares = true\n" );
+        Error( "this chain morphism is write-protected since IsLambekPairOfSquares = true" );
     fi;
     
     d := DegreeOfMorphism( cm );
@@ -487,20 +487,20 @@ InstallMethod( Add,
     l := degrees[1] - 1;
     
     if not l in ObjectDegreesOfComplex( cm ) then
-        Error( "there is no object in the source complex with index ", l, "\n" );
+        Error( "there is no object in the source complex with index ", l );
     fi;
     
     if IsHomalgStaticObject( Source( phi ) ) then
         if not IsIdenticalObj( CertainObject( Source( cm ), l ), Source( phi ) ) then
-            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not identical\n" );
+            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not identical" );
         elif not IsIdenticalObj( CertainObject( Range( cm ), l + d ), Range( phi ) ) then
-            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not identical\n" );
+            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not identical" );
         fi;
     else
         if CertainObject( Source( cm ), l ) <> Source( phi ) then
-            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not equal\n" );
+            Error( "the ", l, ". object of the source complex in the chain morphism and the source of the new morphism are not equal" );
         elif CertainObject( Range( cm ), l + d ) <> Range( phi ) then
-            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not equal\n" );
+            Error( "the ", l, ". object of the target complex in the chain morphism and the target of the new morphism are not equal" );
         fi;
     fi;
     
@@ -730,11 +730,11 @@ InstallMethod( PreCompose,
     
     if IsHomalgLeftObjectOrMorphismOfLeftObjects( pre ) then
         if not AreComposableMorphisms( pre, post ) then
-            Error( "the two chain morphisms are not composable, since the target of the left one and the source of right one are not equal\n" );
+            Error( "the two chain morphisms are not composable, since the target of the left one and the source of right one are not equal" );
         fi;
     else
         if not AreComposableMorphisms( post, pre ) then
-            Error( "the two chain morphisms are not composable, since the target of the left one and the source of right one are not equal\n" );
+            Error( "the two chain morphisms are not composable, since the target of the left one and the source of right one are not equal" );
         fi;
     fi;
     
@@ -954,7 +954,7 @@ InstallMethod( PostDivide,
           psi_i, b, psi, i;
     
     if not Range( gamma ) = Range( beta ) then
-        Error( "the target objects of the two morphisms are not equal\n" );
+        Error( "the target objects of the two morphisms are not equal" );
     fi;
     
     degree_gamma := DegreeOfMorphism( gamma );
@@ -1000,7 +1000,7 @@ InstallMethod( PreDivide,
           psi_i, b, psi, i;
     
     if not Source( epsilon ) = Source( eta ) then
-        Error( "the source objects of the two chain morphisms are not equal\n" );
+        Error( "the source objects of the two chain morphisms are not equal" );
     fi;
     
     degree_epsilon := DegreeOfMorphism( epsilon );
@@ -1194,14 +1194,14 @@ InstallGlobalFunction( HomalgChainMorphism,
     nargs := Length( arg );
     
     if nargs < 2 then
-        Error( "too few arguments\n" );
+        Error( "too few arguments" );
     fi;
     
     if IsMorphismOfFinitelyGeneratedObjectsRep( arg[1] ) then
         left := IsHomalgLeftObjectOrMorphismOfLeftObjects( arg[1] );
         morphism := arg[1];
     elif nargs = 1 then
-        Error( "if a single argument is given it must be a homalg morphism\n" );
+        Error( "if a single argument is given it must be a homalg morphism" );
     fi;
     
     if nargs > 1 and IsHomalgComplex( arg[2] ) then
@@ -1214,7 +1214,7 @@ InstallGlobalFunction( HomalgChainMorphism,
     if nargs > 2 and IsHomalgComplex( arg[3] ) then
         if ( IsHomalgRightObjectOrMorphismOfRightObjects( arg[3] ) and left ) or
            ( IsHomalgLeftObjectOrMorphismOfLeftObjects( arg[3] ) and not left ) then
-            Error( "the two complexes must either be both left or both right complexes\n" );
+            Error( "the two complexes must either be both left or both right complexes" );
         fi;
         target := arg[3];
     else
@@ -1240,24 +1240,24 @@ InstallGlobalFunction( HomalgChainMorphism,
             if IsBound( category!.MorphismConstructor ) then
                 morphism := category!.MorphismConstructor( arg[1], S, CertainObject( target, degrees[1] + degree ) );
             else
-                Error( "didn't find the morphism constructor in the category of the source object\n" );
+                Error( "didn't find the morphism constructor in the category of the source object" );
             fi;
         else
-            Error( "the first argument must be a homalg matrix or a morphism\n" );
+            Error( "the first argument must be a homalg matrix or a morphism" );
         fi;
     fi;
     
     if IsHomalgChainMorphism( morphism ) then
         if Source( morphism ) <> CertainObject( source, degrees[1] ) then
-            Error( "the chain morphism and the source complex do not match\n" );
+            Error( "the chain morphism and the source complex do not match" );
         elif Range( morphism ) <> CertainObject( target, degrees[1] ) then
-            Error( "the chain morphism and the target complex do not match\n" );
+            Error( "the chain morphism and the target complex do not match" );
         fi;
     else
         if not IsIdenticalObj( Source( morphism ), CertainObject( source, degrees[1] ) ) then
-            Error( "the morphism and the source complex do not match\n" );
+            Error( "the morphism and the source complex do not match" );
         elif not IsIdenticalObj( Range( morphism ), CertainObject( target, degrees[1] + degree ) ) then
-            Error( "the morphism and the target complex do not match\n" );
+            Error( "the morphism and the target complex do not match" );
         fi;
     fi;
     
@@ -1274,7 +1274,7 @@ InstallGlobalFunction( HomalgChainMorphism,
       IsCocomplexOfFinitelyPresentedObjectsRep( target ) then
         chainmorphism := false;
     else
-        Error( "source and target must either be both complexes or both cocomplexes\n" );
+        Error( "source and target must either be both complexes or both cocomplexes" );
     fi;
     
     if source = target then

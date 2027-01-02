@@ -642,7 +642,7 @@ InstallMethod( \/, ## this operation is declared in the file HomalgRelations.gd
         mat_old := MatrixOfRelations( rel_old );
         left_old := IsHomalgRingRelationsAsGeneratorsOfLeftIdeal( rel_old );
         if left_old <> left then
-            Error( "the relations of the ambient ring and the given relations must both be either left or right relations\n" );
+            Error( "the relations of the ambient ring and the given relations must both be either left or right relations" );
         fi;
         if left_old then
             rel_old := HomalgRingRelationsAsGeneratorsOfLeftIdeal( mat_old );
@@ -770,7 +770,7 @@ InstallGlobalFunction( HomalgResidueClassRingElement,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     fi;
     
     a := arg[1];
@@ -805,7 +805,7 @@ InstallGlobalFunction( HomalgResidueClassRingElement,
         elif IsList( ar ) and ForAll( ar, IsFilter ) then
             Append( properties, ar );
         else
-            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsRingElement, IsList( IsFilter ) }\n" );
+            Error( "this argument (now assigned to ar) should be in { IsHomalgRing, IsRingElement, IsList( IsFilter ) }" );
         fi;
     od;
     

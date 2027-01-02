@@ -21,7 +21,7 @@ for name in 4ti2Interface_BINARIES.required_binaries do
         continue;
     fi;
     ## the AvailabilityTest in the PackageInfo will prevent this error from being raised
-    Error( "4ti2 cannot be found on your system\n" );
+    Error( "4ti2 cannot be found on your system" );
 od;
 
 ##
@@ -58,7 +58,7 @@ InstallGlobalFunction( 4ti2Interface_Read_Matrix_From_File,
     
     if not IsExistingFile( filename ) then
         
-        Error( "this file ", filename, " does not exist, it should have been created by 4ti2\n" );
+        Error( "this file ", filename, " does not exist, it should have been created by 4ti2" );
         
     fi;
     
@@ -219,7 +219,7 @@ InstallGlobalFunction( 4ti2Interface_groebner,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".gro" ) );
@@ -297,7 +297,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_inequalities,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".hil" ) );
@@ -355,7 +355,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_inequalities_in_positive_orthant,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".hil" ) );
@@ -413,7 +413,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_in_positive_orthant,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".hil" ) );
@@ -478,7 +478,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     return_matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".hil" ) );
@@ -543,7 +543,7 @@ InstallGlobalFunction( 4ti2Interface_hilbert_equalities_and_inequalities_in_posi
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     return_matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".hil" ) );
@@ -645,7 +645,7 @@ InstallGlobalFunction( 4ti2Interface_zsolve_equalities_and_inequalities,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     return_matrix := [ 1, 2, 3 ];
@@ -766,7 +766,7 @@ InstallGlobalFunction( 4ti2Interface_graver_equalities,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     return_matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".gra" ) );
@@ -814,7 +814,7 @@ InstallGlobalFunction( 4ti2Interface_graver_equalities_in_positive_orthant,
     IO_Close( filestream.stderr );
     
     if not IsEmpty( err ) then
-        Error( err, "\n" );
+        Error( err );
     fi;
     
     return_matrix := 4ti2Interface_Read_Matrix_From_File( Concatenation( filename, ".gra" ) );

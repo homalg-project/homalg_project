@@ -108,7 +108,7 @@ InstallGlobalFunction( homalgFlush,
         elif IsRecord( arg[1] ) and IsBound( arg[1].lines ) and IsBound( arg[1].pid ) then
             stream := arg[1];
         else
-            Error( "the first argument is neither an external ring nor a stream\n" );
+            Error( "the first argument is neither an external ring nor a stream" );
         fi;
         
         container := stream.homalgExternalObjectsPointingToVariables;
@@ -443,7 +443,7 @@ InstallGlobalFunction( homalgSendBlocking,
     Info( InfoHomalgToCAS, 10, "homalgSendBlocking <-- ", arg );
     
     if not IsList( arg[1] ) then
-        Error( "the first argument must be a list\n" );
+        Error( "the first argument must be a list" );
     elif IsStringRep( arg[1] ) then
         L := [ arg[1] ];
     else
@@ -495,7 +495,7 @@ InstallGlobalFunction( homalgSendBlocking,
             elif PositionSublist( LowercaseString( ar ), "output" ) <> fail then
                 need_output := true;
             else
-                Error( "option must be one of { \"need_command\", \"need_display\", \"need_output\" }, but received: ", ar, "\n" );
+                Error( "option must be one of { \"need_command\", \"need_display\", \"need_output\" }, but received: ", ar );
             fi;
             option := ar;
         elif not IsBound( type ) and IsType( ar ) then
@@ -507,7 +507,7 @@ InstallGlobalFunction( homalgSendBlocking,
         elif not IsBound( pictogram ) and IsStringRep( ar ) then
             pictogram := ar;
         else
-            Error( "this argument should be in { IsList, IsStringRep, IsFilter, IsRecord, IshomalgExternalObjectRep, IsHomalgExternalRingElementRep, IsHomalgExternalRingRep, IsHomalgExternalMatrixRep } but recieved: ", ar,"\n" );
+            Error( "this argument should be in { IsList, IsStringRep, IsFilter, IsRecord, IshomalgExternalObjectRep, IsHomalgExternalRingElementRep, IsHomalgExternalRingRep, IsHomalgExternalMatrixRep } but recieved: ", ar );
         fi;
     od;
     
@@ -535,7 +535,7 @@ InstallGlobalFunction( homalgSendBlocking,
                 fi;
             od;
         else
-            Error( "either the list provided by the first argument must contain at least one external matrix or an external ring or one of the remaining arguments must be an external ring or an external object\n" );
+            Error( "either the list provided by the first argument must contain at least one external matrix or an external ring or one of the remaining arguments must be an external ring or an external object" );
         fi;
         
         stream := homalgStream( ext_obj );
@@ -707,13 +707,13 @@ InstallGlobalFunction( homalgSendBlocking,
         if not IsBound( stream.CAS_commands_file ) then
             stream.CAS_commands_file := Concatenation( "commands_file_of_", CAS, "_with_PID_", String( PID ) );
             if IsExistingFile( stream.CAS_commands_file ) then
-                Error( "the file ", stream.CAS_commands_file, " already exists, type return; to overwrite it\n" );
+                Error( "the file ", stream.CAS_commands_file, " already exists, type return; to overwrite it" );
                 FileString( stream.CAS_commands_file, "" );
             fi;
         fi;
         
         if FileString( stream.CAS_commands_file, L, true ) = fail then
-            Error( "unable to write in the file ", stream.CAS_commands_file, "\n" );
+            Error( "unable to write in the file ", stream.CAS_commands_file );
         fi;
     fi;
     
@@ -805,10 +805,10 @@ InstallGlobalFunction( homalgSendBlocking,
             stream.warnings := stream.errors;
             IncreaseExistingCounterInObject( statistics_summary, "HomalgExternalWarningsCounter" );
         else
-            Error( "the external CAS ", CAS, " (running with PID ", PID, ") returned the following error:\n", "\033[01m", stream.errors ,"\033[0m\n" );
+            Error( "the external CAS ", CAS, " (running with PID ", PID, ") returned the following error:\n", "\033[01m", stream.errors ,"\033[0m" );
         fi;
     elif IsBound( stream.error_stdout ) and PositionSublist( stream.lines, stream.error_stdout ) <> fail then
-        Error( "the external CAS ", CAS, " (running with PID ", PID, ") returned the following error:\n", "\033[01m", stream.lines ,"\033[0m\n" );
+        Error( "the external CAS ", CAS, " (running with PID ", PID, ") returned the following error:\n", "\033[01m", stream.lines ,"\033[0m" );
     fi;
     
     for void_matrix in void_matrices do
@@ -831,7 +831,7 @@ InstallGlobalFunction( homalgSendBlocking,
     
     if IsBound( HOMALG_IO.break_point ) and HOMALG_IO.break_point = statistics_summary.HomalgExternalVariableCounter
        and not need_display then
-        Error( "break_pointing as required at HOMALG_IO.break_point = ", statistics_summary.HomalgExternalVariableCounter, "\n" );
+        Error( "break_pointing as required at HOMALG_IO.break_point = ", statistics_summary.HomalgExternalVariableCounter );
     fi;
     
     if not IsBound( option ) then
@@ -880,7 +880,7 @@ InstallGlobalFunction( homalgSendBlocking,
         Info( InfoHomalgToCAS, 5, "\\==================" );
         if IsBound( stream.check_output ) and stream.check_output = true
            and '\n' in L and not ',' in L then
-            Error( "\033[01m", "the output received from the external CAS ", CAS, " (running with PID ", PID, ") contains an ENTER = '\\n' but no COMMA = ',' ... this is most probably a mistake!!!", "\033[0m\n" );
+            Error( "\033[01m", "the output received from the external CAS ", CAS, " (running with PID ", PID, ") contains an ENTER = '\\n' but no COMMA = ',' ... this is most probably a mistake!!!", "\033[0m" );
         fi;
     fi;
     
@@ -912,7 +912,7 @@ InstallGlobalFunction( StringToInt,
   function( s )
     
     if s = "" then
-        Error( "received an empty string while expecting a string containing an integer\n" );
+        Error( "received an empty string while expecting a string containing an integer" );
     else
         return Int( s );
     fi;
@@ -932,7 +932,7 @@ InstallGlobalFunction( StringToIntList,
     lint := List( l, Int );
     
     if fail in lint then
-        Error( "the first argument is not a string containg a list of integers: ", arg[1], "\n");
+        Error( "the first argument is not a string containg a list of integers: ", arg[1]);
     fi;
     
     return lint;
@@ -952,13 +952,13 @@ InstallGlobalFunction( StringToDoubleIntList,
     lint := List( l, Int );
     
     if fail in lint then
-        Error( "the first argument is not a string containg a list of list of two integers: ", s, "\n");
+        Error( "the first argument is not a string containg a list of list of two integers: ", s);
     fi;
     
     l := Length( lint );
     
     if IsOddInt( l ) then
-        Error( "expected an even number of integers: ", s, "\n");
+        Error( "expected an even number of integers: ", s);
     fi;
     
     return List( [ 1 .. l/2 ], a -> [ lint[2*a-1], lint[2*a] ] ) ;

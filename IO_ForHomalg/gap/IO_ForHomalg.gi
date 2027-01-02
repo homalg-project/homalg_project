@@ -207,11 +207,11 @@ InstallGlobalFunction( CheckOutputOfCAS,
                     COLOR := "";
                 fi;
                 if not IsEmpty( s.errors ) then
-                    ERRORS := Concatenation( "The last error was:\n", s.errors, "\n" );
+                    ERRORS := Concatenation( "\nThe last error was:\n", s.errors );
                 else
                     ERRORS := "";
                 fi;
-                Error( COLOR, "the external CAS ", CAS, PID, "seems to have died!", "\033[0m\n", ERRORS );
+                Error( COLOR, "the external CAS ", CAS, PID, "seems to have died!", "\033[0m", ERRORS );
             fi;
         fi;
         
@@ -237,11 +237,11 @@ InstallGlobalFunction( CheckOutputOfCAS,
                     COLOR := "";
                 fi;
                 if not IsEmpty( s.errors ) then
-                    ERRORS := Concatenation( "The last error was:\n", s.errors, "\n" );
+                    ERRORS := Concatenation( "\nThe last error was:\n", s.errors );
                 else
                     ERRORS := "";
                 fi;
-                Error( COLOR, "the external CAS ", CAS, PID, "seems to have died!", "\033[0m\n", ERRORS );
+                Error( COLOR, "the external CAS ", CAS, PID, "seems to have died!", "\033[0m", ERRORS );
             fi;
         fi;
     od;
@@ -297,7 +297,7 @@ InstallGlobalFunction( TryLaunchCAS_IO_ForHomalg,
     fi;
     
     if executables = [ ] then
-        Error( "either the name of the ", HOMALG_IO_CAS.name,  " executable must exist as a component of the CAS specific record (normally called HOMALG_IO_", HOMALG_IO_CAS.name, " and which probably have been provided as the first argument), or the name must be provided as a second argument:\n", HOMALG_IO_CAS, "\n" );
+        Error( "either the name of the ", HOMALG_IO_CAS.name,  " executable must exist as a component of the CAS specific record (normally called HOMALG_IO_", HOMALG_IO_CAS.name, " and which probably have been provided as the first argument), or the name must be provided as a second argument:\n", HOMALG_IO_CAS );
     fi;
     
     env := Filename( DirectoriesSystemPrograms( ), "env" );
@@ -344,7 +344,7 @@ InstallGlobalFunction( LaunchCAS_IO_ForHomalg,
     s := CallFuncList( TryLaunchCAS_IO_ForHomalg, arg );
     
     if not IsBound( s.stdout ) then
-        Error( "found no ",  s.name, " executable in PATH while searching the following list:\n", s.executables, "\n" );
+        Error( "found no ",  s.name, " executable in PATH while searching the following list:\n", s.executables );
     fi;
     
     s.stdout!.rbufsize := false;   # switch off buffering

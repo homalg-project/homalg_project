@@ -976,7 +976,7 @@ InstallGlobalFunction( _HomalgMap,
             source := arg[2][1];
             pos_s := arg[2][2];
             if not IsBound( SetsOfRelations( source )!.( pos_s ) ) then
-                Error( "the source module does not possess a ", arg[2][2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)\n" );
+                Error( "the source module does not possess a ", arg[2][2], ". set of relations (this positive number is given as the second entry of the list provided as the second argument)" );
             fi;
         fi;
     fi;
@@ -992,7 +992,7 @@ InstallGlobalFunction( _HomalgMap,
         elif IsHomalgRing( arg[nargs] ) then
             matrix := HomalgMatrix( arg[1], arg[nargs] );
         else
-            Error( "The second argument must be the source module or the last argument should be an IsHomalgRing\n" );
+            Error( "The second argument must be the source module or the last argument should be an IsHomalgRing" );
         fi;
         
         R := HomalgRing( matrix );
@@ -1071,7 +1071,7 @@ InstallGlobalFunction( _HomalgMap,
             if source = "ring" then
                 source := HomalgFreeLeftModule( 1, arg[2] );
                 if not IsIdenticalObj( arg[2], arg[3] ) then
-                    Error( "the source and target modules must be defined over the same ring\n" );
+                    Error( "the source and target modules must be defined over the same ring" );
                 fi;
                 target := source; ## we get an endomorphism
                 pos_s := PositionOfTheDefaultPresentation( source );
@@ -1084,7 +1084,7 @@ InstallGlobalFunction( _HomalgMap,
             target := arg[3][1];
             pos_t := arg[3][2];
             if not IsBound( SetsOfRelations( target )!.( pos_t ) ) then
-                Error( "the target module does not possess a ", arg[3][2], ". set of relations (this positive number is given as the second entry of the list provided as the third argument)\n" );
+                Error( "the target module does not possess a ", arg[3][2], ". set of relations (this positive number is given as the second entry of the list provided as the third argument)" );
             fi;
         fi;
     elif source = "ring" then
@@ -1100,13 +1100,13 @@ InstallGlobalFunction( _HomalgMap,
     
     if IsBound( target ) and not IsIdenticalObj( source, target ) then
         if not IsIdenticalObj( R, HomalgRing( target ) ) then
-            Error( "the source and target modules must be defined over the same ring\n" );
+            Error( "the source and target modules must be defined over the same ring" );
         elif IsHomalgLeftObjectOrMorphismOfLeftObjects( source ) and IsHomalgLeftObjectOrMorphismOfLeftObjects( target ) then
             type := TheTypeHomalgMapOfLeftModules;
         elif IsHomalgRightObjectOrMorphismOfRightObjects( source ) and IsHomalgRightObjectOrMorphismOfRightObjects( target ) then
             type := TheTypeHomalgMapOfRightModules;
         else
-            Error( "the source and target modules of a morphism must either both be left or both be right modules\n" );
+            Error( "the source and target modules of a morphism must either both be left or both be right modules" );
         fi;
     else
         target := source;
@@ -1168,7 +1168,7 @@ InstallGlobalFunction( _HomalgMap,
             ## the identity map:
             
             if nr_rows <> nr_columns then
-                Error( "for a matrix of a morphism to be the identity matrix the number of generators of the source and target module must coincide\n" );
+                Error( "for a matrix of a morphism to be the identity matrix the number of generators of the source and target module must coincide" );
             fi;
             
             matrix := HomalgIdentityMatrix( nr_rows, R );
@@ -1202,20 +1202,20 @@ InstallGlobalFunction( _HomalgMap,
             fi;
             
         else
-            Error( "wrong first argument: ", arg[1], "\n" );
+            Error( "wrong first argument: ", arg[1] );
         fi;
         
     else
         
         if IsHomalgMatrix( arg[1] ) then
             if not IsIdenticalObj( HomalgRing( arg[1] ), R ) then
-                Error( "the matrix and the modules are not defined over identically the same ring\n" );
+                Error( "the matrix and the modules are not defined over identically the same ring" );
             fi;
             ResetFilterObj( arg[1], IsMutable );
             matrix := arg[1];
         elif IsHomalgRelations( arg[1] ) then
             if not IsIdenticalObj( HomalgRing( arg[1] ), R ) then
-                Error( "the matrix and the modules are not defined over identically the same ring\n" );
+                Error( "the matrix and the modules are not defined over identically the same ring" );
             fi;
             matrix := MatrixOfRelations( arg[1] );
         elif IsString( arg[1] ) then
@@ -1230,17 +1230,17 @@ InstallGlobalFunction( _HomalgMap,
         elif IsList( arg[1] ) then
             matrix := HomalgMatrix( arg[1], R );
         else
-            Error( "the first argument must be in { IsHomalgMatrix, IsHomalgRelations, IsMatrix, IsString, IsList } but received: ",  arg[1], "\n" );
+            Error( "the first argument must be in { IsHomalgMatrix, IsHomalgRelations, IsMatrix, IsString, IsList } but received: ",  arg[1] );
         fi;
         
         if IsHomalgLeftObjectOrMorphismOfLeftObjects( source )
            and ( NrGenerators( source, pos_s ) <> NumberRows( matrix )
                  or NrGenerators( target, pos_t ) <> NumberColumns( matrix ) ) then
-            Error( "the dimensions of the matrix do not match the numbers of generators of the modules\n" );
+            Error( "the dimensions of the matrix do not match the numbers of generators of the modules" );
         elif IsHomalgRightObjectOrMorphismOfRightObjects( source )
            and ( NrGenerators( source, pos_s ) <> NumberColumns( matrix )
                  or NrGenerators( target, pos_t ) <> NumberRows( matrix ) ) then
-            Error( "the dimensions of the matrix do not match the numbers of generators of the modules\n" );
+            Error( "the dimensions of the matrix do not match the numbers of generators of the modules" );
         fi;
         
         matrices.( String( index_pair ) ) := matrix;
@@ -1409,7 +1409,7 @@ InstallMethod( GeneralizedMorphism,
     fi;
     
     if not IsList( morphism_aid_map ) and not IsIdenticalObj( Range( phi ), Range( morphism_aid_map ) ) then
-        Error( "the targets of the two morphisms must coincide or the aid must be a list\n" );
+        Error( "the targets of the two morphisms must coincide or the aid must be a list" );
     fi;
     
     if IsList( morphism_aid_map ) then
@@ -1445,7 +1445,7 @@ InstallMethod( AddToMorphismAid,
     fi;
     
     if not IsIdenticalObj( Range( phi ), Range( morphism_aid_map ) ) then
-        Error( "the targets of the two morphisms must coincide\n" );
+        Error( "the targets of the two morphisms must coincide" );
     fi;
     
     ## we don't need the source of the new morphism aid map

@@ -550,7 +550,7 @@ InstallGlobalFunction( homalgTime,
     
     if IsRecord( object ) then
         if not ( IsBound( object.lines ) and IsBound( object.pid ) ) then
-            Error( "the first argument is a record but not a stream\n" );
+            Error( "the first argument is a record but not a stream" );
         fi;
         stream := object;
     else
@@ -564,11 +564,11 @@ InstallGlobalFunction( homalgTime,
     fi;
     
     if not IsInt( t ) then
-        Error( "the second argument must be an integer\n" );
+        Error( "the second argument must be an integer" );
     fi;
     
     if not IsBound( stream.time ) then
-        Error( "the stream does not include a component called \"time\"\n" );
+        Error( "the stream does not include a component called \"time\"" );
     fi;
     
     return stream.time( stream, t );
@@ -583,7 +583,7 @@ InstallGlobalFunction( homalgMemoryUsage,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "empty input\n" );
+        Error( "empty input" );
     elif nargs = 1 then
         o := arg[1];
         return homalgMemoryUsage( o, 0 );
@@ -595,7 +595,7 @@ InstallGlobalFunction( homalgMemoryUsage,
     
     if IsRecord( object ) then
         if not ( IsBound( object.lines ) and IsBound( object.pid ) ) then
-            Error( "the first argument is a record but not a stream\n" );
+            Error( "the first argument is a record but not a stream" );
         fi;
         stream := object;
     else
@@ -605,11 +605,11 @@ InstallGlobalFunction( homalgMemoryUsage,
     o := arg[2];
     
     if not IsInt( o ) then
-        Error( "the second argument must be an integer\n" );
+        Error( "the second argument must be an integer" );
     fi;
     
     if not IsBound( stream.memory_usage ) then
-        Error( "the stream does not include a component called \"memory_usage\"\n" );
+        Error( "the stream does not include a component called \"memory_usage\"" );
     fi;
     
     return stream.memory_usage( stream, o );
@@ -725,7 +725,7 @@ InstallGlobalFunction( homalgIOMode,
             mode := "";
         fi;
     else
-        Error( "the first argument must be a string\n" );
+        Error( "the first argument must be a string" );
     fi;
     
     if mode = "default" then

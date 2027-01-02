@@ -480,7 +480,7 @@ InstallMethod( SetMatElm,
         
   function( M, r, c, s )
     
-    Error( "the homalg matrix is write-protected\n" );
+    Error( "the homalg matrix is write-protected" );
     
 end );
 
@@ -517,7 +517,7 @@ InstallMethod( SetMatElm,
         
   function( M, r, c, a )
     
-    Error( "the homalg matrix is write-protected\n" );
+    Error( "the homalg matrix is write-protected" );
     
 end );
 
@@ -539,7 +539,7 @@ InstallMethod( AddToMatElm,
         
   function( M, r, c, a )
     
-    Error( "the homalg matrix is write-protected\n" );
+    Error( "the homalg matrix is write-protected" );
     
 end );
 
@@ -667,7 +667,7 @@ InstallMethod( GetListListOfStringsOfMatrix,
     fi;
     
     if not HasCharacteristic( R ) then
-        Error( "characteristic not set\n" );
+        Error( "characteristic not set" );
     fi;
     
     c := Characteristic( R );
@@ -1546,11 +1546,11 @@ InstallMethod( ConvertRowToMatrix,
     local R, C;
     
     if NumberRows( M ) <> 1 then
-        Error( "expecting a single row matrix as a first argument\n" );
+        Error( "expecting a single row matrix as a first argument" );
     fi;
     
     if NumberColumns( M ) <> r * c then
-        Error( "the row has not the expected length\n" );
+        Error( "the row has not the expected length" );
     fi;
     
     R := HomalgRing( M );
@@ -1589,11 +1589,11 @@ InstallMethod( ConvertColumnToMatrix,
     local R, C;
     
     if NumberColumns( M ) <> 1 then
-        Error( "expecting a single column matrix as a first argument\n" );
+        Error( "expecting a single column matrix as a first argument" );
     fi;
     
     if NumberRows( M ) <> r * c then
-        Error( "the column has not the expected height\n" );
+        Error( "the column has not the expected height" );
     fi;
     
     R := HomalgRing( M );
@@ -1732,7 +1732,7 @@ InstallOtherMethod( DiagMat,
   function( list )
     
     if IsEmpty( list ) then
-        Error( "the given list of diagonal blocks is empty\n" );
+        Error( "the given list of diagonal blocks is empty" );
     fi;
     
     return DiagMat( HomalgRing( list[1] ), list );
@@ -1999,14 +1999,14 @@ InstallMethod( \^,
     local R;
     
     if NumberRows( A ) <> NumberColumns( A ) then
-        Error( "the matrix is not quadratic\n" );
+        Error( "the matrix is not quadratic" );
     fi;
     
     R := HomalgRing( A );
     
     if pow < 0 then
         
-        Error( "not implemented yet\n" );
+        Error( "not implemented yet" );
         
     elif pow = 0 then
         
@@ -2087,15 +2087,15 @@ InstallMethod( AdjunctMatrix,
     R := HomalgRing( C );
     
     if not HasIsCommutative( R ) then
-        Error( "the ring is not known to be commutative\n" );
+        Error( "the ring is not known to be commutative" );
     elif not IsCommutative( R ) then
-        Error( "the ring is not commutative\n" );
+        Error( "the ring is not commutative" );
     fi;
     
     m := NumberRows( C );
     
     if not m = NumberColumns( C ) then
-        Error( "the input ", m, "x", NumberColumns( C ), "-matrix is not quadratic\n" );
+        Error( "the input ", m, "x", NumberColumns( C ), "-matrix is not quadratic" );
     fi;
     
     m := [ 1 .. m ];
@@ -2201,9 +2201,9 @@ InstallMethod( Minors,
     R := HomalgRing( M );
     
     if not HasIsCommutative( R ) then
-        Error( "the ring is not known to be commutative\n" );
+        Error( "the ring is not known to be commutative" );
     elif not IsCommutative( R ) then
-        Error( "the ring is not commutative\n" );
+        Error( "the ring is not commutative" );
     fi;
     
     if d <= 0 then
@@ -2377,7 +2377,7 @@ InstallMethod( Select,
     fi;
     
     if not IsSubset( indets, L ) then
-        Error( "the second argument is not a subset of the list of indeterminates\n" );
+        Error( "the second argument is not a subset of the list of indeterminates" );
     fi;
     
     zero := Zero( R );
@@ -2565,7 +2565,7 @@ InstallMethod( CreateHomalgMatrixFromString,
     elif IsList( s ) then
         return HomalgMatrix( ListToListList( s, r, c ), r, c, R );
     else
-        Error( "the evaluated string is not in {IsMatrix, IsList}\n" );
+        Error( "the evaluated string is not in {IsMatrix, IsList}" );
     fi;
     
 end );
@@ -2762,7 +2762,7 @@ InstallGlobalFunction( HomalgMatrix,
     fi;
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     ## here we take care of the degenerate input M = [ ] for all rings
@@ -2779,7 +2779,7 @@ InstallGlobalFunction( HomalgMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3036,7 +3036,7 @@ InstallGlobalFunction( HomalgZeroMatrix,
     R := arg[Length( arg )];
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     if HasTypeOfHomalgMatrix( R ) then
@@ -3044,7 +3044,7 @@ InstallGlobalFunction( HomalgZeroMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3126,7 +3126,7 @@ InstallGlobalFunction( HomalgIdentityMatrix,
     R := arg[Length( arg )];
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     if HasTypeOfHomalgMatrix( R ) then
@@ -3134,7 +3134,7 @@ InstallGlobalFunction( HomalgIdentityMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3209,7 +3209,7 @@ InstallGlobalFunction( HomalgInitialMatrix,
     R := arg[Length( arg )];
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     if HasTypeOfHomalgMatrix( R ) then
@@ -3217,7 +3217,7 @@ InstallGlobalFunction( HomalgInitialMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3315,7 +3315,7 @@ InstallGlobalFunction( HomalgInitialIdentityMatrix,
     R := arg[Length( arg )];
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     if HasTypeOfHomalgMatrix( R ) then
@@ -3323,7 +3323,7 @@ InstallGlobalFunction( HomalgInitialIdentityMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3365,7 +3365,7 @@ InstallGlobalFunction( HomalgVoidMatrix,
     R := arg[Length( arg )];
     
     if not IsHomalgRing( R ) then
-        Error( "the last argument must be an IsHomalgRing\n" );
+        Error( "the last argument must be an IsHomalgRing" );
     fi;
     
     if HasTypeOfHomalgMatrix( R ) then
@@ -3373,7 +3373,7 @@ InstallGlobalFunction( HomalgVoidMatrix,
     elif IsHomalgInternalRingRep( R ) then
         type := TheTypeHomalgInternalMatrix;
     else
-        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
+        Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix" );
     fi;
     
     matrix := rec( ring := R );
@@ -3446,7 +3446,7 @@ InstallGlobalFunction( HomalgDiagonalMatrix,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "no arguments provided\n" );
+        Error( "no arguments provided" );
     fi;
     
     if IsHomalgRing( arg[nargs] ) then
@@ -3466,7 +3466,7 @@ InstallGlobalFunction( HomalgDiagonalMatrix,
     if not IsBound( diag ) then
         return CallFuncList( DiagMat, arg );
     elif not IsBound( R ) then
-        Error( "no homalg ring provided\n" );
+        Error( "no homalg ring provided" );
     fi;
     
     if diag = [ ] then
@@ -3529,19 +3529,19 @@ InstallGlobalFunction( HomalgScalarMatrix,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "no arguments provided\n" );
+        Error( "no arguments provided" );
     fi;
     
     if IsRingElement( arg[1] ) then
         r := arg[1];
     else
-        Error( "the first argument must be a ring element\n" );
+        Error( "the first argument must be a ring element" );
     fi;
     
     if IsInt( arg[2] ) and arg[2] >= 0 then
         n := arg[2];
     else
-        Error( "the second argument must be a non-negative integer\n" );
+        Error( "the second argument must be a non-negative integer" );
     fi;
     
     if IsHomalgRing( arg[nargs] ) then
@@ -3552,7 +3552,7 @@ InstallGlobalFunction( HomalgScalarMatrix,
         if IsHomalgRingElement( r ) then
             R := HomalgRing( r );
         else
-            Error( "no homalg ring provided\n" );
+            Error( "no homalg ring provided" );
         fi;
     fi;
     
@@ -4197,7 +4197,7 @@ InstallMethod( Trace ,
     local R;
     
     if NumberRows( C ) <> NumberColumns( C ) then
-      Error( "the matrix is not a square matrix\n" );
+      Error( "the matrix is not a square matrix" );
     fi;
     
     R := HomalgRing( C );

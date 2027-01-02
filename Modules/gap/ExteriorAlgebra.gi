@@ -411,7 +411,7 @@ InstallMethod( SingleValueOfExteriorPowerElement,
     elems := EntriesOfHomalgMatrix( MatrixOfMap( UnderlyingMorphism( a ) ) );
     
     if Length( elems ) <> 1 then
-        Error( "Expected an element from the highest exterior power!\n" );
+        Error( "Expected an element from the highest exterior power!" );
     fi;
     
     return elems[ 1 ];

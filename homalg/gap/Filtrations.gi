@@ -170,7 +170,7 @@ InstallMethod( SetAttributesByPurityFiltrationViaBidualizingSpectralSequence,
     
     if not HasSpectralSequence( filt ) then
         Error( "this purity filtration does not have the attribute SpectralSequence;",
-               "maybe it was not computed using the bidualizing spectral sequence\n" );
+               "maybe it was not computed using the bidualizing spectral sequence" );
     fi;
     
     II_E := SpectralSequence( filt );

@@ -556,7 +556,7 @@ InstallGlobalFunction( HomalgRingOfIntegersInMAGMA,
     fi;
     
     if not ( IsZero( c ) or IsPrime( c ) ) then
-        Error( "the ring Z/", c, "Z (", c, " non-prime) is not yet supported for MAGMA!\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring (over the integers)\nfor help type: ?homalg: constructor for residue class rings\n" );
+        Error( "the ring Z/", c, "Z (", c, " non-prime) is not yet supported for MAGMA!\nYou can use the generic residue class ring constructor '/' provided by homalg after defining the ambient ring (over the integers)\nfor help type: ?homalg: constructor for residue class rings" );
     fi;
     
     R := Concatenation( R, [ IsPrincipalIdealRing ], arg{[ l .. nargs ]} );
@@ -668,7 +668,7 @@ InstallGlobalFunction( HomalgCyclotomicFieldInMAGMA,
     
     if not IsInt( degree ) or degree < 2 or not IsString( var ) then
         
-        Error( "input must be an integer > 1 and a string\n" );
+        Error( "input must be an integer > 1 and a string" );
         
         return;
         
@@ -849,7 +849,7 @@ InstallMethod( AddRationalParameters,
     r := CoefficientsRing( R );
     
     if not IsFieldForHomalg( r ) then
-        Error( "the coefficients ring is not a field\n" );
+        Error( "the coefficients ring is not a field" );
     fi;
     
     ## TODO: take care of the rest

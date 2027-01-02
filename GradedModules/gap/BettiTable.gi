@@ -75,9 +75,9 @@ InstallGlobalFunction( HomalgBettiTable,
     nr_cols := Length( column_range );
     
     if nr_rows <> Length( betti ) then
-        Error( "the Betti table and the row range are incompatible\n" );
+        Error( "the Betti table and the row range are incompatible" );
     elif Length( betti ) > 0 and nr_cols <> Length( betti[1] ) then
-        Error( "the Betti table and the column range are incompatible\n" );
+        Error( "the Betti table and the column range are incompatible" );
     fi;
     
     diagram := rec(

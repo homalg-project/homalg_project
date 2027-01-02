@@ -707,7 +707,7 @@ InstallMethod( ExportIndeterminates,
         x_name := String( x );
         if IsBoundGlobal( x_name ) then
             if not IsHomalgRingElement( ValueGlobal( x_name ) ) then
-                Error( "the name ", x_name, " is not bound to a homalg ring element\n" );
+                Error( "the name ", x_name, " is not bound to a homalg ring element" );
             elif IsReadOnlyGlobal( x_name ) then
                 MakeReadWriteGlobal( x_name );
             fi;
@@ -735,7 +735,7 @@ InstallMethod( ExportRationalParameters,
         RemoveCharacters( x_name, "()" );
         if IsBoundGlobal( x_name ) then
             if not IsHomalgRingElement( ValueGlobal( x_name ) ) then
-                Error( "the name ", x_name, " is not bound to a homalg ring element\n" );
+                Error( "the name ", x_name, " is not bound to a homalg ring element" );
             elif IsReadOnlyGlobal( x_name ) then
                 MakeReadWriteGlobal( x_name );
             fi;
@@ -1987,7 +1987,7 @@ InstallGlobalFunction( CreateHomalgRing,
     nargs := Length( arg );
     
     if nargs = 0 then
-        Error( "expecting a ring as the first argument\n" );
+        Error( "expecting a ring as the first argument" );
     fi;
     
     r := arg[1];
@@ -2064,7 +2064,7 @@ InstallGlobalFunction( CreateHomalgRing,
                             "with IsBasisOfRowsMatrix not set to true" );
                   elif R!.DecideZeroWRTNonBasis = "error" then
                       Error( "about to reduce with respect to a matrix",
-                             "with IsBasisOfRowsMatrix not set to true\n" );
+                             "with IsBasisOfRowsMatrix not set to true" );
                   fi;
               fi;
             end,
@@ -2082,7 +2082,7 @@ InstallGlobalFunction( CreateHomalgRing,
                             "with IsBasisOfColumnsMatrix not set to true" );
                   elif R!.DecideZeroWRTNonBasis = "error" then
                       Error( "about to reduce with respect to a matrix",
-                             "with IsBasisOfColumnsMatrix not set to true\n" );
+                             "with IsBasisOfColumnsMatrix not set to true" );
                   fi;
               fi;
             end,
@@ -2154,7 +2154,7 @@ InstallGlobalFunction( CreateHomalgRing,
         matrix_type := ValueGlobal( "TheTypeHomalgInternalMatrix" ); ## will be defined later in HomalgMatrix.gi
         type := TheTypeHomalgInternalRing;
     else
-        Error( "the types of the ring and matrices were not specified\n" );
+        Error( "the types of the ring and matrices were not specified" );
     fi;
     
     ## Objectify:
@@ -2302,7 +2302,7 @@ InstallGlobalFunction( HomalgRingOfIntegers,
             return R / rel;
         fi;
     else
-        Error( "the first argument must be an integer\n" );
+        Error( "the first argument must be an integer" );
     fi;
     
     SetIsResidueClassRingOfTheIntegers( R, true );
@@ -2354,7 +2354,7 @@ InstallMethod( ParseListOfIndeterminates,
         return [ ];
     fi;
     
-    err := function( ) Error( "a list of variable strings or range strings is expected\n" ); end;
+    err := function( ) Error( "a list of variable strings or range strings is expected" ); end;
     
     if ForAll( _indets, IsRingElement and HasName ) then
         return ParseListOfIndeterminates( List( _indets, Name ) );
@@ -2432,7 +2432,7 @@ InstallGlobalFunction( _PrepareInputForPolynomialRing,
     local var, nr_var, properties, r, var_of_base_ring, param;
     
     if HasRingRelations( R ) then
-        Error( "polynomial rings over homalg residue class rings are not supported yet\nUse the generic residue class ring constructor '/' provided by homalg after defining the ambient ring\nfor help type: ?homalg: constructor for residue class rings\n" );
+        Error( "polynomial rings over homalg residue class rings are not supported yet\nUse the generic residue class ring constructor '/' provided by homalg after defining the ambient ring\nfor help type: ?homalg: constructor for residue class rings" );
     fi;
     
     ## get the new indeterminates for the ring and save them in var
@@ -2441,11 +2441,11 @@ InstallGlobalFunction( _PrepareInputForPolynomialRing,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         var := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     if not IsDuplicateFree( var ) then
-        Error( "your list of indeterminates is not duplicate free: ", var, "\n" );
+        Error( "your list of indeterminates is not duplicate free: ", var );
     fi;
     
     nr_var := Length( var );
@@ -2465,7 +2465,7 @@ InstallGlobalFunction( _PrepareInputForPolynomialRing,
         var_of_base_ring := IndeterminatesOfPolynomialRing( R );
         var_of_base_ring := List( var_of_base_ring, Name );
         if Intersection2( var_of_base_ring, var ) <> [ ] then
-            Error( "the following indeterminates are already elements of the base ring: ", Intersection2( var_of_base_ring, var ), "\n" );
+            Error( "the following indeterminates are already elements of the base ring: ", Intersection2( var_of_base_ring, var ) );
         fi;
     else
         r := R;
@@ -2494,7 +2494,7 @@ InstallMethod( PolynomialRing,
     Error( "given coefficients rings R = ", StringView( R ), " and list of indeterminates = ", indets, ", ",
            "but only univariate polynomial rings over internal homalg fields are supported, ",
            "for multivariate polynomial rings or more general coefficients rings R ",
-           "construct the coefficients ring in an external CAS which support the desired construction\n" );
+           "construct the coefficients ring in an external CAS which support the desired construction" );
     
 end );
 
@@ -2853,7 +2853,7 @@ InstallGlobalFunction( HomalgRingElement,
     if HasRingElementConstructor( R ) then
         return CallFuncList( RingElementConstructor( R ), arg );
     elif not IsHomalgInternalRingRep( R ) then
-        Error( "the non-internal homalg ring must contain a ring element constructor as the attribute RingElementConstructor\n" );
+        Error( "the non-internal homalg ring must contain a ring element constructor as the attribute RingElementConstructor" );
     elif IsString( arg[1] ) then
         return One( R ) * EvalString( arg[1] );
     fi;
@@ -2986,13 +2986,13 @@ InstallMethod( Homogenization,
     
     
     if not IsSubset( indS, indR ) then
-        Error( "the indeterminates of the second argument do not contain the indeterminates of the ring underlying the given ring element\n" );
+        Error( "the indeterminates of the second argument do not contain the indeterminates of the ring underlying the given ring element" );
     fi;
     
     z := Difference( indS, indR );
     
     if Length( z ) <> 1 then
-        Error( "the indeterminates of the second argument are not exactly one more than the indeterminates of the ring underlying the given ring element\n" );
+        Error( "the indeterminates of the second argument are not exactly one more than the indeterminates of the ring underlying the given ring element" );
     fi;
     
     z := Filtered( indetsS, a -> String( a ) = z[1] )[1];

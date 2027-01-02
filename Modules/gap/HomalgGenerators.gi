@@ -350,7 +350,7 @@ InstallMethod( UnionOfRelations,
     elif IsHomalgGeneratorsOfRightModule( gen ) and IsHomalgRelationsOfRightModule( rel ) then
         gen_new := HomalgGeneratorsForRightModule( gen_new, hull );
     else
-        Error( "the set of generators and the set of relations must either be both left or both right\n" );
+        Error( "the set of generators and the set of relations must either be both left or both right" );
     fi;
     
     if HasProcedureToReadjustGenerators( gen ) then
@@ -549,7 +549,7 @@ InstallMethod( \*,
     elif IsFunction( TI ) then
         generators := NewHomalgGenerators( TI( generators ), gen ); ## the hull relations remain unchanged :)
     else
-        Error( "unknown type of transition operation\n" );
+        Error( "unknown type of transition operation" );
     fi;
     
     return generators;
@@ -566,7 +566,7 @@ InstallMethod( \*,
     
     if not ( IsHomalgGeneratorsOfLeftModule( gen1 ) and IsHomalgGeneratorsOfLeftModule( gen2 ) )
        and not ( IsHomalgGeneratorsOfRightModule( gen1 ) and IsHomalgGeneratorsOfRightModule( gen2 ) ) then
-        Error( "the two sets of generators must either be both left or both right\n" );
+        Error( "the two sets of generators must either be both left or both right" );
     fi;
     
     gen := MatrixOfGenerators( gen1 ) * gen2;
@@ -602,12 +602,12 @@ InstallMethod( \*,
     if IsHomalgMatrix( rel_mat ) then
         if IsHomalgRelationsOfLeftModule( rel ) then
             if IsHomalgGeneratorsOfRightModule( gen ) then
-                Error( "the set of generators and the set of relations must either be both left or both right\n" );
+                Error( "the set of generators and the set of relations must either be both left or both right" );
             fi;
             return HomalgRelationsForLeftModule( rel_mat * gen_mat );
         else
             if IsHomalgGeneratorsOfLeftModule( gen ) then
-                Error( "the set of generators and the set of relations must either be both left or both right\n" );
+                Error( "the set of generators and the set of relations must either be both left or both right" );
             fi;
             return HomalgRelationsForRightModule( gen_mat * rel_mat );
         fi;
@@ -618,7 +618,7 @@ InstallMethod( \*,
             return HomalgRelationsForRightModule( rel_mat( gen_mat ) );
         fi;
     else
-        Error( "unknown type of transition operation\n" );
+        Error( "unknown type of transition operation" );
     fi;
     
 end );
@@ -649,7 +649,7 @@ InstallGlobalFunction( HomalgGeneratorsForLeftModule,
     elif IsBound( R ) then
         generators := HomalgMatrix( arg[1], R );
     else
-        Error( "if the first argument isn't of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing\n" );
+        Error( "if the first argument isn't of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing" );
     fi;
     
     if not IsBound( R ) then
@@ -659,7 +659,7 @@ InstallGlobalFunction( HomalgGeneratorsForLeftModule,
     for ar in arg{ [ 2 .. nargs ] } do
         if IsHomalgRelations( ar ) then
             if not IsHomalgRelationsOfLeftModule( ar ) then
-                Error( "the set of relations of the hull module of the generators is not a set of relations of a left module\n" );
+                Error( "the set of relations of the hull module of the generators is not a set of relations of a left module" );
             fi;
             relations_of_hullmodule := ar;
             break;
@@ -674,7 +674,7 @@ InstallGlobalFunction( HomalgGeneratorsForLeftModule,
                 relations_of_hullmodule := HomalgRelationsForLeftModule( ar, R );
                 break;
             else
-                Error( "if more than two arguments are provided and the second argument is neither of type IsHomalgRelations nor of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing\n" );
+                Error( "if more than two arguments are provided and the second argument is neither of type IsHomalgRelations nor of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing" );
             fi;
         fi;
     od;
@@ -714,7 +714,7 @@ InstallGlobalFunction( HomalgGeneratorsForRightModule,
     elif IsBound( R ) then
         generators := HomalgMatrix( arg[1], R );
     else
-        Error( "if the first argument isn't of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing\n" );
+        Error( "if the first argument isn't of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing" );
     fi;
     
     if not IsBound( R ) then
@@ -724,7 +724,7 @@ InstallGlobalFunction( HomalgGeneratorsForRightModule,
     for ar in arg{ [ 2 .. nargs ] } do
         if IsHomalgRelations( ar ) then
             if not IsHomalgRelationsOfRightModule( ar ) then
-                Error( "the set of relations of the hull module of the generators is not a set of relations of a right module\n" );
+                Error( "the set of relations of the hull module of the generators is not a set of relations of a right module" );
             fi;
             relations_of_hullmodule := ar;
             break;
@@ -739,7 +739,7 @@ InstallGlobalFunction( HomalgGeneratorsForRightModule,
                 relations_of_hullmodule := HomalgRelationsForRightModule( ar, R );
                 break;
             else
-                Error( "if more than two arguments are provided and the second argument is neither of type IsHomalgRelations nor of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing\n" );
+                Error( "if more than two arguments are provided and the second argument is neither of type IsHomalgRelations nor of type IsHomalgMatrix, then the last argument must be of type IsHomalgRing" );
             fi;
         fi;
     od;

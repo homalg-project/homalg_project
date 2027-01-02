@@ -21,7 +21,7 @@ InstallMethod( AddTotalEmbeddingsToCollapsedToZeroSpectralSequence,
     ## if the highest sheet is not stable issue an error
     if not ( HasIsStableSheet( E_infinity ) and IsStableSheet( E_infinity ) ) and
        not ( IsBound( E_infinity!.stability_table ) and IsStableSheet( E_infinity ) ) then
-        Error( "the highest sheet doesn't seem to be stable\n" );
+        Error( "the highest sheet doesn't seem to be stable" );
     fi;
     
     #=====# begin of the core procedure #=====#
@@ -100,7 +100,7 @@ InstallMethod( AddTotalEmbeddingsToSpectralSequence,
     ## if the highest sheet is not stable issue an error
     if not ( HasIsStableSheet( E_infinity ) and IsStableSheet( E_infinity ) ) and
        not ( IsBound( E_infinity!.stability_table ) and IsStableSheet( E_infinity ) ) then
-        Error( "the highest sheet doesn't seem to be stable\n" );
+        Error( "the highest sheet doesn't seem to be stable" );
     fi;
     
     #=====# begin of the core procedure #=====#
@@ -680,7 +680,7 @@ InstallMethod( EnrichAssociatedFirstGrothendieckSpectralSequence,
     BC := TransposedBicomplex( UnderlyingBicomplex( II_E ) );
     
     if IsTransposedWRTTheAssociatedComplex( BC ) then
-        Error( "this doesn't seem like a second spectral sequence; it is probably a first spectral sequence\n" );
+        Error( "this doesn't seem like a second spectral sequence; it is probably a first spectral sequence" );
     fi;
     
     ## the natural embeddings of H( (FG)( P ) ) into (FG)( P )

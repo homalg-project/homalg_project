@@ -96,7 +96,7 @@ InstallMethod( DegreeOfRingElementFunction,
     RP := homalgTable( R );
     
     if not IsIdenticalObj( HomalgRing( weights ), HomalgRing( R ) ) then
-        Error( "the matrix of weights is defined over a different ring\n" );
+        Error( "the matrix of weights is defined over a different ring" );
     fi;
     
     return r -> RP!.MultiWeightedDegreeOfRingElement( r, weights, R );
@@ -675,7 +675,7 @@ InstallMethod( PolynomialsWithoutRelativeIndeterminates,
     local R, B, base, var, S, weights, M_sub;
     
     if not NumberColumns( M ) = 1 then
-        Error( "the number of columns must be one\n" );
+        Error( "the number of columns must be one" );
     fi;
     
     ## k[b][x1,x2]
@@ -719,7 +719,7 @@ InstallMethod( PolynomialsWithoutRelativeIndeterminates,
     local S, B;
     
     if not NumberColumns( M ) = 1 then
-        Error( "the number of columns must be one\n" );
+        Error( "the number of columns must be one" );
     fi;
     
     S := HomalgRing( M );

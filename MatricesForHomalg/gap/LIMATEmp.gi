@@ -102,11 +102,11 @@ InstallMethod( UnionOfRowsOp,
     fi;
     
     if not ForAll( L, x -> IsIdenticalObj( HomalgRing( x ), R ) ) then
-        Error( "the matrices are not defined over identically the same ring\n" );
+        Error( "the matrices are not defined over identically the same ring" );
     fi;
     
     if not ForAll( L, x -> NumberColumns( x ) = c ) then
-        Error( "the matrices are not stackable, since they do not all have the same number of columns\n" );
+        Error( "the matrices are not stackable, since they do not all have the same number of columns" );
     fi;
     
     filtered_L := Filtered( L, x -> not IsEmptyMatrix( x ) );
@@ -165,11 +165,11 @@ InstallMethod( UnionOfColumnsOp,
     fi;
     
     if not ForAll( L, x -> IsIdenticalObj( HomalgRing( x ), R ) ) then
-        Error( "the matrices are not defined over identically the same ring\n" );
+        Error( "the matrices are not defined over identically the same ring" );
     fi;
     
     if not ForAll( L, x -> NumberRows( x ) = r ) then
-        Error( "the matrices are not augmentable, since they do not all have the same number of rows\n" );
+        Error( "the matrices are not augmentable, since they do not all have the same number of rows" );
     fi;
     
     filtered_L := Filtered( L, x -> not IsEmptyMatrix( x ) );
@@ -456,7 +456,7 @@ InstallMethod( LeftInverse,
         return HomalgZeroMatrix( 0, NumberRows( M ), HomalgRing( M ) );
         
     else
-        Error( "a zero matrix with positive number of columns has no left inverse!\n" );
+        Error( "a zero matrix with positive number of columns has no left inverse!" );
     fi;
     
 end );
@@ -475,7 +475,7 @@ InstallMethod( RightInverse,
         return HomalgZeroMatrix( NumberColumns( M ), 0, HomalgRing( M ) );
         
     else
-        Error( "a zero matrix with positive number of rows has no left inverse!\n" );
+        Error( "a zero matrix with positive number of rows has no left inverse!" );
     fi;
     
 end );

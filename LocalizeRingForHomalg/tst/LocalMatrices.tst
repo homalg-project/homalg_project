@@ -39,7 +39,6 @@ gap> entries( M );
 [ [ "0", "7/15" ], [ "0", "0" ] ]
 gap> CreateHomalgMatrixFromList( [ ], R );
 Error, the given list of matrix entries is empty
-
 gap> CreateHomalgMatrixFromList( [ ], 0, 3, R ) = HomalgZeroMatrix( 0, 3, R );
 true
 gap> CreateHomalgMatrixFromList( [ ], 2, 3, R ) = HomalgZeroMatrix( 2, 3, R );

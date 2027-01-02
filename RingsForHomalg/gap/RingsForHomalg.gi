@@ -97,17 +97,17 @@ InstallGlobalFunction( _PrepareInputForRingOfDerivations,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         der := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     nr_der := Length( der );
     
     if nr_var <> nr_der then
-        Error( "the number of indeterminates of the given polynomial ring is not equal to the number of specified derivations\n" );
+        Error( "the number of indeterminates of the given polynomial ring is not equal to the number of specified derivations" );
     fi;
     
     if Intersection2( der, var ) <> [ ] then
-        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( der, var ), "\n" );
+        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( der, var ) );
     fi;
     
     if HasIndeterminatesOfPolynomialRing( R ) then
@@ -156,7 +156,7 @@ InstallGlobalFunction( _PrepareInputForExteriorRing,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         anti := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     ## get the new commuting variables for the ring and save them in comm
@@ -172,11 +172,11 @@ InstallGlobalFunction( _PrepareInputForExteriorRing,
     nr_comm := Length( comm );
     
     if nr_var <> nr_anti + nr_comm then
-        Error( "number of indeterminates of the given ring does not equal the number of the new anti commuting and old commuting variables\n" );
+        Error( "number of indeterminates of the given ring does not equal the number of the new anti commuting and old commuting variables" );
     fi;
     
     if Intersection2( anti, var ) <> [ ] then
-        Error( "the following indeterminate(s) are already elements of the base ring: ", Intersection2( anti, var ), "\n" );
+        Error( "the following indeterminate(s) are already elements of the base ring: ", Intersection2( anti, var ) );
     fi;
     
     if HasIndeterminatesOfPolynomialRing( R ) then
@@ -220,17 +220,17 @@ InstallGlobalFunction( _PrepareInputForShiftAlgebra,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         shift := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     nr_shift := Length( shift );
     
     if nr_var <> nr_shift then
-        Error( "the number of indeterminates of the given polynomial ring is not equal to the number of specified shifts\n" );
+        Error( "the number of indeterminates of the given polynomial ring is not equal to the number of specified shifts" );
     fi;
     
     if Intersection2( shift, var ) <> [ ] then
-        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( shift, var ), "\n" );
+        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( shift, var ) );
     fi;
     
     if HasIndeterminatesOfPolynomialRing( R ) then
@@ -283,17 +283,17 @@ InstallGlobalFunction( _PrepareInputForPseudoDoubleShiftAlgebra,
     elif indets <> [ ] and ForAll( indets, i -> IsString( i ) and i <> "" ) then
         shift := indets;
     else
-        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument\n" );
+        Error( "either a non-empty list of indeterminates or a comma separated string of them must be provided as the second argument" );
     fi;
     
     nr_shift := Length( shift );
     
     if nr_var <> 1/2 * nr_shift then
-        Error( "the number of indeterminates of the given polynomial ring is not half the number of specified shifts\n" );
+        Error( "the number of indeterminates of the given polynomial ring is not half the number of specified shifts" );
     fi;
     
     if Intersection2( shift, var ) <> [ ] then
-        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( shift, var ), "\n" );
+        Error( "the following indeterminate(s) are already elements of the polynomial ring: ", Intersection2( shift, var ) );
     fi;
     
     if HasIndeterminatesOfPolynomialRing( R ) then

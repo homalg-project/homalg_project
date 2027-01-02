@@ -26,7 +26,7 @@ InstallGlobalFunction( ReducedBasisOfModule, ### defines: ReducedBasisOfModule (
     fi;
     
     if not ( nargs > 0 and IsRelationsOfFinitelyPresentedModuleRep( arg[1] ) ) then
-        Error( "the first argument must be a module or a set of relations\n" );
+        Error( "the first argument must be a module or a set of relations" );
     fi;
     
     ## M is a set of relations (of a module)
@@ -139,12 +139,12 @@ InstallMethod( CheckIfTheyLieInTheSameCategory,
     
     if AssertionLevel( ) >= HOMALG.AssertionLevel_CheckIfTheyLieInTheSameCategory then
         if not IsIdenticalObj( HomalgRing( M ), HomalgRing( N ) ) then
-            Error( "the rings of the two modules/submodules/maps are not identical\n" );
+            Error( "the rings of the two modules/submodules/maps are not identical" );
         elif not ( ( IsHomalgLeftObjectOrMorphismOfLeftObjects( M ) and
                 IsHomalgLeftObjectOrMorphismOfLeftObjects( N ) ) or
                 ( IsHomalgRightObjectOrMorphismOfRightObjects( M ) and
                   IsHomalgRightObjectOrMorphismOfRightObjects( N ) ) ) then
-            Error( "the two modules/submodules/maps must either be both left or both right modules/submodules/maps\n" );
+            Error( "the two modules/submodules/maps must either be both left or both right modules/submodules/maps" );
         fi;
     fi;
     
@@ -216,7 +216,7 @@ InstallMethod( \/,
   function( R, J )
     
     if not IsIdenticalObj( HomalgRing( J ), R ) then
-        Error( "the given ring and the ring of the ideal are not identical\n" );
+        Error( "the given ring and the ring of the ideal are not identical" );
     fi;
     
     return ResidueClassRing( J );
@@ -464,7 +464,7 @@ InstallMethod( SyzygiesObjectEpi,
     local d, mu, epi, mat;
     
     if q < 0 then
-        Error( "a negative integer does not make sense\n" );
+        Error( "a negative integer does not make sense" );
     elif q = 0 then
         return CokernelEpi( FirstMorphismOfResolution( M ) );
     fi;
@@ -537,7 +537,7 @@ InstallMethod( MinimalParametrization,
         
         ## Resolution didn't succeed to set the rank
         if not HasRankOfObject( M ) then
-            Error( "Unable to figure out the rank\n" );
+            Error( "Unable to figure out the rank" );
         fi;
         
     fi;
@@ -772,7 +772,7 @@ InstallOtherMethod( SubobjectQuotient,
     M := SuperObject( J );
     
     if not IsIdenticalObj( M, SuperObject( K ) ) then
-        Error( "the super objects must coincide\n" );
+        Error( "the super objects must coincide" );
     fi;
     
     R := HomalgRing( M );
@@ -1656,9 +1656,9 @@ InstallMethod( FittingIdeal,
     R := HomalgRing( M );
     
     if not HasIsCommutative( R ) then
-        Error( "the ring is not known to be commutative\n" );
+        Error( "the ring is not known to be commutative" );
     elif not IsCommutative( R ) then
-        Error( "the ring is not commutative\n" );
+        Error( "the ring is not commutative" );
     fi;
     
     n := NrGenerators( M );
@@ -1783,13 +1783,13 @@ InstallMethod( IdealOfRationalPoints,
     c := Characteristic( F );
     
     if not IsPrime( c ) then
-        Error( "the characteristic of the given field ", F, " is not prime\n" );
+        Error( "the characteristic of the given field ", F, " is not prime" );
     fi;
     
     d := DegreeOverPrimeField( F );
     
     if not d in Integers then
-        Error( "the given field ", F, " is not finite\n" );
+        Error( "the given field ", F, " is not finite" );
     fi;
     
     R := HomalgRing( I );

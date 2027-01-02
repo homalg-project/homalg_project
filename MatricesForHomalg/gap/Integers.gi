@@ -111,7 +111,7 @@ InstallMethod( CreateHomalgTable,
                    local R, fac;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -130,7 +130,7 @@ InstallMethod( CreateHomalgTable,
                    local R, fac;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only primary decomposition of one-column matrices is supported\n" );
+                       Error( "only primary decomposition of one-column matrices is supported" );
                    fi;
                    
                    R := HomalgRing( mat );
@@ -149,7 +149,7 @@ InstallMethod( CreateHomalgTable,
                    local rad;
                    
                    if not NumberColumns( mat ) = 1 then
-                       Error( "only radical of one-column matrices is supported\n" );
+                       Error( "only radical of one-column matrices is supported" );
                    fi;
                    
                    ## an empty matrix is excluded by the high-level procedure
