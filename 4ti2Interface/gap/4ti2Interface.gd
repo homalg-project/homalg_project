@@ -88,7 +88,11 @@ DeclareGlobalFunction( "4ti2Interface_hilbert_equalities_in_positive_orthant" );
 #! @Description
 #!  This function produces the hilbert basis of the cone C given by
 #!  the equations <A>A</A>x = 0 and the inequations <A>B</A>x >= 0.
-#!  For the second function x>=0 is assumed.
+#!  If C contains a line, the generators of its largest linear subspace
+#!  are not returned.
+#!  Despite its name, the second function does not assume x >= 0, but is
+#!  identical to the first one. To assume x >= 0, append the rows of the
+#!  identity matrix to <A>B</A>.
 #! @Returns a list of vectors
 #! @Arguments A, B
 #! @Group for equalities and inequalities
@@ -134,16 +138,22 @@ DeclareGlobalFunction( "4ti2Interface_zsolve_equalities_and_inequalities_in_posi
 
 #! @Description
 #!  This calls the function graver with the equalities <A>eqs</A> = 0.
-#!  It outputs one list containing the
-#!  graver basis of the system.
-#!  the optional argument <A>signs</A> is used like in zsolve.
+#!  The optional argument <A>signs</A> must be a list with one entry for each
+#!  variable: 1 if the variable must be >= 0, -1 if it must be &lt;= 0, 2 if both
+#!  signs are allowed, and 0 if the sign is ignored. Default is all zero.
+#!  If all entries are 2, the output is the graver basis of the system. Of two
+#!  vectors v and -v which both belong to it, only one is listed.
+#!  If all entries are 0, the output is only a basis of the lattice of all integer
+#!  solutions.
 #! @Arguments eqs[,signs]
 #! @Returns a matrix
 #! @Group graver
 DeclareGlobalFunction( "4ti2Interface_graver_equalities" );
 
 #! @Description
-#!  The second command assumes <M>x_i \geq 0</M>.
+#!  Despite its name, the second command does not assume <M>x_i \geq 0</M>, but
+#!  returns the whole graver basis, as the first one does if all signs are 2.
+#!  To assume <M>x_i \geq 0</M>, call the first one with all signs 1.
 #! @Arguments eqs
 #! @Group graver
 DeclareGlobalFunction( "4ti2Interface_graver_equalities_in_positive_orthant" );
