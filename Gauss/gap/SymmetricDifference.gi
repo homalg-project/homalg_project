@@ -11,10 +11,9 @@ InstallGlobalFunction( SYMMETRIC_DIFFERENCE_OF_ORDERED_SETS_OF_SMALL_INTEGERS,
   function( a, b )
     local length_a, length_b, a_run, b_run, complete_run, result, a_current, b_current;
     
-    if a = [] then
-        return b;
-    elif b = [] then
-        return a;
+    # callers modify the result, so it must be a new list
+    if a = [] or b = [] then
+        return Concatenation( a, b );
     fi;
     
     length_a := Length( a );
