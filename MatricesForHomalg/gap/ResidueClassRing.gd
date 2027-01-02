@@ -15,7 +15,8 @@
 ##    <Prop Arg="A" Name="IsReducedModuloRingRelations"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a matrix over a residue class ring, and its entries are reduced modulo the ring relations.
+##      This is known for the matrices returned by <C>DecideZero( </C><A>A</A><C> )</C>.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>

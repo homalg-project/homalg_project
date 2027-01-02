@@ -48,7 +48,11 @@ DeclareOperation( "SetIsMutableMatrix",
 ##    <Filt Arg="A" Name="IsInitialMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a zero matrix which is not yet evaluated, and whose entries are meant to be assigned.
+##      It is not marked as <C>IsZero</C>, as this would become wrong with the first assignment.<P/>
+##      The filter is set by <Ref Func="HomalgInitialMatrix" Label="constructor for initial matrices filled with zeros"/>.
+##      It is reset when <A>A</A> is evaluated, e.g., by reading or assigning an entry or by displaying <A>A</A>.
+##      Over a residue class ring this already happens during the construction.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -61,7 +65,10 @@ DeclareFilter( "IsInitialMatrix",
 ##    <Filt Arg="A" Name="IsInitialIdentityMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is an identity matrix which is not yet evaluated, and whose entries are meant to be assigned.
+##      It is not marked as <C>IsOne</C>, as this would become wrong with the first assignment.<P/>
+##      The filter is set by <Ref Func="HomalgInitialIdentityMatrix" Label="constructor for initial quadratic matrices with ones on the diagonal"/>
+##      and reset in the same way as <Ref Filt="IsInitialMatrix"/>.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -74,7 +81,13 @@ DeclareFilter( "IsInitialIdentityMatrix",
 ##    <Filt Arg="A" Name="IsVoidMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> has no entries and cannot be evaluated; even its dimensions may be unknown.
+##      Such a matrix is created by <Ref Func="HomalgVoidMatrix" Label="constructor for void matrices"/>
+##      and passed to an operation which stores a second result in it, e.g., the argument <A>T</A> of
+##      <Ref Oper="BasisOfRowsCoeff" Label="for matrices"/> or
+##      <Ref Oper="DecideZeroRowsEffectively" Label="for pairs of matrices"/>.<P/>
+##      The operation which fills the matrix must reset the filter explicitly, using
+##      <C>ResetFilterObj( </C><A>A</A><C>, IsVoidMatrix )</C>. Setting <C>Eval</C> does not reset it.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -126,7 +139,7 @@ DeclareFilter( "IsVoidMatrix",
 ##    <Prop Arg="A" Name="IsPermutationMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a square matrix with exactly one 1 in each row and in each column, and zeros elsewhere.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -152,7 +165,7 @@ DeclareProperty( "IsSpecialSubidentityMatrix",
 ##    <Prop Arg="A" Name="IsSubidentityMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a permutation matrix from which some rows or some columns (but not both) were deleted.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -165,7 +178,7 @@ DeclareProperty( "IsSubidentityMatrix",
 ##    <Prop Arg="A" Name="IsLeftRegular"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      The rows of <A>A</A> are left linearly independent, i.e., <M>X <A>A</A> = 0</M> implies <M>X = 0</M>.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -178,7 +191,7 @@ DeclareProperty( "IsLeftRegular",
 ##    <Prop Arg="A" Name="IsRightRegular"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      The columns of <A>A</A> are right linearly independent, i.e., <M><A>A</A> X = 0</M> implies <M>X = 0</M>.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -191,7 +204,8 @@ DeclareProperty( "IsRightRegular",
 ##    <Prop Arg="A" Name="IsInvertibleMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> has a left inverse and a right inverse.
+##      (&see; <Ref Prop="IsLeftInvertibleMatrix"/> and <Ref Prop="IsRightInvertibleMatrix"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -204,7 +218,8 @@ DeclareProperty( "IsInvertibleMatrix",
 ##    <Prop Arg="A" Name="IsLeftInvertibleMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      There is a matrix <M>X</M> such that <M>X <A>A</A></M> is an identity matrix.
+##      (&see; <Ref Attr="LeftInverse"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -217,7 +232,8 @@ DeclareProperty( "IsLeftInvertibleMatrix",
 ##    <Prop Arg="A" Name="IsRightInvertibleMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      There is a matrix <M>X</M> such that <M><A>A</A> X</M> is an identity matrix.
+##      (&see; <Ref Attr="RightInverse"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -230,7 +246,7 @@ DeclareProperty( "IsRightInvertibleMatrix",
 ##    <Prop Arg="A" Name="IsEmptyMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> has no rows or no columns.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -261,7 +277,7 @@ fi;
 ##    <Prop Arg="A" Name="IsScalarMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a multiple of an identity matrix.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -274,7 +290,7 @@ DeclareProperty( "IsScalarMatrix",
 ##    <Prop Arg="A" Name="IsUpperTriangularMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      All entries of <A>A</A> below the diagonal are zero. <A>A</A> need not be square.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -289,7 +305,7 @@ fi;
 ##    <Prop Arg="A" Name="IsLowerTriangularMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      All entries of <A>A</A> above the diagonal are zero. <A>A</A> need not be square.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -304,7 +320,7 @@ fi;
 ##    <Prop Arg="A" Name="IsStrictUpperTriangularMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      All entries of <A>A</A> on and below the diagonal are zero. <A>A</A> need not be square.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -317,7 +333,7 @@ DeclareProperty( "IsStrictUpperTriangularMatrix",
 ##    <Prop Arg="A" Name="IsStrictLowerTriangularMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      All entries of <A>A</A> on and above the diagonal are zero. <A>A</A> need not be square.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -330,7 +346,7 @@ DeclareProperty( "IsStrictLowerTriangularMatrix",
 ##    <Prop Arg="A" Name="IsUpperStairCaseMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is in row echelon form.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -343,7 +359,7 @@ DeclareProperty( "IsUpperStairCaseMatrix",
 ##    <Prop Arg="A" Name="IsLowerStairCaseMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is in column echelon form, i.e., the transposed matrix is in row echelon form.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -356,7 +372,8 @@ DeclareProperty( "IsLowerStairCaseMatrix",
 ##    <Prop Arg="A" Name="IsTriangularMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is an upper or a lower triangular matrix.
+##      (&see; <Ref Prop="IsUpperTriangularMatrix"/> and <Ref Prop="IsLowerTriangularMatrix"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -369,7 +386,8 @@ DeclareProperty( "IsTriangularMatrix",
 ##    <Prop Arg="A" Name="IsBasisOfRowsMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a basis of its row module as returned by
+##      <Ref Oper="BasisOfRowModule" Label="for matrices"/>, which then returns <A>A</A> itself.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -382,7 +400,8 @@ DeclareProperty( "IsBasisOfRowsMatrix",
 ##    <Prop Arg="A" Name="IsBasisOfColumnsMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a basis of its column module as returned by
+##      <Ref Oper="BasisOfColumnModule" Label="for matrices"/>, which then returns <A>A</A> itself.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -395,7 +414,8 @@ DeclareProperty( "IsBasisOfColumnsMatrix",
 ##    <Prop Arg="A" Name="IsReducedBasisOfRowsMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a reduced basis of its row module as returned by
+##      <Ref Oper="ReducedBasisOfRowModule" Label="for matrices"/>, which then returns <A>A</A> itself.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -408,7 +428,8 @@ DeclareProperty( "IsReducedBasisOfRowsMatrix",
 ##    <Prop Arg="A" Name="IsReducedBasisOfColumnsMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is a reduced basis of its column module as returned by
+##      <Ref Oper="ReducedBasisOfColumnModule" Label="for matrices"/>, which then returns <A>A</A> itself.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -421,7 +442,8 @@ DeclareProperty( "IsReducedBasisOfColumnsMatrix",
 ##    <Prop Arg="A" Name="IsUnitFree"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      No entry of <A>A</A> is a unit.
+##      (&see; <Ref Oper="GetUnitPosition" Label="for matrices"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -858,9 +880,10 @@ DeclareAttribute( "ConstantTermOfHilbertPolynomial",
 ##  <#GAPDoc Label="MatrixOfSymbols">
 ##  <ManSection>
 ##    <Attr Arg="A" Name="MatrixOfSymbols"/>
-##    <Returns>an integer</Returns>
+##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      The matrix of the symbols of the entries of <A>A</A>, over the associated graded ring of the ring of <A>A</A>.
+##      (&see; <Ref Attr="AssociatedGradedRing"/>)
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>

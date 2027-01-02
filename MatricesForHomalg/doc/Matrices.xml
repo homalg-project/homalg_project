@@ -42,6 +42,23 @@
 <Section Label="Matrices:Properties">
 <Heading>Matrices: Properties</Heading>
 
+The following properties are only known if they were set during the construction of the matrix
+or follow from other known properties:
+<Ref Prop="IsPermutationMatrix"/>,
+<Ref Prop="IsSubidentityMatrix"/>,
+<Ref Prop="IsInvertibleMatrix"/>,
+<Ref Prop="IsScalarMatrix"/>,
+<Ref Prop="IsTriangularMatrix"/>,
+<Ref Prop="IsStrictUpperTriangularMatrix"/>,
+<Ref Prop="IsStrictLowerTriangularMatrix"/>,
+<Ref Prop="IsUpperStairCaseMatrix"/>,
+<Ref Prop="IsLowerStairCaseMatrix"/>,
+<Ref Prop="IsBasisOfRowsMatrix"/>,
+<Ref Prop="IsBasisOfColumnsMatrix"/>,
+<Ref Prop="IsReducedBasisOfRowsMatrix"/>, and
+<Ref Prop="IsReducedBasisOfColumnsMatrix"/>.
+No method computes them, so test, e.g., <C>HasIsScalarMatrix( A ) and IsScalarMatrix( A )</C>.
+
 <#Include Label="IsZero:matrix">
 <#Include Label="IsOne:matrix">
 <#Include Label="IsUnitFree">
