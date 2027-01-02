@@ -1317,10 +1317,12 @@ end );
 ##  <#GAPDoc Label="UnionOfRows">
 ##  <ManSection>
 ##    <Func Arg="[R, nr_cols, ]L" Name="UnionOfRows" Label="for a homalg ring, an integer and a list of homalg matrices"/>
+##    <Func Arg="A, B, ..." Name="UnionOfRows" Label="for several homalg matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      Stack the &homalg; matrices in the list <A>L</A>. The entries of <A>L</A> must be matrices over the &homalg; ring <A>R</A> with <A>nr_cols</A> columns.
-##      If <A>L</A> is non-empty, <A>R</A> and <A>nr_cols</A> can be omitted.<P/>
+##      If <A>L</A> is non-empty, <A>R</A> and <A>nr_cols</A> can be omitted.
+##      In this case the matrices can also be given as separate arguments <A>A</A>, <A>B</A>, and so on.<P/>
 ##      
 ##      (for the installed standard method see <Ref Meth="Eval" Label="for matrices created with UnionOfRows"/>)
 ##    </Description>
@@ -1424,10 +1426,12 @@ end );
 ##  <#GAPDoc Label="UnionOfColumns">
 ##  <ManSection>
 ##    <Func Arg="[R, nr_rows, ]L" Name="UnionOfColumns" Label="for a homalg ring, an integer and a list of homalg matrices"/>
+##    <Func Arg="A, B, ..." Name="UnionOfColumns" Label="for several homalg matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      Augment the &homalg; matrices in the list <A>L</A>. The entries of <A>L</A> must be matrices over the &homalg; ring <A>R</A> with <A>nr_rows</A> rows.
-##      If <A>L</A> is non-empty, <A>R</A> and <A>nr_rows</A> can be omitted.<P/>
+##      If <A>L</A> is non-empty, <A>R</A> and <A>nr_rows</A> can be omitted.
+##      In this case the matrices can also be given as separate arguments <A>A</A>, <A>B</A>, and so on.<P/>
 ##      
 ##      (for the installed standard method see <Ref Meth="Eval" Label="for matrices created with UnionOfColumns"/>)
 ##    </Description>

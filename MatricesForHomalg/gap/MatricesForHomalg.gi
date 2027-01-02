@@ -78,7 +78,7 @@ InstallValue( HOMALG_MATRICES,
 
 ##  <#GAPDoc Label="homalgMode">
 ##  <ManSection>
-##    <Meth Arg="str[, str2]" Name="homalgMode"/>
+##    <Meth Arg="[str[, str2]]" Name="homalgMode"/>
 ##    <Description>
 ##      This function sets different modes which influence how much of the basic matrix operations and
 ##      the logical matrix methods become visible (&see; Appendices <Ref Chap="Basic_Operations"/>, <Ref Chap="Logic"/>).
