@@ -3418,11 +3418,20 @@ end );
 
 ##  <#GAPDoc Label="HomalgDiagonalMatrix">
 ##  <ManSection>
-##    <Func Arg="diag, R" Name="HomalgDiagonalMatrix" Label="constructor for diagonal matrices"/>
+##    <Func Arg="diag[, m[, n]][, R]" Name="HomalgDiagonalMatrix" Label="constructor for diagonal matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
-##      An immutable unevaluated diagonal &homalg; matrix over the &homalg; ring <A>R</A>. The diagonal
-##      consists of the entries of the list <A>diag</A>.
+##      An immutable unevaluated diagonal <M><A>m</A> \times <A>n</A></M> &homalg; matrix over the &homalg; ring <A>R</A>.
+##      The diagonal consists of the entries of the list <A>diag</A> of ring elements. A single ring element <A>diag</A>
+##      is treated like a list of length one. For a list of matrices use
+##      <Ref Meth="DiagMat" Label="for a homalg ring and a list of homalg matrices"/> instead.
+##      <P/>
+##      Both <A>m</A> and <A>n</A> default to the length of <A>diag</A>. If they are larger then the matrix
+##      is filled up with zeros, if they are smaller then the surplus entries of <A>diag</A> are ignored.
+##      <P/>
+##      The ring <A>R</A> can be omitted if the first entry of <A>diag</A> is a &homalg; ring element, i.e.,
+##      if it knows its ring. This is not the case for elements of an internal ring like
+##      <C>HomalgRingOfIntegers( )</C>, which are ordinary &GAP; objects.
 ##      <Example><![CDATA[
 ##  gap> zz := HomalgRingOfIntegers( );
 ##  Z
@@ -3434,6 +3443,9 @@ end );
 ##    [  0,  0,  3 ] ]
 ##  gap> d;
 ##  <A diagonal 3 x 3 matrix over an internal ring>
+##  gap> Display( HomalgDiagonalMatrix( [ 1, 2 ], 2, 3, zz ) );
+##  [ [  1,  0,  0 ],
+##    [  0,  2,  0 ] ]
 ##  ]]></Example>
 ##    </Description>
 ##  </ManSection>
@@ -3441,7 +3453,7 @@ end );
 ##
 InstallGlobalFunction( HomalgDiagonalMatrix,
   function( arg ) ## the diagonal matrix
-    local nargs, R, diag, d, M;
+    local nargs, R, dims, is_entry, diag, d, m, n, M;
     
     nargs := Length( arg );
     
@@ -3451,48 +3463,64 @@ InstallGlobalFunction( HomalgDiagonalMatrix,
     
     if IsHomalgRing( arg[nargs] ) then
         R := arg[nargs];
+        dims := arg{[ 2 .. nargs - 1 ]};
+    else
+        dims := arg{[ 2 .. nargs ]};
     fi;
     
-    if IsRingElement( arg[1] ) then
+    ## GAP considers matrices as ring elements, too
+    is_entry := a -> IsRingElement( a ) and not IsMatrixOrMatrixObj( a );
+    
+    if is_entry( arg[1] ) then
         diag := [ arg[1] ];
-    elif ForAll( arg[1], IsRingElement ) then
+    elif IsDenseList( arg[1] ) and ForAll( arg[1], is_entry ) then
         diag := arg[1];
+    else
+        Error( "the first argument must be a ring element or a list of ring elements" );
     fi;
     
-    if not IsBound( R ) and IsBound( diag ) and diag <> [ ] and IsHomalgRingElement( diag[1] ) then
+    if not IsBound( R ) and diag <> [ ] and IsHomalgRingElement( diag[1] ) then
         R := HomalgRing( diag[1] );
     fi;
     
-    if not IsBound( diag ) then
-        return CallFuncList( DiagMat, arg );
-    elif not IsBound( R ) then
+    if not IsBound( R ) then
         Error( "no homalg ring provided\n" );
     fi;
     
+    if Length( dims ) > 2 or not ForAll( dims, n -> IsInt( n ) and n >= 0 ) then
+        Error( "the dimensions must be at most two nonnegative integers" );
+    fi;
+    
+    d := Length( diag );
+    m := d;
+    n := d;
+    
+    if Length( dims ) > 0 then
+        m := dims[1];
+    fi;
+    
+    if Length( dims ) > 1 then
+        n := dims[2];
+    fi;
+    
     if diag = [ ] then
-        return HomalgZeroMatrix( 0, 0, R );
+        return HomalgZeroMatrix( m, n, R );
     fi;
     
     diag := List( diag, a -> HomalgMatrix( [ a ], 1, 1, R ) ); ## a listlist would screw Singular
     
     M := DiagMat( diag );
     
-    d := Length( diag );
-    
-    if nargs > 1 and IsInt( arg[2] ) then
-        if arg[2] > d then
-            M := UnionOfRows( M, HomalgZeroMatrix( arg[2] - d, d, R ) );
-        elif arg[2] < d then
-            M := CertainRows( M, [ 1 .. arg[2] ] );
-        fi;
+    if m > d then
+        M := UnionOfRows( M, HomalgZeroMatrix( m - d, d, R ) );
+    elif m < d then
+        M := CertainRows( M, [ 1 .. m ] );
     fi;
     
-    if nargs > 2 and IsInt( arg[3] ) then
-        if arg[3] > d then
-            M := UnionOfColumns( M, HomalgZeroMatrix( NumberRows( M ), arg[3] - d, R ) );
-        elif arg[3] < d then
-            M := CertainColumns( M, [ 1 .. arg[3] ] );
-        fi;
+    if n > d then
+        M := UnionOfColumns( M, HomalgZeroMatrix( m, n - d, R ) );
+    elif n < d then
+        M := CertainColumns( M, [ 1 .. n ] );
     fi;
     
     return M;
@@ -3501,22 +3529,23 @@ end );
 
 ##  <#GAPDoc Label="HomalgScalarMatrix">
 ##  <ManSection>
-##    <Func Arg="r, n, R" Name="HomalgScalarMatrix" Label="constructor for scalar matrices"/>
+##    <Func Arg="r, n[, R]" Name="HomalgScalarMatrix" Label="constructor for scalar matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      An immutable unevaluated <M><A>n</A> \times <A>n</A></M> scalar &homalg; matrix over the &homalg; ring <A>R</A> with
-##      the ring element <A>r</A> as diagonal scalar.
+##      the ring element <A>r</A> as diagonal scalar. The ring <A>R</A> can be omitted if <A>r</A> is a &homalg; ring element
+##      (&see; <Ref Func="HomalgDiagonalMatrix" Label="constructor for diagonal matrices"/>).
 ##      <Example><![CDATA[
 ##  gap> zz := HomalgRingOfIntegers( );
 ##  Z
 ##  gap> d := HomalgScalarMatrix( 2, 3, zz );
-##  <An unevaluated scalar 3 x 3 matrix over an internal ring>
+##  <An unevaluated diagonal 3 x 3 matrix over an internal ring>
 ##  gap> Display( d );
 ##  [ [  2,  0,  0 ],
 ##    [  0,  2,  0 ],
 ##    [  0,  0,  2 ] ]
 ##  gap> d;
-##  <A scalar 3 x 3 matrix over an internal ring>
+##  <A diagonal 3 x 3 matrix over an internal ring>
 ##  ]]></Example>
 ##    </Description>
 ##  </ManSection>
@@ -3532,13 +3561,13 @@ InstallGlobalFunction( HomalgScalarMatrix,
         Error( "no arguments provided\n" );
     fi;
     
-    if IsRingElement( arg[1] ) then
+    if IsRingElement( arg[1] ) and not IsMatrixOrMatrixObj( arg[1] ) then
         r := arg[1];
     else
         Error( "the first argument must be a ring element\n" );
     fi;
     
-    if IsInt( arg[2] ) and arg[2] >= 0 then
+    if nargs > 1 and IsInt( arg[2] ) and arg[2] >= 0 then
         n := arg[2];
     else
         Error( "the second argument must be a non-negative integer\n" );
@@ -3546,6 +3575,10 @@ InstallGlobalFunction( HomalgScalarMatrix,
     
     if IsHomalgRing( arg[nargs] ) then
         R := arg[nargs];
+    fi;
+    
+    if nargs > 3 or ( nargs = 3 and not IsBound( R ) ) then
+        Error( "only a homalg ring may follow the second argument" );
     fi;
     
     if not IsBound( R ) then
