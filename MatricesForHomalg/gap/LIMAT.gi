@@ -992,7 +992,7 @@ InstallMethod( IsSpecialSubidentityMatrix,
     else
         nz := NonZeroRows( M );
         l := Length( nz );
-        if not ( l = 0  or l <> r or nz <> [ nz[1] .. nz[l] ] ) then
+        if not ( l = 0  or l <> c or nz <> [ nz[1] .. nz[l] ] ) then
             l := IsOne( CertainRows( M, nz ) );
             if l then
                 SetZeroColumns( M, [ ] );
@@ -3049,6 +3049,11 @@ InstallMethod( DecideZeroRowsEffectively,
         TryNextMethod( ); ## FIXME: this can be improved
     fi;
     
+    ## T is constructed below for an identity matrix with zero columns added
+    if NumberRows( B ) > NumberColumns( B ) then
+        TryNextMethod( );
+    fi;
+    
     nz := NonZeroColumns( B );
     
     l := Length( nz );
@@ -3191,6 +3196,11 @@ InstallMethod( DecideZeroColumnsEffectively,
     
     if HasRingRelations( R ) then
         TryNextMethod( ); ## FIXME: this can be improved
+    fi;
+    
+    ## T is constructed below for an identity matrix with zero rows added
+    if NumberRows( B ) < NumberColumns( B ) then
+        TryNextMethod( );
     fi;
     
     nz := NonZeroRows( B );
