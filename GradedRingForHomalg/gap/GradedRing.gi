@@ -839,6 +839,9 @@ InstallMethod( GradedRing,
     
     MatchPropertiesAndAttributes( R, S, LIRNG.intrinsic_properties, LIGrRNG.intrinsic_attributes );
     
+    ## not among LIRNG.intrinsic_properties
+    MatchPropertiesAndAttributes( R, S, [ "IsCommutative" ], [ ] );
+    
     S!.statistics.LinearSyzygiesGeneratorsOfRows := 0;
     S!.statistics.LinearSyzygiesGeneratorsOfColumns := 0;
     
