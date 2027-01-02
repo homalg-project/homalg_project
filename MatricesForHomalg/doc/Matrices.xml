@@ -33,6 +33,7 @@
 <#Include Label="HomalgRowVector">
 <#Include Label="HomalgColumnVector">
 <#Include Label="HomalgDiagonalMatrix">
+<#Include Label="HomalgScalarMatrix">
 <#Include Label="\*:MatrixBaseChange">
 <#Include Label="CoercedMatrix">
 <#Include Label="ConstructingFilter">
