@@ -139,7 +139,8 @@ DeclareProperty( "IsPermutationMatrix",
 ##    <Prop Arg="A" Name="IsSpecialSubidentityMatrix"/>
 ##    <Returns><C>true</C> or <C>false</C></Returns>
 ##    <Description>
-##      <A>A</A> is a &homalg; matrix.
+##      <A>A</A> is empty, or an identity matrix with zero columns added on the left or on the right,
+##      or an identity matrix with zero rows added at the top or at the bottom.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
