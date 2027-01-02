@@ -40,6 +40,18 @@ BindGlobal( "TheTypeSparseMatrixGF2",
 ##  For the multi-argument form <A>nrows</A> and <A>ncols</A> are the dimensions
 ##  of the matrix. <A>indices</A> must be a list of length <A>nrows</A> containing
 ##  lists of the column indices of the matrix in ascending order.
+##  <P/>
+##  The form with <A>entries</A> is a low-level constructor.
+##  <C><A>entries</A>[i,k]</C> is the entry in row <C>i</C> and column
+##  <C><A>indices</A>[i,k]</C>. It must be a nonzero element of <A>R</A>; for
+##  example, an integer is not an element of GF(3). This is not checked, and
+##  violations lead to errors or wrong results in later computations. If not
+##  provided, <A>R</A> is the default ring of all entries. Over GF(2) use the
+##  form without <A>entries</A>, since all nonzero entries are one.
+##  <P/>
+##  If entries may be zero, use the constructor for a &GAP; matrix, which omits
+##  them. It does not convert entries either, so multiply an integer matrix by
+##  <C>One( <A>R</A> )</C> first.
 ##
 ##  <Example><![CDATA[
 ##  gap> M := [ [ 0 , 1 ], [ 3, 0 ] ] * One( GF(2) );
@@ -62,6 +74,11 @@ BindGlobal( "TheTypeSparseMatrixGF2",
 ##  gap> Display( SN );
 ##   . 1 .
 ##   3 . 2
+##  gap> SN := SparseMatrix( [ [ 0, 1, 0 ], [ 3, 0, 2 ] ] * One( GF(3) ), GF(3) );
+##  <a 2 x 3 sparse matrix over GF(3)>
+##  gap> Display( SN );
+##   . 1 .
+##   . . 2
 ##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
@@ -97,6 +114,13 @@ InstallGlobalFunction( SparseMatrix,
     elif nargs = 4 then
         if not IsBound( ring ) then
             ring := FindRing( arg[4] );
+        fi;
+        if ring = GF(2) then
+            # the representation for GF(2) does not store entries, as all are one
+            if not ForAll( arg[4], row -> ForAll( row, IsOne ) ) then
+                Error( "over GF(2) all <entries> must be one" );
+            fi;
+            return SparseMatrix( nrows, ncols, indices );
         fi;
         return Objectify( TheTypeSparseMatrix, rec( nrows := nrows, ncols := ncols, indices := indices, entries := arg[4], ring := ring ) );
     elif nargs = 5 then
@@ -381,21 +405,11 @@ InstallMethod( PrintObj,
 InstallMethod( FindRing,
         [ IsList ],
   function( entries )
-    local found_ring, i, ring;
-    found_ring := false;
-    i := 1;
-    while found_ring = false and i <= Length( entries ) do
-        if IsBound( entries[i][1] ) then
-            ring := DefaultRing( entries[i][1] );
-            found_ring := true;
-        fi;
-        i := i + 1;
-    od;
-    if found_ring = true then
-        return ring;
-    else
+    entries := Concatenation( entries );
+    if IsEmpty( entries ) then
         return "unknown";
     fi;
+    return DefaultRing( entries );
   end
 );
 
