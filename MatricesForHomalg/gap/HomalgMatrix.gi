@@ -3008,12 +3008,26 @@ InstallGlobalFunction( HomalgMatrixWithAttributes,
     
 end );
 
+## check the dimensions passed to the constructors below
+BindGlobal( "CheckDimensionsOfHomalgMatrix",
+  function( dims )
+    
+    if Length( dims ) > 2 then
+        Error( "more than two dimensions provided" );
+    elif not ForAll( dims, n -> IsInt( n ) and n >= 0 ) then
+        Error( "the numbers of rows and columns must be nonnegative integers" );
+    fi;
+    
+end );
+
 ##  <#GAPDoc Label="HomalgZeroMatrix">
 ##  <ManSection>
-##    <Func Arg="m, n, R" Name="HomalgZeroMatrix" Label="constructor for zero matrices"/>
+##    <Func Arg="[m, [n, ]]R" Name="HomalgZeroMatrix" Label="constructor for zero matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      An immutable unevaluated <M><A>m</A> \times <A>n</A></M> &homalg; zero matrix over the &homalg; ring <A>R</A>.
+##      An omitted dimension is unknown. It must be set with <C>SetNumberRows</C> or <C>SetNumberColumns</C>
+##      before the matrix gets evaluated.
 ##      <Example><![CDATA[
 ##  gap> zz := HomalgRingOfIntegers( );
 ##  Z
@@ -3046,6 +3060,8 @@ InstallGlobalFunction( HomalgZeroMatrix,
     else
         Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
     fi;
+    
+    CheckDimensionsOfHomalgMatrix( arg{[ 1 .. Length( arg ) - 1 ]} );
     
     matrix := rec( ring := R );
     
@@ -3099,10 +3115,13 @@ end );
 
 ##  <#GAPDoc Label="HomalgIdentityMatrix">
 ##  <ManSection>
-##    <Func Arg="m, R" Name="HomalgIdentityMatrix" Label="constructor for identity matrices"/>
+##    <Func Arg="[m, [n, ]]R" Name="HomalgIdentityMatrix" Label="constructor for identity matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      An immutable unevaluated <M><A>m</A> \times <A>m</A></M> &homalg; identity matrix over the &homalg; ring <A>R</A>.
+##      If <A>n</A> is given, it must be equal to <A>m</A>.
+##      If both are omitted, the dimensions are unknown. They must be set with <C>SetNumberRows</C> and <C>SetNumberColumns</C>
+##      before the matrix gets evaluated.
 ##      <Example><![CDATA[
 ##  gap> zz := HomalgRingOfIntegers( );
 ##  Z
@@ -3137,6 +3156,12 @@ InstallGlobalFunction( HomalgIdentityMatrix,
         Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
     fi;
     
+    CheckDimensionsOfHomalgMatrix( arg{[ 1 .. Length( arg ) - 1 ]} );
+    
+    if Length( arg ) = 3 and arg[1] <> arg[2] then
+        Error( "an identity matrix must have as many rows as columns" );
+    fi;
+    
     matrix := rec( ring := R );
     
     if Length( arg ) > 1 and arg[1] in NonnegativeIntegers then
@@ -3159,12 +3184,14 @@ end );
 
 ##  <#GAPDoc Label="HomalgInitialMatrix">
 ##  <ManSection>
-##    <Func Arg="m, n, R" Name="HomalgInitialMatrix" Label="constructor for initial matrices filled with zeros"/>
+##    <Func Arg="[m, [n, ]]R" Name="HomalgInitialMatrix" Label="constructor for initial matrices filled with zeros"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      A mutable unevaluated initial <M><A>m</A> \times <A>n</A></M> &homalg; matrix filled with zeros
 ##      over the &homalg; ring <A>R</A>. This construction is useful in case one wants to define a matrix
 ##      by assigning its nonzero entries.
+##      An omitted dimension is unknown. It must be set with <C>SetNumberRows</C> or <C>SetNumberColumns</C>
+##      before the matrix gets evaluated.
 ##      The property <Ref Prop="IsInitialMatrix"/> is reset as soon as the matrix is evaluated.
 ##      New computed properties or attributes of the matrix won't be cached,
 ##      until the matrix is explicitly made immutable using (&see; <Ref Func="MakeImmutable"
@@ -3220,6 +3247,8 @@ InstallGlobalFunction( HomalgInitialMatrix,
         Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
     fi;
     
+    CheckDimensionsOfHomalgMatrix( arg{[ 1 .. Length( arg ) - 1 ]} );
+    
     matrix := rec( ring := R );
     
     if Length( arg ) > 1 and arg[1] in NonnegativeIntegers then
@@ -3264,12 +3293,15 @@ end );
 
 ##  <#GAPDoc Label="HomalgInitialIdentityMatrix">
 ##  <ManSection>
-##    <Func Arg="m, R" Name="HomalgInitialIdentityMatrix" Label="constructor for initial quadratic matrices with ones on the diagonal"/>
+##    <Func Arg="[m, [n, ]]R" Name="HomalgInitialIdentityMatrix" Label="constructor for initial quadratic matrices with ones on the diagonal"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
 ##      A mutable unevaluated initial <M><A>m</A> \times <A>m</A></M> &homalg; quadratic matrix with ones
 ##      on the diagonal over the &homalg; ring <A>R</A>. This construction is useful in case one wants to define
 ##      an elementary matrix by assigning its off-diagonal nonzero entries.
+##      If <A>n</A> is given, it must be equal to <A>m</A>.
+##      If both are omitted, the dimensions are unknown. They must be set with <C>SetNumberRows</C> and <C>SetNumberColumns</C>
+##      before the matrix gets evaluated.
 ##      The property <Ref Prop="IsInitialIdentityMatrix"/> is reset as soon as the matrix is evaluated.
 ##      New computed properties or attributes of the matrix won't be cached,
 ##      until the matrix is explicitly made immutable using (&see; <Ref Func="MakeImmutable"
@@ -3326,6 +3358,12 @@ InstallGlobalFunction( HomalgInitialIdentityMatrix,
         Error( "the homalg ring must contain the type of the matrices as the attribute TypeOfHomalgMatrix\n" );
     fi;
     
+    CheckDimensionsOfHomalgMatrix( arg{[ 1 .. Length( arg ) - 1 ]} );
+    
+    if Length( arg ) = 3 and arg[1] <> arg[2] then
+        Error( "an identity matrix must have as many rows as columns" );
+    fi;
+    
     matrix := rec( ring := R );
     
     if Length( arg ) > 1 and arg[1] in NonnegativeIntegers then
@@ -3350,10 +3388,13 @@ end );
 
 ##  <#GAPDoc Label="HomalgVoidMatrix">
 ##  <ManSection>
-##    <Func Arg="[ m,][ n,] R" Name="HomalgVoidMatrix" Label="constructor for void matrices"/>
+##    <Func Arg="[m, [n, ]]R" Name="HomalgVoidMatrix" Label="constructor for void matrices"/>
 ##    <Returns>a &homalg; matrix</Returns>
 ##    <Description>
-##      A void <M><A>m</A> \times <A>n</A></M> &homalg; matrix.
+##      A void <M><A>m</A> \times <A>n</A></M> &homalg; matrix over the &homalg; ring <A>R</A>.
+##      A dimension is unknown if it is omitted or not a nonnegative integer. For example, use
+##      <C>HomalgVoidMatrix( "unknown_number_of_rows", </C><A>n</A><C>, </C><A>R</A><C> )</C>
+##      if only the number of columns is known.
 ##    </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
