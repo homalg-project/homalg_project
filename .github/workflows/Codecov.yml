@@ -29,7 +29,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore coverage files
         run: |
-          cp -v /tmp/coverage-artifacts/*.json . 2>/dev/null || true
+          for pkg in homalg 4ti2Interface ExamplesForHomalg Gauss GaussForHomalg GradedModules GradedRingForHomalg HomalgToCAS IO_ForHomalg LocalizeRingForHomalg MatricesForHomalg Modules RingsForHomalg SCO ToolsForHomalg; do
+            cp -v "/tmp/coverage-artifacts/$pkg"/coverage*.json "$pkg/"
+          done
       - name: Resolve PR number on PR events
         id: resolve_pr
         env:
