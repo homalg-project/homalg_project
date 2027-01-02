@@ -1558,6 +1558,12 @@ InstallMethod( Eval,
   function( C )
     local R, id, RP, o, z, zz;
     
+    ## leave empty matrices to the method for zero matrices, whatever the
+    ## ranks of the two methods are: the cache has no position 0
+    if NumberColumns( C ) = 0 then
+        TryNextMethod( );
+    fi;
+    
     R := HomalgRing( C );
     
     if IsBound( R!.IdentityMatrices ) then
