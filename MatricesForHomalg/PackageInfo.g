@@ -11,7 +11,7 @@ SetPackageInfo( rec(
 
 PackageName := "MatricesForHomalg",
 Subtitle := "Matrices for the homalg project",
-Version := "2027.01-01",
+Version := "2027.01-02",
 Date := "2027-01-02",
 License := "GPL-2.0-or-later",
 

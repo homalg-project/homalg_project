@@ -1,5 +1,5 @@
 name: MatricesForHomalg
-version: "2027.01-01"
+version: "2027.01-02"
 license: "GPL-2.0-or-later"
 date: 2027-01-02
 description: |
@@ -32,11 +32,11 @@ packageinfo: https://homalg-project.github.io/homalg_project/MatricesForHomalg/P
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-01/MatricesForHomalg-2027.01-01.tar.gz
+      url: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-02/MatricesForHomalg-2027.01-02.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-01/MatricesForHomalg-2027.01-01.zip
+      url: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-02/MatricesForHomalg-2027.01-02.zip
 
-pdf: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-01/MatricesForHomalg-2027.01-01-manual.pdf
+pdf: https://github.com/homalg-project/homalg_project/releases/download/MatricesForHomalg-2027.01-02/MatricesForHomalg-2027.01-02-manual.pdf
 
 abstract: |
     The <span class="pkgname">MatricesForHomalg</span> package provides lazy evaluated matrices with clever operations for the homalg project
@@ -50,7 +50,7 @@ citeas: |
     <p class='BibEntry'>
     [<span class='BibKey'>BLLW02</span>]   <b class='BibAuthor'>Barakat, M., Lange-Hegermann, M., Leuner, M. and Wagh, V.</b>,
      <i class='BibTitle'>MatricesForHomalg, Matrices for the homalg project,
-             Version 2027.01-01</i>
+             Version 2027.01-02</i>
      (<span class='BibYear'>1-02</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/MatricesForHomalg">https://homalg-project.github.io/pkg/MatricesForHomalg</a></span>.
@@ -62,7 +62,7 @@ bibtex: |
       author =           {Barakat, M. and Lange\texttt{\symbol{45}}Hegermann, M.
                           and Leuner, M. and Wagh, V.},
       title =            {{MatricesForHomalg},    {Matrices   for   the   homalg
-                          project}, {V}ersion 2027.01\texttt{\symbol{45}}01},
+                          project}, {V}ersion 2027.01\texttt{\symbol{45}}02},
       month =            {7\texttt{\symbol{45}}},
       year =             {1\texttt{\symbol{45}}02},
       note =             {GAP package},
