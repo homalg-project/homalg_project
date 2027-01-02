@@ -11,7 +11,7 @@ SetPackageInfo( rec(
 
 PackageName := "GradedModules",
 Subtitle := "A homalg based package for the Abelian category of finitely presented graded modules over computable graded rings",
-Version := "2026.12-02",
+Version := "2027.01-01",
 Date := (function ( ) if IsBound( GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE ) then return GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE; else return Concatenation( ~.Version{[ 1 .. 4 ]}, "-", ~.Version{[ 6, 7 ]}, "-01" ); fi; end)( ),
 License := "GPL-2.0-or-later",
 
@@ -34,7 +34,7 @@ Persons := [
     FirstNames := "Sebastian",
     LastName := "Gutsche",
     IsAuthor := true,
-    IsMaintainer := true,
+    IsMaintainer := false,
     WWWHome := "https://sebasguts.github.io",
     Email := "gutsche@mathematik.uni-siegen.de",
     PostalAddress := Concatenation(
