@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 
 PackageName := "Modules",
 Subtitle := "A homalg based package for the Abelian category of finitely presented modules over computable rings",
-Version := "2026.04-01",
-Date := "2026-04-10",
+Version := "2027.01-01",
+Date := "2027-01-02",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -147,7 +147,7 @@ Dependencies := rec(
                    [ "MatricesForHomalg", ">= 2026.04-01" ],
                    [ "homalg", ">= 2022.02-01" ],
                    [ "GaussForHomalg", ">= 2026.04-01" ],
-                   [ "GAPDoc", ">= 1.0" ] ],
+                   ],
   SuggestedOtherPackages := [ ],
   ExternalConditions := []
                       

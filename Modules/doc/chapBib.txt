@@ -14,10 +14,12 @@
   
   [[20XBR08[120X]  [16XBarakat,  M.  and  Robertz,  D.[116X,  [17Xmathtthomalg -- A meta-package for
   homological   algebra[117X,   [18XJ.   Algebra   Appl.[118X,   [19X7[119X,   3   (2008),  299--317,
-  ((\href{http://arxiv.org/abs/math.AC/0701146}{\texttt{arXiv:math.AC/0701146}})).
+  ((\href{http://arxiv.org/abs/math.AC/0701146}{\texttt{arXiv:math.AC/0701146}}))
+  (https://doi.org/10.1142/S0219498808002813).
   
   [[20XCQ11[120X]  [16XCoquand,  T.  and  Quitté, C.[116X, [17XConstructive finite free resolutions[117X,
-  [18Xmanuscripta mathematica[118X, Springer Berlin / Heidelberg (2011), 1-15.
+  [18Xmanuscripta   mathematica[118X,   Springer   Berlin  /  Heidelberg  (2011),  1-15
+  (https://doi.org/10.1007/s002290110466-5).
   
   
   
