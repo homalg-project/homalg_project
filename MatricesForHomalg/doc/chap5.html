@@ -43,6 +43,7 @@
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X872D39C678D0C4AE">5.2-10 HomalgDiagonalMatrix</a></span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X81225377833C4644"><code>5.2-11 \*</code></a></span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7C4E49D287011DCD">5.2-12 CoercedMatrix</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7945A8D9877953B6">5.2-13 ConstructingFilter</a></span>
 </div></div>
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X7D92ECFC8030CF40">5.3 <span class="Heading">Matrices: Properties</span></a>
 </span>
@@ -537,6 +538,32 @@ modulo [ 4 ]
 
 <p>(for the installed standard method see <code class="func">Eval</code> (<a href="chapC.html#X87BF7FD083D0EE88"><span class="RefLink">C.4-9</span></a>))</p>
 
+<p><a id="X7945A8D9877953B6" name="X7945A8D9877953B6"></a></p>
+
+<h5>5.2-13 ConstructingFilter</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ConstructingFilter</code>( <var class="Arg">M</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: the filter <code class="code">IsHomalgMatrix</code></p>
+
+<p>The <strong class="pkg">GAP</strong> operations <code class="code">Matrix</code>, <code class="code">ZeroMatrix</code>, and <code class="code">IdentityMatrix</code> accept a <strong class="pkg">homalg</strong> matrix <var class="Arg">M</var> as last argument. They return a new mutable <strong class="pkg">homalg</strong> matrix over the <strong class="pkg">homalg</strong> ring of <var class="Arg">M</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">zz := HomalgRingOfIntegers( );</span>
+Z
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := HomalgMatrix( [ 1, 2, 3, 4 ], 2, 2, zz );</span>
+&lt;A 2 x 2 matrix over an internal ring&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N := Matrix( [ [ 5, 6, 7 ], [ 8, 9, 10 ] ], M );</span>
+&lt;A 2 x 3 mutable matrix over an internal ring&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( N );</span>
+[ [   5,   6,   7 ],
+  [   8,   9,  10 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ZeroMatrix( 2, 3, M );</span>
+&lt;An initial 2 x 3 matrix over an internal ring&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IdentityMatrix( 2, M );</span>
+&lt;An initial identity 2 x 2 matrix over an internal ring&gt;
+</pre></div>
+
 <p><a id="X7D92ECFC8030CF40" name="X7D92ECFC8030CF40"></a></p>
 
 <h4>5.3 <span class="Heading">Matrices: Properties</span></h4>
@@ -937,9 +964,9 @@ true
 <h5>5.4-12 LeftInverse</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LeftInverse</code>( <var class="Arg">M</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a <strong class="pkg">homalg</strong> matrix</p>
+<p>Returns: a <strong class="pkg">homalg</strong> matrix or fail</p>
 
-<p>A left inverse <span class="SimpleMath">C</span> of the matrix <var class="Arg">M</var>. If no left inverse exists then <code class="code">false</code> is returned. (--&gt; <code class="func">RightDivide</code> (<a href="chap5.html#X850AEC9C7C00AFF5"><span class="RefLink">5.5-51</span></a>))</p>
+<p>A left inverse <span class="SimpleMath">C</span> of the matrix <var class="Arg">M</var>. If no left inverse exists then <code class="code">fail</code> is returned. (--&gt; <code class="func">RightDivide</code> (<a href="chap5.html#X850AEC9C7C00AFF5"><span class="RefLink">5.5-51</span></a>))</p>
 
 <p>(for the installed standard method see <code class="func">LeftInverse</code> (<a href="chap5.html#X7FBAA11B8008D936"><span class="RefLink">5.5-2</span></a>))</p>
 
@@ -948,9 +975,9 @@ true
 <h5>5.4-13 RightInverse</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RightInverse</code>( <var class="Arg">M</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a <strong class="pkg">homalg</strong> matrix</p>
+<p>Returns: a <strong class="pkg">homalg</strong> matrix or fail</p>
 
-<p>A right inverse <span class="SimpleMath">C</span> of the matrix <var class="Arg">M</var>. If no right inverse exists then <code class="code">false</code> is returned. (--&gt; <code class="func">LeftDivide</code> (<a href="chap5.html#X7D0EAF527F8514E0"><span class="RefLink">5.5-52</span></a>))</p>
+<p>A right inverse <span class="SimpleMath">C</span> of the matrix <var class="Arg">M</var>. If no right inverse exists then <code class="code">fail</code> is returned. (--&gt; <code class="func">LeftDivide</code> (<a href="chap5.html#X7D0EAF527F8514E0"><span class="RefLink">5.5-52</span></a>))</p>
 
 <p>(for the installed standard method see <code class="func">RightInverse</code> (<a href="chap5.html#X7AAD17D47839BCAE"><span class="RefLink">5.5-3</span></a>))</p>
 

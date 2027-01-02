@@ -49,6 +49,7 @@
   [2XCompose[102X, homalgTable entry B.1-19 
       ResidueClassRing D.2-17 
   [2XConstantTermOfHilbertPolynomialn[102X 5.4-23 
+  [2XConstructingFilter[102X, for homalg matrices 5.2-13 
   [2XConstructorForHomalgMatrices[102X 3.4-5 
   [2XContainsAField[102X 3.3-3 
   [2XConvertColumnToMatrix[102X, for matrices 5.5-13 
