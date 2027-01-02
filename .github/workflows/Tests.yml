@@ -78,17 +78,19 @@ jobs:
           cd homalg_project
           python3 dev/process_coverage.py
       - name: Collect coverage files
-        if: always() && github.event_name != 'schedule' && matrix.image == 'ghcr.io/homalg-project/gap-docker:latest'
+        if: github.event_name != 'schedule' && matrix.image == 'ghcr.io/homalg-project/gap-docker:latest'
         run: |
-          mkdir -p /tmp/coverage-collect
-          cp homalg_project/coverage*.json /tmp/coverage-collect/ 2>/dev/null || true
+          for pkg in homalg 4ti2Interface ExamplesForHomalg Gauss GaussForHomalg GradedModules GradedRingForHomalg HomalgToCAS IO_ForHomalg LocalizeRingForHomalg MatricesForHomalg Modules RingsForHomalg SCO ToolsForHomalg; do
+            mkdir -p "/tmp/coverage-collect/$pkg"
+            cp "homalg_project/$pkg"/coverage*.json "/tmp/coverage-collect/$pkg/"
+          done
       - name: Upload coverage artifact
-        if: always() && github.event_name != 'schedule' && matrix.image == 'ghcr.io/homalg-project/gap-docker:latest'
+        if: github.event_name != 'schedule' && matrix.image == 'ghcr.io/homalg-project/gap-docker:latest'
         uses: actions/upload-artifact@v4
         with:
           name: coverage
           path: /tmp/coverage-collect/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 1
       - name: Release package or simulate release
         run: |

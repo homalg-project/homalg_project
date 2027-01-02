@@ -45,25 +45,22 @@ fi
 # execute
 chmod +x codecov
 
-for pkg in \
-  homalg \
-  4ti2Interface \
-  ExamplesForHomalg \
-  Gauss \
-  GaussForHomalg \
-  GradedModules \
-  GradedRingForHomalg \
-  HomalgToCAS \
-  IO_ForHomalg \
-  LocalizeRingForHomalg \
-  MatricesForHomalg \
-  Modules \
-  RingsForHomalg \
-  SCO \
-  ToolsForHomalg \
-; do
-  while ! ./codecov -v upload-coverage -s ../ -F "$pkg" "${TOKEN_ARGS[@]}" "${EXTRA_ARGS[@]}"; do
-    echo "Codecov upload for $pkg failed, retrying in 60s"
-    sleep 60
+upload_coverage() {
+  local attempt
+  for attempt in 1 2 3; do
+    if [ "$attempt" -gt 1 ]; then
+      echo "Retrying Codecov upload in 60s (attempt $attempt of 3)"
+      sleep 60
+    fi
+    if ./codecov -v upload-coverage --fail-on-error -s ../ "$@" "${TOKEN_ARGS[@]}" "${EXTRA_ARGS[@]}"; then
+      return 0
+    fi
   done
+  echo "Codecov upload failed after 3 attempts" >&2
+  return 1
+}
+
+for pkg in homalg 4ti2Interface ExamplesForHomalg Gauss GaussForHomalg GradedModules GradedRingForHomalg HomalgToCAS IO_ForHomalg LocalizeRingForHomalg MatricesForHomalg Modules RingsForHomalg SCO ToolsForHomalg; do
+  echo "Uploading coverage for $pkg"
+  upload_coverage -F "$pkg"
 done
