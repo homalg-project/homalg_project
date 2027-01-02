@@ -2201,7 +2201,12 @@ InstallMethod( LeftInverse,
     
     C := CertainRows( Involution( C[1] ), C[2] ); ## Involution( Id ) = Id;
     
-    SetRightInverse( M, C );
+    SetRightInverse( C, M );
+    
+    if NumberRows( M ) = NumberColumns( M ) then
+        ## M is a permutation matrix, so C is a two-sided inverse
+        SetRightInverse( M, C );
+    fi;
     
     return C;
     
@@ -2274,7 +2279,12 @@ InstallMethod( RightInverse,
     
     C := CertainColumns( Involution( C[1] ), C[2] ); ## Involution( Id ) = Id;
     
-    SetLeftInverse( M, C );
+    SetLeftInverse( C, M );
+    
+    if NumberRows( M ) = NumberColumns( M ) then
+        ## M is a permutation matrix, so C is a two-sided inverse
+        SetLeftInverse( M, C );
+    fi;
     
     return C;
     
