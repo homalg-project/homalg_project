@@ -1282,6 +1282,10 @@ DeclareOperation( "CoefficientsWithGivenMonomials",
 DeclareOperation( "CoefficientsWithGivenMonomials",
         [ IsHomalgRingElement, IsList ] );
 
+## the common basis of ViewString and String
+DeclareOperation( "DescriptionOfHomalgMatrix",
+        [ IsHomalgMatrix ] );
+
 DeclareOperation( "LaTeXOutput",
         [ IsHomalgMatrix ] );
 
